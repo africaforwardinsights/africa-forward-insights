@@ -42,3 +42,14 @@ Social
 Africa Forward Insights on LinkedIn
 © Africa Forward Insights. All rights reserved.
 Independent insight. African perspective. Global outlook.
+Publishing Articles (AFI Newsroom)
+AFI uses Pages CMS as its editorial interface. Article files remain in this GitHub repository, and saving an article creates a Git commit.
+Open Pages CMS and sign in with the GitHub account that can write to this repository.
+Install/authorize the Pages CMS GitHub App for the africaforwardinsights/africa-forward-insights repository when prompted.
+Open the africa-forward-insights project.
+Choose AFI Newsroom → Create new article.
+Add the title, date, category, short introduction, optional cover image and article body.
+Keep Publish on website enabled to show the article publicly. Turn it off to keep a draft hidden.
+Save. Pages CMS commits the Markdown article to content/posts; GitHub Pages then publishes the updated site.
+Uploaded article images are stored in assets/uploads. Keep the AFI logo file in the repository root; it is separate from article images.
+The public website reads published Markdown articles from the repository's content/posts folder. Allow a short time for GitHub Pages to update after saving.
