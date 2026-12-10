@@ -173,6 +173,24 @@
     .publication-card h3 { font-family: Georgia,serif; color: #142a3d; font-weight: 400; font-size: 22px; line-height: 1.3; margin: 15px 0 10px; }
     .publication-card p { color: var(--muted); font-size: 13px; margin: 0; }
     .editorial-standards { margin-top: 35px; padding: 24px 27px; border-left: 2px solid var(--gold); background: #f5f7f8; color: #5e6e7b; font-size: 13px; }
+    .newsroom { background: #f4f6f7; }
+    .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 38px; }
+    .news-card { background: #fff; border: 1px solid #e1e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .news-card img { width: 100%; height: 175px; object-fit: cover; background: #dfe6ea; }
+    .news-card-body { padding: 23px; display: flex; flex-direction: column; flex: 1; }
+    .news-meta { color: #9a7840; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 800; }
+    .news-card h3 { color: #142a3d; font-family: Georgia,serif; font-weight: 400; font-size: 23px; line-height: 1.25; margin: 12px 0 9px; }
+    .news-card p { color: #657585; font-size: 13px; margin: 0 0 18px; }
+    .news-card details { margin-top: auto; border-top: 1px solid #e7ecef; padding-top: 14px; }
+    .news-card summary { color: #8b6b38; cursor: pointer; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .news-body { padding-top: 14px; color: #526473; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+    .news-body h4 { color: #142a3d; font-family: Georgia,serif; font-weight: 400; font-size: 19px; margin: 16px 0 6px; }
+    .news-body ul { padding-left: 20px; }
+    .news-empty { grid-column: 1/-1; padding: 28px; background: #fff; border: 1px dashed #cbd5dc; border-radius: 12px; color: #657585; font-size: 13px; }
+    .news-loading { color: #657585; font-size: 13px; }
+    .news-admin-link { display: inline-flex; margin-top: 24px; color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 700px) { .news-grid { grid-template-columns: 1fr; } .news-card img { height: 195px; } }
     .regions { background: var(--navy); color: white; position: relative; overflow: hidden; }
     .regions::before { content: ""; position: absolute; width: 530px; height: 530px; border: 1px solid rgba(214,173,98,.15); border-radius: 50%; right: -180px; top: -150px; box-shadow: 0 0 0 60px rgba(214,173,98,.025), 0 0 0 120px rgba(214,173,98,.02); }
     .regions .section-title { color: white; }
@@ -275,6 +293,7 @@
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
         <a href="#insights">Insights</a>
+        <a href="#newsroom">Newsroom</a>
         <a href="#markets">Markets</a>
         <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
@@ -388,6 +407,18 @@
             <div class="editorial-note">Editorial theme announced. Research and publication to follow.</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="newsroom" id="newsroom">
+      <div class="container">
+        <div class="section-kicker">AFI Newsroom</div>
+        <h2 class="section-title">Latest insights & updates.</h2>
+        <p class="section-lead">News, analysis and editorial perspectives from Africa Forward Insights.</p>
+        <div class="news-grid" id="afiNewsGrid" aria-live="polite">
+          <div class="news-empty">Loading the latest AFI publications…</div>
+        </div>
+        <a class="news-admin-link" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Editorial login ↗</a>
       </div>
     </section>
 
@@ -520,6 +551,7 @@
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
             <a href="#insights">Insights & Analysis</a>
+            <a href="#newsroom">AFI Newsroom</a>
             <a href="#markets">African Market Monitor</a>
             <a href="#publications">Reports & Publications</a>
             <a href="#regions">Geographic Perspective</a>
@@ -560,6 +592,73 @@
       });
     });
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // AFI Newsroom: public Markdown posts managed through Pages CMS.
+    (async function loadAFINews() {
+      const grid = document.getElementById('afiNewsGrid');
+      if (!grid) return;
+      const api = 'https://api.github.com/repos/africaforwardinsights/africa-forward-insights/contents/content/posts';
+      const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+      const markdownToHTML = (source) => {
+        const safe = escapeHTML(source);
+        return safe
+          .replace(/^### (.*)$/gm, '<h4>$1</h4>')
+          .replace(/^## (.*)$/gm, '<h4>$1</h4>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/^- (.*)$/gm, '<li>$1</li>')
+          .replace(/(?:<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+          .split(/\n{2,}/).map(block => {
+            const trimmed = block.trim();
+            if (!trimmed) return '';
+            if (/^<(h4|ul|li)/.test(trimmed)) return trimmed;
+            return '<p>' + trimmed.replace(/\n/g, '<br>') + '</p>';
+          }).join('');
+      };
+      const parsePost = (raw) => {
+        const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+        if (!match) return null;
+        const meta = {};
+        match[1].split(/\r?\n/).forEach(line => {
+          const m = line.match(/^([a-zA-Z_]+):\s*(.*)$/);
+          if (m) meta[m[1]] = m[2].trim().replace(/^['"]|['"]$/g, '');
+        });
+        return { ...meta, body: match[2] };
+      };
+      try {
+        const response = await fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } });
+        if (!response.ok) throw new Error('Posts are not available yet.');
+        const files = await response.json();
+        const markdownFiles = files.filter(file => file.type === 'file' && /\.md$/i.test(file.name));
+        const posts = await Promise.all(markdownFiles.map(async file => {
+          const res = await fetch(file.download_url);
+          if (!res.ok) return null;
+          return parsePost(await res.text());
+        }));
+        const published = posts.filter(post => post && post.published !== 'false' && post.title)
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        if (!published.length) {
+          grid.innerHTML = '<div class="news-empty">The AFI Newsroom is being prepared. New articles and briefings will appear here.</div>';
+          return;
+        }
+        grid.innerHTML = published.map(post => {
+          const imageURL = post.cover_image ? escapeHTML(post.cover_image) : '';
+          const image = imageURL ? `<img src="${imageURL}" alt="${escapeHTML(post.title)}" loading="lazy">` : '';
+          const date = post.date ? new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          return `<article class="news-card">${image}<div class="news-card-body">
+            <div class="news-meta">${escapeHTML(post.category || 'AFI Insights')}${date ? ' · ' + escapeHTML(date) : ''}</div>
+            <h3>${escapeHTML(post.title)}</h3>
+            <p>${escapeHTML(post.excerpt || '')}</p>
+            <details><summary>Read article</summary><div class="news-body">${markdownToHTML(post.body || '')}</div></details>
+          </div></article>`;
+        }).join('');
+      } catch (error) {
+        grid.innerHTML = '<div class="news-empty">The AFI Newsroom will display published articles here. Please check back soon.</div>';
+      }
+    })();
+
   </script>
 </body>
 </html>
