@@ -7,6 +7,7 @@ excerpt: >-
   access and economic cooperation. This perspective examines how transport
   networks, logistics systems and cross-border partnerships shape the region’s
   commercial opportunities.
+cover_image: /africa-forward-insights/assets/uploads/1000035934.png
 published: true
 ---
 # East Africa’s Trade Corridors: A Regional Perspective
