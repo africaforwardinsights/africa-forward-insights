@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="G6FawZ1TQN_mBMdh79X-OmcJeS5w0EH5wRy0nGQzSPk" />
-  <meta name="google-site-verification" content="G6FawZ1TQN_mBMdh79X-OmcJeS5w0EH5wRy0nGQzSPk" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#081827">
@@ -188,6 +186,11 @@
     .news-body { padding-top: 14px; color: #526473; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
     .news-body h4 { color: #142a3d; font-family: Georgia,serif; font-weight: 400; font-size: 19px; margin: 16px 0 6px; }
     .news-body ul { padding-left: 20px; }
+    .news-body ol { padding-left: 20px; }
+    .news-body img { display: block; max-width: 100%; height: auto; border-radius: 10px; margin: 18px 0; }
+    .news-body a { color: #8b6b38; text-decoration: underline; }
+    .news-body blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--gold); background: #f5f7f8; }
+    .news-body code { background: #eef1f3; padding: 2px 5px; border-radius: 4px; }
     .news-empty { grid-column: 1/-1; padding: 28px; background: #fff; border: 1px dashed #cbd5dc; border-radius: 12px; color: #657585; font-size: 13px; }
     .news-loading { color: #657585; font-size: 13px; }
     .news-admin-link { display: inline-flex; margin-top: 24px; color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
@@ -595,69 +598,137 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // AFI Newsroom: public Markdown posts managed through Pages CMS.
+    // AFI Newsroom: load published Pages CMS Markdown posts from GitHub.
     (async function loadAFINews() {
       const grid = document.getElementById('afiNewsGrid');
       if (!grid) return;
-      const api = 'https://api.github.com/repos/africaforwardinsights/africa-forward-insights/contents/content/posts';
-      const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+      const OWNER = 'africaforwardinsights';
+      const REPO = 'africa-forward-insights';
+      const BRANCH = 'main';
+      const SITE_BASE = '/africa-forward-insights/';
+      const POSTS_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/content/posts?ref=${BRANCH}`;
+
+      const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[ch]));
-      const markdownToHTML = (source) => {
-        const safe = escapeHTML(source);
-        return safe
-          .replace(/^### (.*)$/gm, '<h4>$1</h4>')
-          .replace(/^## (.*)$/gm, '<h4>$1</h4>')
-          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em>$1</em>')
-          .replace(/^- (.*)$/gm, '<li>$1</li>')
-          .replace(/(?:<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
-          .split(/\n{2,}/).map(block => {
-            const trimmed = block.trim();
-            if (!trimmed) return '';
-            if (/^<(h4|ul|li)/.test(trimmed)) return trimmed;
-            return '<p>' + trimmed.replace(/\n/g, '<br>') + '</p>';
-          }).join('');
+      const unquote = value => {
+        const v = String(value ?? '').trim();
+        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'")))
+          return v.slice(1, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/''/g, "'");
+        return v;
       };
-      const parsePost = (raw) => {
-        const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+
+      // Parse YAML front matter, including folded and literal text fields from Pages CMS.
+      const parsePost = raw => {
+        const match = raw.replace(/^\uFEFF/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
         if (!match) return null;
-        const meta = {};
-        match[1].split(/\r?\n/).forEach(line => {
-          const m = line.match(/^([a-zA-Z_]+):\s*(.*)$/);
-          if (m) meta[m[1]] = m[2].trim().replace(/^['"]|['"]$/g, '');
-        });
-        return { ...meta, body: match[2] };
+        const lines = match[1].split(/\r?\n/), meta = {};
+        for (let i = 0; i < lines.length; i++) {
+          const field = lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
+          if (!field) continue;
+          const key = field[1];
+          let value = field[2] ?? '';
+          if (/^[>|][+-]?$/.test(value.trim())) {
+            const mode = value.trim()[0], parts = [];
+            while (i + 1 < lines.length && (/^\s/.test(lines[i + 1]) || lines[i + 1].trim() === '')) {
+              i++; parts.push(lines[i].replace(/^\s+/, ''));
+            }
+            value = mode === '>' ? parts.join(' ').replace(/\s+/g, ' ').trim() : parts.join('\n').trim();
+          } else value = unquote(value);
+          if (value === 'true') value = true;
+          else if (value === 'false') value = false;
+          meta[key] = value;
+        }
+        return { ...meta, body: match[2].trim() };
       };
+
+      const resolveImagePath = input => {
+        const raw = String(input ?? '').trim();
+        if (!raw) return '';
+        if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+        if (raw.startsWith('/africa-forward-insights/')) return raw;
+        const clean = raw.replace(/^\.\//, '').replace(/^\/+/, '');
+        return SITE_BASE + clean;
+      };
+
+      const inlineMarkdown = text => {
+        let safe = escapeHTML(text);
+        safe = safe.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, url, title) =>
+          `<img src="${escapeHTML(resolveImagePath(url))}" alt="${alt}"${title ? ` title="${escapeHTML(title)}"` : ''} loading="lazy">`);
+        safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/__(.*?)__/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/_(.*?)_/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+      };
+
+      const markdownToHTML = source => {
+        const lines = String(source ?? '').replace(/\r/g, '').split('\n');
+        const out = []; let para = [], listType = null, listItems = [];
+        const flushPara = () => { if (para.length) { out.push(`<p>${para.map(inlineMarkdown).join(' ')}</p>`); para = []; } };
+        const flushList = () => { if (listType && listItems.length) out.push(`<${listType}>${listItems.map(x => `<li>${inlineMarkdown(x)}</li>`).join('')}</${listType}>`); listType = null; listItems = []; };
+        for (const line of lines) {
+          const t = line.trim();
+          if (!t) { flushPara(); flushList(); continue; }
+          const head = t.match(/^(#{1,4})\s+(.+)$/);
+          if (head) { flushPara(); flushList(); const n = Math.min(head[1].length + 1, 5); out.push(`<h${n}>${inlineMarkdown(head[2])}</h${n}>`); continue; }
+          const ul = t.match(/^[-*+]\s+(.+)$/), ol = t.match(/^\d+[.)]\s+(.+)$/);
+          if (ul || ol) { flushPara(); const type = ul ? 'ul' : 'ol'; if (listType && listType !== type) flushList(); listType = type; listItems.push((ul || ol)[1]); continue; }
+          const quote = t.match(/^>\s?(.*)$/);
+          if (quote) { flushPara(); flushList(); out.push(`<blockquote>${inlineMarkdown(quote[1])}</blockquote>`); continue; }
+          flushList(); para.push(t);
+        }
+        flushPara(); flushList(); return out.join('');
+      };
+
+      const imageCandidates = value => {
+        const raw = String(value ?? '').trim(); if (!raw) return [];
+        if (/^(https?:)?\/\//i.test(raw)) return [raw];
+        const primary = resolveImagePath(raw), name = raw.split('/').pop();
+        const candidates = [primary];
+        // Fallbacks cover the earlier root-level Porti.png upload and media-folder upload.
+        if (name) candidates.push(SITE_BASE + name, SITE_BASE + 'assets/uploads/' + name);
+        return [...new Set(candidates)];
+      };
+
       try {
-        const response = await fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } });
-        if (!response.ok) throw new Error('Posts are not available yet.');
+        const response = await fetch(POSTS_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+        if (!response.ok) throw new Error(`GitHub API ${response.status}`);
         const files = await response.json();
-        const markdownFiles = files.filter(file => file.type === 'file' && /\.md$/i.test(file.name));
-        const posts = await Promise.all(markdownFiles.map(async file => {
-          const res = await fetch(file.download_url);
-          if (!res.ok) return null;
-          return parsePost(await res.text());
+        const mdFiles = files.filter(f => f.type === 'file' && /\.md$/i.test(f.name));
+        const posts = await Promise.all(mdFiles.map(async f => {
+          const r = await fetch(f.download_url, { cache: 'no-store' });
+          return r.ok ? parsePost(await r.text()) : null;
         }));
-        const published = posts.filter(post => post && post.published !== 'false' && post.title)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const published = posts.filter(x => x && x.title && x.published !== false && x.published !== 'false')
+          .sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
         if (!published.length) {
           grid.innerHTML = '<div class="news-empty">The AFI Newsroom is being prepared. New articles and briefings will appear here.</div>';
           return;
         }
         grid.innerHTML = published.map(post => {
-          const imageURL = post.cover_image ? escapeHTML(post.cover_image) : '';
-          const image = imageURL ? `<img src="${imageURL}" alt="${escapeHTML(post.title)}" loading="lazy">` : '';
-          const date = post.date ? new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          const candidates = imageCandidates(post.cover_image);
+          const date = post.date && /^\d{4}-\d{2}-\d{2}/.test(post.date)
+            ? new Date(post.date.slice(0,10) + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'})
+            : escapeHTML(post.date || '');
+          const image = candidates.length ? `<img class="news-cover" data-candidates="${escapeHTML(JSON.stringify(candidates))}" data-candidate-index="0" src="${escapeHTML(candidates[0])}" alt="${escapeHTML(post.title)}" loading="lazy">` : '';
           return `<article class="news-card">${image}<div class="news-card-body">
-            <div class="news-meta">${escapeHTML(post.category || 'AFI Insights')}${date ? ' · ' + escapeHTML(date) : ''}</div>
-            <h3>${escapeHTML(post.title)}</h3>
-            <p>${escapeHTML(post.excerpt || '')}</p>
+            <div class="news-meta">${escapeHTML(post.category || 'AFI Insights')}${date ? ' · ' + date : ''}</div>
+            <h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.excerpt || '')}</p>
             <details><summary>Read article</summary><div class="news-body">${markdownToHTML(post.body || '')}</div></details>
           </div></article>`;
         }).join('');
+        grid.querySelectorAll('img.news-cover').forEach(img => img.addEventListener('error', () => {
+          let list = []; try { list = JSON.parse(img.dataset.candidates || '[]'); } catch (_) {}
+          const next = Number(img.dataset.candidateIndex || 0) + 1;
+          if (next < list.length) { img.dataset.candidateIndex = String(next); img.src = list[next]; }
+          else img.remove();
+        }));
       } catch (error) {
-        grid.innerHTML = '<div class="news-empty">The AFI Newsroom will display published articles here. Please check back soon.</div>';
+        console.error('AFI Newsroom loading error:', error);
+        grid.innerHTML = '<div class="news-empty">AFI Newsroom articles could not be loaded at this time. Please refresh the page shortly.</div>';
       }
     })();
 
