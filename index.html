@@ -132,6 +132,47 @@
     .card-number { color: #b38a49; font-family: Georgia,serif; font-size: 17px; }
     .focus-card h3 { font-family: Georgia,serif; font-weight: 400; font-size: 23px; color: #142a3d; margin: 22px 0 10px; }
     .focus-card p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.75; }
+    .insights { background: #fff; }
+    .insights-feature {
+      display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden;
+      border-radius: var(--radius); background: var(--navy); color: white;
+      margin-top: 42px; box-shadow: var(--shadow);
+    }
+    .insights-visual {
+      min-height: 330px; position: relative; overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(8,24,39,.18), rgba(8,24,39,.72)),
+        radial-gradient(circle at 70% 35%, rgba(214,173,98,.4), transparent 24%),
+        linear-gradient(135deg, #23465d, #0a1b2b 72%);
+      display: flex; align-items: end; padding: 30px;
+    }
+    .insights-visual::before, .insights-visual::after {
+      content: ""; position: absolute; border: 1px solid rgba(239,211,154,.36);
+      border-radius: 50%; width: 290px; height: 290px; right: -45px; top: 20px;
+    }
+    .insights-visual::after { width: 210px; height: 210px; right: -5px; top: 60px; }
+    .visual-label { position: relative; z-index: 1; color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .insights-copy { padding: 42px; display: flex; flex-direction: column; justify-content: center; }
+    .insights-copy .section-kicker { color: var(--gold-light); }
+    .insights-copy h3 { font-family: Georgia,serif; font-size: clamp(27px,3vw,36px); line-height: 1.2; font-weight: 400; margin: 0 0 15px; }
+    .insights-copy p { color: #b9c6d0; font-size: 14px; margin: 0 0 23px; }
+    .text-link { color: var(--gold-light); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+    .text-link:hover { color: white; }
+    .editorial-note { margin-top: 18px; color: #8394a2; font-size: 11px; }
+    .markets { background: #eaf0f3; }
+    .market-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 40px; }
+    .market-card { background: white; border: 1px solid #dfe6ea; border-radius: 13px; padding: 27px; }
+    .market-card span { color: #a27b40; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    .market-card h3 { font-family: Georgia,serif; font-size: 24px; font-weight: 400; margin: 12px 0 9px; color: #142a3d; }
+    .market-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .market-footnote { color: #71808c; font-size: 11px; margin-top: 17px; }
+    .publications { background: white; }
+    .publication-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 38px; }
+    .publication-card { border: 1px solid #e1e7eb; border-radius: 13px; padding: 27px; min-height: 210px; }
+    .publication-card .pub-type { color: #9a7840; text-transform: uppercase; font-size: 10px; letter-spacing: .17em; font-weight: 800; }
+    .publication-card h3 { font-family: Georgia,serif; color: #142a3d; font-weight: 400; font-size: 22px; line-height: 1.3; margin: 15px 0 10px; }
+    .publication-card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .editorial-standards { margin-top: 35px; padding: 24px 27px; border-left: 2px solid var(--gold); background: #f5f7f8; color: #5e6e7b; font-size: 13px; }
     .regions { background: var(--navy); color: white; position: relative; overflow: hidden; }
     .regions::before { content: ""; position: absolute; width: 530px; height: 530px; border: 1px solid rgba(214,173,98,.15); border-radius: 50%; right: -180px; top: -150px; box-shadow: 0 0 0 60px rgba(214,173,98,.025), 0 0 0 120px rgba(214,173,98,.02); }
     .regions .section-title { color: white; }
@@ -155,6 +196,9 @@
     .connect h2 { font-family: Georgia,serif; font-size: clamp(30px,4vw,43px); line-height: 1.15; font-weight: 400; color: #132638; margin: 0; max-width: 650px; }
     .connect .btn { background: var(--navy); color: white; flex-shrink: 0; }
     .connect .btn:hover { background: #17334a; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+    .connect .btn-outline-dark { background: transparent; color: #132638; border: 1px solid rgba(19,38,56,.55); }
+    .connect .btn-outline-dark:hover { background: rgba(19,38,56,.08); }
     footer { background: #06131f; color: white; padding: 65px 0 27px; }
     .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 55px; padding-bottom: 48px; }
     .footer-about p { max-width: 330px; color: #9eacb8; font-size: 13px; margin: 19px 0 0; }
@@ -164,10 +208,12 @@
     .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: #81919f; font-size: 10px; letter-spacing: .08em; }
     .footer-bottom strong { color: #c4ced6; font-weight: 500; }
     @media (max-width: 900px) {
-      .nav-links { gap: 16px; }
-      .nav-links a:nth-child(4) { display: none; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .nav-links a:nth-child(4), .nav-links a:nth-child(5) { display: none; }
       .about-grid, .regions-grid { gap: 45px; }
       .focus-grid { grid-template-columns: repeat(2,1fr); }
+      .insights-feature { grid-template-columns: 1fr 1fr; }
+      .market-grid, .publication-grid { grid-template-columns: repeat(2,1fr); }
     }
     @media (max-width: 700px) {
       .container { width: min(100% - 36px, 560px); }
@@ -190,7 +236,10 @@
       .hero-note { margin-top: 45px; gap: 14px 22px; }
       .intro-grid { grid-template-columns: 1fr; gap: 12px; padding: 31px 0; }
       section { padding: 75px 0; }
-      .about-grid, .regions-grid { grid-template-columns: 1fr; }
+      .about-grid, .regions-grid, .insights-feature { grid-template-columns: 1fr; }
+      .insights-visual { min-height: 210px; }
+      .insights-copy { padding: 30px; }
+      .market-grid, .publication-grid { grid-template-columns: 1fr; }
       .about-panel { min-height: 280px; padding: 32px; }
       .about-panel blockquote { font-size: 26px; }
       .section-heading-row { display: block; margin-bottom: 32px; }
@@ -200,7 +249,8 @@
       .regions-grid { gap: 35px; }
       .approach-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
       .connect-inner { display: block; padding: 48px 0; }
-      .connect .btn { margin-top: 25px; }
+      .contact-actions { margin-top: 25px; }
+      .contact-actions .btn { width: 100%; }
       .footer-grid { grid-template-columns: 1fr; gap: 32px; }
       .footer-bottom { display: block; line-height: 2; }
     }
@@ -224,8 +274,9 @@
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
-        <a href="#regions">Our Region</a>
-        <a href="#approach">Our Approach</a>
+        <a href="#insights">Insights</a>
+        <a href="#markets">Markets</a>
+        <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="nav-cta" href="#contact">Connect with AFI</a>
@@ -320,6 +371,78 @@
       </div>
     </section>
 
+    <section class="insights" id="insights">
+      <div class="container">
+        <div class="section-kicker">AFI Insights & Analysis</div>
+        <h2 class="section-title">Beyond the headline.<br>Into the forces shaping markets.</h2>
+        <p class="section-lead">AFI Insights is the editorial heart of the platform: considered perspectives on the economic, commercial and strategic developments shaping Africa.</p>
+        <div class="insights-feature">
+          <div class="insights-visual">
+            <div class="visual-label">AFI Briefing Series · East Africa</div>
+          </div>
+          <div class="insights-copy">
+            <div class="section-kicker">Inaugural Editorial Theme</div>
+            <h3>East Africa’s Trade Corridors: A Regional Perspective</h3>
+            <p>An exploration of how ports, inland transport, border processes and regional markets fit together — and why corridor performance matters to businesses operating across East Africa.</p>
+            <a class="text-link" href="mailto:africaforwardinsights.media@gmail.com?subject=AFI%20Insights%20-%20East%20Africa%20Trade%20Corridors">Enquire about this briefing ↗</a>
+            <div class="editorial-note">Editorial theme announced. Research and publication to follow.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="markets" id="markets">
+      <div class="container">
+        <div class="section-kicker">African Market Monitor</div>
+        <h2 class="section-title">A regional lens on a connected continent.</h2>
+        <p class="section-lead">Our market monitor is organised around regional context and cross-border connections. It will develop through sourced briefings and periodic market updates.</p>
+        <div class="market-grid">
+          <article class="market-card">
+            <span>Regional Lens 01</span>
+            <h3>East Africa</h3>
+            <p>Trade corridors, logistics networks, investment conditions, aviation links and regional integration.</p>
+          </article>
+          <article class="market-card">
+            <span>Regional Lens 02</span>
+            <h3>West & Central Africa</h3>
+            <p>Market access, infrastructure, industrial development and the connections linking regional economies.</p>
+          </article>
+          <article class="market-card">
+            <span>Regional Lens 03</span>
+            <h3>North & Southern Africa</h3>
+            <p>Trade relationships, energy and transport systems, sector development and wider continental connections.</p>
+          </article>
+        </div>
+        <p class="market-footnote">AFI does not publish live market statistics on this page. Data-led updates will include their source, reference period and publication date.</p>
+      </div>
+    </section>
+
+    <section class="publications" id="publications">
+      <div class="container">
+        <div class="section-kicker">Reports & Publications</div>
+        <h2 class="section-title">Research with context.<br>Insights with a purpose.</h2>
+        <p class="section-lead">A developing publication programme designed to make complex market themes accessible to business readers, institutions and international partners.</p>
+        <div class="publication-grid">
+          <article class="publication-card">
+            <div class="pub-type">Market Briefings</div>
+            <h3>Regional market perspectives</h3>
+            <p>Focused briefings on selected African markets, sectors and business conditions.</p>
+          </article>
+          <article class="publication-card">
+            <div class="pub-type">Sector Notes</div>
+            <h3>Trade, logistics & connectivity</h3>
+            <p>Examination of the systems and infrastructure that support regional commerce.</p>
+          </article>
+          <article class="publication-card">
+            <div class="pub-type">Special Reports</div>
+            <h3>Investment & development themes</h3>
+            <p>Longer-form analysis of cross-sector opportunities and strategic developments.</p>
+          </article>
+        </div>
+        <div class="editorial-standards"><strong>Our editorial commitment:</strong> AFI aims to distinguish verified information, analysis and opinion. Published research will identify relevant sources and dates; provisional themes will not be presented as completed reports.</div>
+      </div>
+    </section>
+
     <section class="regions" id="regions">
       <div class="container regions-grid">
         <div>
@@ -370,7 +493,10 @@
           <div class="section-kicker">Engage with AFI</div>
           <h2>Building connections through insight and informed dialogue.</h2>
         </div>
-        <a class="btn" href="mailto:africaforwardinsights@gmail.com">Contact Africa Forward Insights</a>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:africaforwardinsights@gmail.com">General Enquiries</a>
+          <a class="btn btn-outline-dark" href="mailto:africaforwardinsights.media@gmail.com">Media & Publications</a>
+        </div>
       </div>
     </section>
   </main>
@@ -393,6 +519,9 @@
           <div class="footer-links">
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
+            <a href="#insights">Insights & Analysis</a>
+            <a href="#markets">African Market Monitor</a>
+            <a href="#publications">Reports & Publications</a>
             <a href="#regions">Geographic Perspective</a>
             <a href="#approach">Our Approach</a>
           </div>
@@ -400,8 +529,8 @@
         <div>
           <div class="footer-heading">Contact</div>
           <div class="footer-links">
-            <a href="mailto:africaforwardinsights@gmail.com">africaforwardinsights@gmail.com</a>
-            <a href="mailto:africaforwardinsights.media@gmail.com">africaforwardinsights.media@gmail.com</a>
+            <a href="mailto:africaforwardinsights@gmail.com">General: africaforwardinsights@gmail.com</a>
+            <a href="mailto:africaforwardinsights.media@gmail.com">Media: africaforwardinsights.media@gmail.com</a>
             <a href="https://www.linkedin.com/company/africa-forward-insights/" target="_blank" rel="noopener noreferrer">AFI on LinkedIn ↗</a>
           </div>
         </div>
