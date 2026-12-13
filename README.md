@@ -1,72 +1,53 @@
-Africa Forward Insights (AFI)
-Understanding African Markets. Connecting Global Opportunities.
-Africa Forward Insights (AFI) is an independent African business intelligence and insights platform exploring the markets, sectors and connections shaping the continent's economic future. Our perspective is pan-African, with particular attention to East Africa.
-Editorial Focus
-Markets & Economic Trends — African economies, market dynamics and the wider business environment.
-Business & Investment — Investment climates, enterprise growth and sector opportunities.
-Trade & Logistics — Trade corridors, supply chains, ports and transport infrastructure.
-Aviation & Connectivity — Air links and networks connecting people, markets and commercial centres.
-Tourism & Destinations — Tourism development and the role of travel in cross-border connections.
-People & Development — Human capital, entrepreneurship, skills and inclusive economic progress.
-Platform Sections
-Insights & Analysis — Editorial perspectives and analytical briefings.
-African Market Monitor — Regional coverage organised around East, West, Central, North and Southern Africa.
-Reports & Publications — Market briefings, sector notes and special reports.
-AFI Newsroom — Articles and updates published through Pages CMS.
-Our Approach
-AFI is guided by three principles:
-Understand — Examine the economic, sectoral and regional context behind market developments.
-Connect — Consider how businesses, institutions, infrastructure and markets relate across borders.
-Advance — Encourage informed dialogue, stronger networks and constructive international engagement.
-Our guiding principle:
-Insight builds trust. Trust builds connections. Connections create opportunity.
-Editorial Commitment
-AFI aims to distinguish verified information, analysis and opinion. Published research should identify relevant sources and dates. Market statistics should include their source and reference period. Provisional themes are not presented as completed reports.
-Website Files
-index.html — Main responsive website, including the AFI Newsroom display.
-.pages.yml — Pages CMS configuration for editorial content and image uploads.
-content/posts/ — Markdown articles managed through Pages CMS.
-assets/uploads/ — Article cover images and other editorial images.
-grok_1793732848049.jpg — AFI logo used in the header and browser tab icon. Keep this file in the repository root with its exact filename.
-Publishing with GitHub Pages
-Open the repository Settings.
-Select Pages.
-Under Build and deployment, choose Deploy from a branch.
-Select the main branch and the / (root) folder.
-Save and allow GitHub Pages to deploy the site.
-The public website is:
-https://africaforwardinsights.github.io/africa-forward-insights/
-Publishing Articles with Pages CMS
-AFI uses Pages CMS as its editorial interface. Pages CMS edits files in this GitHub repository. Saving an article creates a Git commit; GitHub Pages then deploys the updated website.
-First-time access
-Open https://app.pagescms.org/.
-Sign in with the GitHub account that has write access to this repository.
-Authorize the Pages CMS GitHub App for africaforwardinsights/africa-forward-insights.
-Open the africa-forward-insights project.
-Select AFI Newsroom.
-Create or edit an article
-In AFI Newsroom, choose Create new article to add a post, or open an existing post to edit it.
-Complete the article title, publication date, category and short introduction.
-Add a Cover image using Select to choose an image already uploaded to the media library, or Upload to add a new image.
-Write or paste the article in Article body.
-Check Publish on website when the article is ready for public display. Leave it off to keep the post unpublished.
-Save the entry.
-Image guidance
-Upload editorial images through the Pages CMS media field where possible.
-The configured media directory is assets/uploads/.
-Keep the AFI logo in the repository root; it is not an article cover image.
-Use descriptive filenames, for example mombasa-port-containers.png.
-For this GitHub Pages project site, public image URLs must include the repository base path: /africa-forward-insights/assets/uploads/....
-If an image does not appear, check that the file exists in assets/uploads/, that the cover_image field points to the correct file, and that the saved CMS configuration uses the matching output path.
-After saving
-Allow a short time for GitHub Pages to finish deploying.
-Open the public website and refresh the page.
-Navigate to Newsroom and check the article card and cover image.
-If the update does not appear, check the repository's Actions or Deployments section for the latest github-pages deployment.
-Contact
-General Enquiries: africaforwardinsights@gmail.com
-Media & Publications: africaforwardinsights.media@gmail.com
-Social
-Africa Forward Insights on LinkedIn
-© Africa Forward Insights. All rights reserved.
-Independent insight. African perspective. Global outlook.
+# Africa Forward Insights (AFI)
+
+[![AFI LinkedIn](https://img.shields.io/badge/LINKEDIN-Africa_Forward_Insights-081827?style=for-the-badge)](https://www.linkedin.com/company/africa-forward-insights/)
+[![Research Services](https://img.shields.io/badge/PAID_RESEARCH-6_Services-d6ad62?style=for-the-badge)](#services)
+
+> **Understanding African Markets. Connecting Global Opportunities.**  
+> Independent African business intelligence and research platform exploring markets, trade, investment, logistics, aviation, tourism and connectivity across Africa, with a focus on East Africa.
+
+---
+
+## Overview & Design System
+
+* **Theme & Palette:** Deep navy surfaces (`#081827`, `#0d2235`, `#122d43`), warm gold accents (`#d6ad62`, `#efd39a`), light editorial paper (`#f4f6f7`, `#eaf0f3`), and crisp white cards (`#ffffff`).
+* **Typography:** Editorial `Georgia` serif display headings paired with clean sans-serif UI/body typography.
+* **Responsive Navigation:** Desktop top navigation bar, mobile slide-down menu (`#siteNav`), and smooth anchor scrolling across sections.
+
+---
+
+## Page Sections
+
+* **Hero (`#home`)** — Platform positioning, primary actions (`Discover AFI`, `Research Services`), and core perspective highlights (`Africa-wide perspective`, `East Africa priority`, `Independent insights`).
+* **Intro Strip** — Concise editorial statement on market insight and regional-to-global connections.
+* **About AFI (`#about`)** — Guiding principle panel and overview of AFI's independent pan-African and East Africa-focused outlook.
+* **Focus Areas (`#focus`)** — Six core thematic pillars:
+  1. `Markets & Economic Trends`
+  2. `Business & Investment`
+  3. `Trade & Logistics`
+  4. `Aviation & Connectivity`
+  5. `Tourism & Destinations`
+  6. `People & Development`
+* **AFI Paid Research Services (`#services`)** — Independent commercial section featuring six commissioned research deliverables with direct scope inquiry links (`africaforwardinsights@gmail.com`):
+  1. `Market Entry & Opportunity Brief`
+  2. `Trade Corridor & Logistics Diagnostic`
+  3. `Sector & Value-Chain Mapping`
+  4. `Investment Climate & Risk Landscape`
+  5. `Counterparty & Ecosystem Mapping`
+  6. `Bespoke Executive Briefing`
+* **AFI Insights & Analysis (`#insights`)** — Featured regional briefing card highlighting *East Africa’s Trade Corridors: A Regional Perspective*.
+* **AFI Newsroom (`#newsroom`)** — Dynamic loader (`loadAFINews()`) fetching Markdown posts with YAML front matter from `https://api.github.com/repos/africaforwardinsights/africa-forward-insights/contents/content/posts?ref=main`, rendering expandable articles, cover image fallbacks, and an editorial link to Pages CMS (`https://app.pagescms.org/`).
+* **African Market Monitor (`#markets`)** — Regional lenses covering `East Africa`, `West & Central Africa`, and `North & Southern Africa`.
+* **Reports & Publications (`#publications`)** — Publication tracks (`Market Briefings`, `Sector Notes`, `Special Reports`) and editorial standards statement.
+* **Geographic Perspective (`#regions`)** — Pan-African coverage and East Africa regional focus.
+* **How We Think (`#approach`)** — Three-step methodology: `01 / Understand`, `02 / Connect`, and `03 / Advance`.
+* **Connect & Footer (`#contact`)** — Direct contact actions and footer navigation.
+
+---
+
+## Contacts & Repository Links
+
+* **General & Research Enquiries:** `africaforwardinsights@gmail.com`
+* **Media & Publications:** `africaforwardinsights.media@gmail.com`
+* **LinkedIn:** `https://www.linkedin.com/company/africa-forward-insights/`
+* **CMS / Editorial Portal:** `https://app.pagescms.org/`
