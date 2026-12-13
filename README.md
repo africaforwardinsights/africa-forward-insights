@@ -41,13 +41,15 @@
 * **Reports & Publications (`#publications`)** — Publication tracks (`Market Briefings`, `Sector Notes`, `Special Reports`) and editorial standards statement.
 * **Geographic Perspective (`#regions`)** — Pan-African coverage and East Africa regional focus.
 * **How We Think (`#approach`)** — Three-step methodology: `01 / Understand`, `02 / Connect`, and `03 / Advance`.
-* **Connect & Footer (`#contact`)** — Direct contact actions and footer navigation.
+* **Connect & Footer (`#contact`)** — Direct contact actions and footer navigation with social channels (`LinkedIn`, `Facebook`, `X`).
 
 ---
 
-## Contacts & Repository Links
+## Contacts & Social Channels
 
 * **General & Research Enquiries:** `africaforwardinsights@gmail.com`
 * **Media & Publications:** `africaforwardinsights.media@gmail.com`
 * **LinkedIn:** `https://www.linkedin.com/company/africa-forward-insights/`
+* **Facebook:** `https://www.facebook.com/share/1EY2VehXNt/`
+* **X:** `https://x.com/AFIInsights`
 * **CMS / Editorial Portal:** `https://app.pagescms.org/`
