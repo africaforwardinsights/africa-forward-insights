@@ -51,8 +51,8 @@
     .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
     .brand-name strong { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
     .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .19em; text-transform: uppercase; margin-top: 5px; }
-    .nav-links { display: flex; align-items: center; gap: 29px; font-size: 12px; color: #d4dce3; }
-    .nav-links a { transition: color .2s ease; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 12px; color: #d4dce3; }
+    .nav-links a { transition: color .2s ease; white-space: nowrap; }
     .nav-links a:hover { color: var(--gold-light); }
     .nav-cta {
       border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
@@ -132,6 +132,43 @@
     .card-number { color: #b38a49; font-family: Georgia,serif; font-size: 17px; }
     .focus-card h3 { font-family: Georgia,serif; font-weight: 400; font-size: 23px; color: #142a3d; margin: 22px 0 10px; }
     .focus-card p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.75; }
+
+    /* Paid Research & Advisory Services Section */
+    .services-sec { background: #f4f6f7; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+    .service-card {
+      background: #ffffff; border: 1px solid #e1e7eb; border-radius: 13px;
+      padding: 29px 27px; display: flex; flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .service-code { color: #b38a49; font-family: Georgia, serif; font-size: 17px; }
+    .service-badge {
+      color: #9a7840; font-size: 10px; font-weight: 800; letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .service-card h3 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 23px;
+      line-height: 1.28; color: #142a3d; margin: 20px 0 11px;
+    }
+    .service-card p { color: var(--muted); font-size: 13px; margin: 0 0 18px; line-height: 1.75; }
+    .service-meta {
+      margin-top: auto; padding-top: 15px; border-top: 1px solid #e7ecef;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .service-scope { color: #142a3d; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .service-link {
+      color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; transition: color .2s ease;
+    }
+    .service-link:hover { color: #142a3d; }
+    .services-footnote {
+      margin-top: 28px; padding: 20px 24px; background: #ffffff;
+      border: 1px solid #e1e7eb; border-left: 2px solid var(--gold);
+      border-radius: 10px; color: #5e6e7b; font-size: 12px;
+    }
+
     .insights { background: #fff; }
     .insights-feature {
       display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden;
@@ -232,9 +269,9 @@
     .footer-bottom strong { color: #c4ced6; font-weight: 500; }
     @media (max-width: 900px) {
       .nav-links { gap: 14px; font-size: 11px; }
-      .nav-links a:nth-child(4), .nav-links a:nth-child(5) { display: none; }
+      .nav-links a:nth-child(4), .nav-links a:nth-child(5), .nav-links a:nth-child(6), .nav-links a:nth-child(7) { display: none; }
       .about-grid, .regions-grid { gap: 45px; }
-      .focus-grid { grid-template-columns: repeat(2,1fr); }
+      .focus-grid, .services-grid { grid-template-columns: repeat(2,1fr); }
       .insights-feature { grid-template-columns: 1fr 1fr; }
       .market-grid, .publication-grid { grid-template-columns: repeat(2,1fr); }
     }
@@ -252,7 +289,7 @@
         background: #0a1c2c; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
       }
       .nav-links.open { display: flex; }
-      .nav-links a:nth-child(4) { display: block; }
+      .nav-links a { display: block !important; }
       .hero { min-height: 680px; padding: 130px 0 65px; }
       .hero::before { width: 390px; height: 390px; right: -220px; top: 210px; }
       .hero-lead { font-size: 15px; }
@@ -267,8 +304,8 @@
       .about-panel blockquote { font-size: 26px; }
       .section-heading-row { display: block; margin-bottom: 32px; }
       .section-heading-row .section-lead { margin-top: 15px; }
-      .focus-grid { grid-template-columns: 1fr; gap: 12px; }
-      .focus-card { min-height: 0; padding: 26px; }
+      .focus-grid, .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .focus-card, .service-card { min-height: 0; padding: 26px; }
       .regions-grid { gap: 35px; }
       .approach-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
       .connect-inner { display: block; padding: 48px 0; }
@@ -297,6 +334,7 @@
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
+        <a href="#services">Research Services</a>
         <a href="#insights">Insights</a>
         <a href="#newsroom">Newsroom</a>
         <a href="#markets">Markets</a>
@@ -317,7 +355,7 @@
           <p class="hero-lead">Africa Forward Insights explores the forces shaping African markets — from trade and investment to logistics, infrastructure and regional connectivity.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#about">Discover AFI</a>
-            <a class="btn btn-outline" href="#focus">Explore Our Focus</a>
+            <a class="btn btn-outline" href="#services">Research Services</a>
           </div>
           <div class="hero-note">
             <span>Africa-wide perspective</span>
@@ -391,6 +429,103 @@
             <h3>People & Development</h3>
             <p>Human capital, entrepreneurship, skills and the broader foundations of inclusive economic progress.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Independent Commercial Section: Six Paid Research Services -->
+    <section class="services-sec" id="services">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <div class="section-kicker">AFI Paid Research Services</div>
+            <h2 class="section-title">Commissioned research<br>for commercial decisions.</h2>
+          </div>
+          <p class="section-lead">Six dedicated research deliverables tailored for companies, exporters, investors and institutions entering or operating in African markets.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">01</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Market Entry &amp; Opportunity Brief</h3>
+            <p>Targeted assessment of market demand, regulatory context, competitive dynamics and entry pathways for a specific African country or sector.</p>
+            <div class="service-meta">
+              <span class="service-scope">Custom Brief · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Market%20Entry%20%26%20Opportunity%20Brief">Request Scope ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">02</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Trade Corridor &amp; Logistics Diagnostic</h3>
+            <p>Practical evaluation of transport corridors, port and border friction points, route reliability and supply-chain considerations across East Africa and regional hubs.</p>
+            <div class="service-meta">
+              <span class="service-scope">Corridor Note · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Trade%20Corridor%20%26%20Logistics%20Diagnostic">Request Scope ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">03</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Sector &amp; Value-Chain Mapping</h3>
+            <p>Structured overview of key actors, sourcing channels, pricing structures and commercial bottlenecks within priority sectors such as agribusiness, trade and tourism.</p>
+            <div class="service-meta">
+              <span class="service-scope">Sector Report · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Sector%20%26%20Value-Chain%20Mapping">Request Scope ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">04</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Investment Climate &amp; Risk Landscape</h3>
+            <p>Balanced analysis of macroeconomic conditions, policy shifts, operating risks and practical factors affecting capital deployment and long-term projects.</p>
+            <div class="service-meta">
+              <span class="service-scope">Risk Dossier · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Investment%20Climate%20%26%20Risk%20Landscape">Request Scope ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">05</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Counterparty &amp; Ecosystem Mapping</h3>
+            <p>Identification and structured overview of relevant industry associations, commercial institutions, service providers and market stakeholders in target territories.</p>
+            <div class="service-meta">
+              <span class="service-scope">Stakeholder Map · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Counterparty%20%26%20Ecosystem%20Mapping">Request Scope ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-code">06</span>
+              <span class="service-badge">Paid Research</span>
+            </div>
+            <h3>Bespoke Executive Briefing</h3>
+            <p>Tailored research memo or leadership briefing prepared around specific client questions, regional comparisons or cross-border partnership planning.</p>
+            <div class="service-meta">
+              <span class="service-scope">Executive Memo · Scope on Request</span>
+              <a class="service-link" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Paid%20Research%20-%20Bespoke%20Executive%20Briefing">Request Scope ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-footnote">
+          <strong>Commercial scope &amp; engagement:</strong> All paid research services are scoped individually based on geography, depth of research and delivery timeline. Contact <a href="mailto:africaforwardinsights@gmail.com"><strong>africaforwardinsights@gmail.com</strong></a> for terms, availability and tailored proposals.
         </div>
       </div>
     </section>
@@ -555,6 +690,7 @@
           <div class="footer-links">
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
+            <a href="#services">Research Services</a>
             <a href="#insights">Insights & Analysis</a>
             <a href="#newsroom">AFI Newsroom</a>
             <a href="#markets">African Market Monitor</a>
