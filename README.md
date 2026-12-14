@@ -1,55 +1,39 @@
-# Africa Forward Insights (AFI)
+# Africa Forward Insights (`africa-forward-insights`)
 
-[![AFI LinkedIn](https://img.shields.io/badge/LINKEDIN-Africa_Forward_Insights-081827?style=for-the-badge)](https://www.linkedin.com/company/africa-forward-insights/)
-[![Research Services](https://img.shields.io/badge/PAID_RESEARCH-6_Services-d6ad62?style=for-the-badge)](#services)
+ვებ-პლატფორმა **Africa Forward Insights**-ისთვის (`https://africaforwardinsights.github.io/africa-forward-insights/`) — დამოუკიდებელი აფრიკული ბიზნეს-ანალიტიკისა და ხედვების პლატფორმა, რომელიც იკვლევს ბაზრებს, ვაჭრობას, ინვესტიციებს, ლოგისტიკასა და კავშირებს აფრიკის მასშტაბით (აღმოსავლეთ აფრიკაზე განსაკუთრებული აქცენტით) და აერთიანებს Pages CMS-ის Newsroom-სა და 6-საათიანი სინქრონიზაციის მოდელს.
 
-> **Understanding African Markets. Connecting Global Opportunities.**  
-> Independent African business intelligence and research platform exploring markets, trade, investment, logistics, aviation, tourism and connectivity across Africa, with a focus on East Africa.
+## ძირითადი სექციები და ფუნქციონალი
 
----
+* **ჰერო და შესავალი ბლოკი (`#home`, `.intro-strip`):** პლატფორმის ხედვა, სწრაფი გადასვლის ღილაკები (`Discover AFI`, `Research Services`) და ძირითადი პრიორიტეტები (`Africa-wide perspective`, `East Africa priority`, `Independent insights`).
+* **შესახებ (`#about`):** AFI-ის მისია და პრინციპი (*„Insight builds trust. Trust builds connections. Connections create opportunity.“*).
+* **ფოკუს-მიმართულებები (`#focus`):** 6 ძირითადი ბარათი (`.focus-grid`) — `01 / Markets`, `02 / Investment`, `03 / Trade`, `04 / Connectivity`, `05 / Tourism`, `06 / Development`.
+* **ფასიანი კვლევითი სერვისები (`#services`):** 6 საკომისიო კვლევის შეთავაზება (`.services-grid`) ელფოსტაზე მოთხოვნის ბმულებით (`africaforwardinsights@gmail.com`) — *Market Entry & Opportunity Brief*, *Trade Corridor & Logistics Diagnostic*, *Sector & Value-Chain Mapping*, *Investment Climate & Risk Landscape*, *Counterparty & Ecosystem Mapping* და *Bespoke Executive Briefing*.
+* **Insights & Analysis (`#insights`):** სარედაქციო თემა *East Africa’s Trade Corridors: A Regional Perspective* და კონტაქტის ბმული (`africaforwardinsights.media@gmail.com`).
+* **AFI Newsroom (`#newsroom`):**
+  * `.feed-cycle-box`: `Unified Feed Stand-By · 6h Cycle` ბეიჯი, `ბოლო სინქრონიზაცია` / `შემდეგი 6h ციკლი` დროის მაჩვენებელი (12-საათიანი ფორმატით, `#afiFeedSyncTime`) და `განახლება (6h Sync)` ღილაკი (`triggerAFISixHourSync(true)`), 6-საათიანი (`6 * 60 * 60 * 1000` ms) ციკლით (`afiFeedCycle_6h_v1`).
+  * `.feed-standby-card`: სტატუსის ბლოკი დამტკიცებული ჩანაწერების ლოდინის შესახებ (წყაროები: UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები; კატეგორიები A/B/C).
+  * `#afiNewsGrid`: GitHub API-დან (`content/posts`, `main` ტოტი) Pages CMS Markdown პოსტების დინამიკური ჩატვირთვა, YAML front matter-ის პარსინგი, Markdown-ის HTML-ად გარდაქმნა და სურათების fallback-ები.
+  * `Editorial login ↗` ბმული (`https://app.pagescms.org/`).
+* **African Market Monitor (`#markets`):** 3 რეგიონული მიმართულება (*East Africa*, *West & Central Africa*, *North & Southern Africa*).
+* **Reports & Publications (`#publications`):** 3 პუბლიკაციის მიმართულება (*Market Briefings*, *Sector Notes*, *Special Reports*) და სარედაქციო სტანდარტების ბლოკი.
+* **Geographic Perspective (`#regions`):** პან-აფრიკული ხედვა, East Africa in Focus ბლოკი და 6 რეგიონული ჩამონათვალი.
+* **How We Think (`#approach`):** 3-საფეხურიანი მიდგომა (`01 / Understand`, `02 / Connect`, `03 / Advance`).
+* **კონტაქტი და ფუტერი (`#contact`, `footer`):** ელფოსტები (`africaforwardinsights@gmail.com`, `africaforwardinsights.media@gmail.com`), LinkedIn, Facebook, X, ლოგო (`grok_1793732848049.jpg`) და რესპონსიული ნავიგაციის მენიუ.
 
-## Overview & Design System
+## ფაილები და აქტივები
 
-* **Theme & Palette:** Deep navy surfaces (`#081827`, `#0d2235`, `#122d43`), warm gold accents (`#d6ad62`, `#efd39a`), light editorial paper (`#f4f6f7`, `#eaf0f3`), and crisp white cards (`#ffffff`).
-* **Typography:** Editorial `Georgia` serif display headings paired with clean sans-serif UI/body typography.
-* **Responsive Navigation:** Desktop top navigation bar, mobile slide-down menu (`#siteNav`), and smooth anchor scrolling across sections.
+პროექტი იყენებს `index.html` ფაილს, `content/posts/*.md` პოსტებს და აქტივებს:
+* `grok_1793732848049.jpg` — Favicon და Brand Logo
+* `content/posts/*.md` — Pages CMS-ის პუბლიკაციები GitHub რეპოზიტორიუმში (`africaforwardinsights/africa-forward-insights`)
+* პოსტების სურათები (პირველადი გზა, საიტის ძირითადი დირექტორია `/africa-forward-insights/` და `/africa-forward-insights/assets/uploads/`)
 
----
+## გაშვება და გამოქვეყნება
 
-## Page Sections
+1. განათავსეთ `index.html`, `grok_1793732848049.jpg` და `content/posts/` საქაღალდე რეპოზიტორიუმში.
+2. გამოაქვეყნეთ **GitHub Pages**-ის საშუალებით (`Settings → Pages → Deploy from a branch`, `main`) და საჭიროებისამებრ მართეთ პოსტები **Pages CMS**-ში (`https://app.pagescms.org/`).
 
-* **Hero (`#home`)** — Platform positioning, primary actions (`Discover AFI`, `Research Services`), and core perspective highlights (`Africa-wide perspective`, `East Africa priority`, `Independent insights`).
-* **Intro Strip** — Concise editorial statement on market insight and regional-to-global connections.
-* **About AFI (`#about`)** — Guiding principle panel and overview of AFI's independent pan-African and East Africa-focused outlook.
-* **Focus Areas (`#focus`)** — Six core thematic pillars:
-  1. `Markets & Economic Trends`
-  2. `Business & Investment`
-  3. `Trade & Logistics`
-  4. `Aviation & Connectivity`
-  5. `Tourism & Destinations`
-  6. `People & Development`
-* **AFI Paid Research Services (`#services`)** — Independent commercial section featuring six commissioned research deliverables with direct scope inquiry links (`africaforwardinsights@gmail.com`):
-  1. `Market Entry & Opportunity Brief`
-  2. `Trade Corridor & Logistics Diagnostic`
-  3. `Sector & Value-Chain Mapping`
-  4. `Investment Climate & Risk Landscape`
-  5. `Counterparty & Ecosystem Mapping`
-  6. `Bespoke Executive Briefing`
-* **AFI Insights & Analysis (`#insights`)** — Featured regional briefing card highlighting *East Africa’s Trade Corridors: A Regional Perspective*.
-* **AFI Newsroom (`#newsroom`)** — Dynamic loader (`loadAFINews()`) fetching Markdown posts with YAML front matter from `https://api.github.com/repos/africaforwardinsights/africa-forward-insights/contents/content/posts?ref=main`, rendering expandable articles, cover image fallbacks, and an editorial link to Pages CMS (`https://app.pagescms.org/`).
-* **African Market Monitor (`#markets`)** — Regional lenses covering `East Africa`, `West & Central Africa`, and `North & Southern Africa`.
-* **Reports & Publications (`#publications`)** — Publication tracks (`Market Briefings`, `Sector Notes`, `Special Reports`) and editorial standards statement.
-* **Geographic Perspective (`#regions`)** — Pan-African coverage and East Africa regional focus.
-* **How We Think (`#approach`)** — Three-step methodology: `01 / Understand`, `02 / Connect`, and `03 / Advance`.
-* **Connect & Footer (`#contact`)** — Direct contact actions and footer navigation with social channels (`LinkedIn`, `Facebook`, `X`).
+## კონტაქტი
 
----
-
-## Contacts & Social Channels
-
-* **General & Research Enquiries:** `africaforwardinsights@gmail.com`
-* **Media & Publications:** `africaforwardinsights.media@gmail.com`
-* **LinkedIn:** `https://www.linkedin.com/company/africa-forward-insights/`
-* **Facebook:** `https://www.facebook.com/share/1EY2VehXNt/`
-* **X:** `https://x.com/AFIInsights`
-* **CMS / Editorial Portal:** `https://app.pagescms.org/`
+* **ზოგადი მოთხოვნები:** `africaforwardinsights@gmail.com`
+* **მედია და პუბლიკაციები:** `africaforwardinsights.media@gmail.com`
+* **სოციალური არხები:** LinkedIn (`africa-forward-insights`), Facebook, X (`@AFIInsights`)
