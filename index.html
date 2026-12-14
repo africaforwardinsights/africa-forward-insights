@@ -212,7 +212,7 @@
     .editorial-standards { margin-top: 35px; padding: 24px 27px; border-left: 2px solid var(--gold); background: #f5f7f8; color: #5e6e7b; font-size: 13px; }
     .newsroom { background: #f4f6f7; }
 
-    /* 6-საათიანი სინქრონიზაციის მოდელი */
+    /* 6-Hour Synchronization Stand-By Model */
     .feed-cycle-box {
       background: var(--navy); color: var(--white);
       border: 1px solid rgba(214,173,98,.32); border-radius: 14px;
@@ -609,12 +609,12 @@
             <span class="feed-badge">Unified Feed Stand-By · 6h Cycle</span>
             <div class="feed-sync-meta">
               <span class="feed-sync-time" id="afiFeedSyncTime"></span>
-              <button type="button" class="feed-sync-btn" onclick="triggerAFISixHourSync(true)">განახლება (6h Sync)</button>
+              <button type="button" class="feed-sync-btn" onclick="triggerAFISixHourSync(true)">Refresh (6h Sync)</button>
             </div>
           </div>
           <div class="feed-standby-card">
-            <h3>ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.</h3>
-            <p>სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.</p>
+            <h3>No approved records are currently loaded.</h3>
+            <p>Once the 6-hour channel for server sources (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC and official tourism agencies) is connected, verified publications will appear here.</p>
             <p>Categories: A. Global Economy &amp; Business · B. Tourism &amp; Travel · C. East Africa &amp; Georgia</p>
           </div>
         </div>
@@ -834,7 +834,7 @@
       const nextStr = formatClock12(new Date(stamp + SIX_HOURS_MS));
       const el = document.getElementById('afiFeedSyncTime');
       if (el) {
-        el.innerHTML = `ბოლო სინქრონიზაცია: ${lastStr} · შემდეგი 6h ციკლი:<br>${nextStr}`;
+        el.innerHTML = `Last sync: ${lastStr} · Next 6h cycle:<br>${nextStr}`;
       }
     }
 
