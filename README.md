@@ -10,8 +10,8 @@
 * **ფასიანი კვლევითი სერვისები (`#services`):** 6 საკომისიო კვლევის შეთავაზება (`.services-grid`) ელფოსტაზე მოთხოვნის ბმულებით (`africaforwardinsights@gmail.com`) — *Market Entry & Opportunity Brief*, *Trade Corridor & Logistics Diagnostic*, *Sector & Value-Chain Mapping*, *Investment Climate & Risk Landscape*, *Counterparty & Ecosystem Mapping* და *Bespoke Executive Briefing*.
 * **Insights & Analysis (`#insights`):** სარედაქციო თემა *East Africa’s Trade Corridors: A Regional Perspective* და კონტაქტის ბმული (`africaforwardinsights.media@gmail.com`).
 * **AFI Newsroom (`#newsroom`):**
-  * `.feed-cycle-box`: `Unified Feed Stand-By · 6h Cycle` ბეიჯი, `ბოლო სინქრონიზაცია` / `შემდეგი 6h ციკლი` დროის მაჩვენებელი (12-საათიანი ფორმატით, `#afiFeedSyncTime`) და `განახლება (6h Sync)` ღილაკი (`triggerAFISixHourSync(true)`), 6-საათიანი (`6 * 60 * 60 * 1000` ms) ციკლით (`afiFeedCycle_6h_v1`).
-  * `.feed-standby-card`: სტატუსის ბლოკი დამტკიცებული ჩანაწერების ლოდინის შესახებ (წყაროები: UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები; კატეგორიები A/B/C).
+  * `.feed-cycle-box`: `Unified Feed Stand-By · 6h Cycle` ბეიჯი, `Last sync` / `Next 6h cycle` დროის მაჩვენებელი (12-საათიანი ფორმატით, `#afiFeedSyncTime`) და `Refresh (6h Sync)` ღილაკი (`triggerAFISixHourSync(true)`), 6-საათიანი (`6 * 60 * 60 * 1000` ms) ციკლით (`afiFeedCycle_6h_v1`).
+  * `.feed-standby-card`: სტატუსის ბლოკი ინგლისურ ენაზე (`No approved records are currently loaded.`) სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC and official tourism agencies) 6-საათიანი არხის და კატეგორიების (`Categories: A. Global Economy & Business · B. Tourism & Travel · C. East Africa & Georgia`) მითითებით.
   * `#afiNewsGrid`: GitHub API-დან (`content/posts`, `main` ტოტი) Pages CMS Markdown პოსტების დინამიკური ჩატვირთვა, YAML front matter-ის პარსინგი, Markdown-ის HTML-ად გარდაქმნა და სურათების fallback-ები.
   * `Editorial login ↗` ბმული (`https://app.pagescms.org/`).
 * **African Market Monitor (`#markets`):** 3 რეგიონული მიმართულება (*East Africa*, *West & Central Africa*, *North & Southern Africa*).
