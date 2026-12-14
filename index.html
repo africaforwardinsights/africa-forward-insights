@@ -211,7 +211,55 @@
     .publication-card p { color: var(--muted); font-size: 13px; margin: 0; }
     .editorial-standards { margin-top: 35px; padding: 24px 27px; border-left: 2px solid var(--gold); background: #f5f7f8; color: #5e6e7b; font-size: 13px; }
     .newsroom { background: #f4f6f7; }
-    .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 38px; }
+
+    /* 6-საათიანი სინქრონიზაციის მოდელი */
+    .feed-cycle-box {
+      background: var(--navy); color: var(--white);
+      border: 1px solid rgba(214,173,98,.32); border-radius: 14px;
+      padding: 24px 26px; margin-top: 28px; box-shadow: var(--shadow);
+    }
+    .feed-cycle-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 14px; padding-bottom: 16px;
+      margin-bottom: 16px; border-bottom: 1px solid var(--line);
+    }
+    .feed-badge {
+      display: inline-flex; align-items: center; padding: 8px 16px;
+      border-radius: 999px; background: rgba(214,173,98,.14);
+      border: 1px solid rgba(214,173,98,.45); color: var(--gold-light);
+      font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    }
+    .feed-sync-meta {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    }
+    .feed-sync-time {
+      font-size: 13px; color: #e2eaf0; line-height: 1.5;
+    }
+    .feed-sync-btn {
+      padding: 8px 18px; border-radius: 999px; background: transparent;
+      border: 1px solid rgba(214,173,98,.48); color: var(--gold-light);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .feed-sync-btn:hover {
+      background: var(--gold); border-color: var(--gold); color: #101e2a;
+    }
+    .feed-standby-card {
+      background: var(--navy-2); border: 1px solid rgba(214,173,98,.32);
+      border-radius: 12px; padding: 22px 24px;
+    }
+    .feed-standby-card h3 {
+      margin: 0 0 12px; font-family: Georgia, serif; font-weight: 400;
+      font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; color: var(--white);
+    }
+    .feed-standby-card p {
+      margin: 0 0 10px; font-size: 14px; color: #c7d3dd; line-height: 1.7;
+    }
+    .feed-standby-card p:last-child {
+      margin-bottom: 0; color: #9eb0be; font-size: 13px;
+    }
+
+    .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
     .news-card { background: #fff; border: 1px solid #e1e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
     .news-card img { width: 100%; height: 175px; object-fit: cover; background: #dfe6ea; }
     .news-card-body { padding: 23px; display: flex; flex-direction: column; flex: 1; }
@@ -232,7 +280,7 @@
     .news-loading { color: #657585; font-size: 13px; }
     .news-admin-link { display: inline-flex; margin-top: 24px; color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 700px) { .news-grid { grid-template-columns: 1fr; } .news-card img { height: 195px; } }
+    @media (max-width: 700px) { .news-grid { grid-template-columns: 1fr; } .news-card img { height: 195px; } .feed-cycle-box { padding: 18px; } .feed-standby-card { padding: 18px; } }
     .regions { background: var(--navy); color: white; position: relative; overflow: hidden; }
     .regions::before { content: ""; position: absolute; width: 530px; height: 530px; border: 1px solid rgba(214,173,98,.15); border-radius: 50%; right: -180px; top: -150px; box-shadow: 0 0 0 60px rgba(214,173,98,.025), 0 0 0 120px rgba(214,173,98,.02); }
     .regions .section-title { color: white; }
@@ -555,6 +603,22 @@
         <div class="section-kicker">AFI Newsroom</div>
         <h2 class="section-title">Latest insights & updates.</h2>
         <p class="section-lead">News, analysis and editorial perspectives from Africa Forward Insights.</p>
+
+        <div class="feed-cycle-box">
+          <div class="feed-cycle-top">
+            <span class="feed-badge">Unified Feed Stand-By · 6h Cycle</span>
+            <div class="feed-sync-meta">
+              <span class="feed-sync-time" id="afiFeedSyncTime"></span>
+              <button type="button" class="feed-sync-btn" onclick="triggerAFISixHourSync(true)">განახლება (6h Sync)</button>
+            </div>
+          </div>
+          <div class="feed-standby-card">
+            <h3>ამჟამად დამტკიცებული ჩანაწერები არ არის დატვირთული.</h3>
+            <p>სერვერული წყაროების (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC და ოფიციალური ტურიზმის უწყებები) 6-საათიანი არხის მიერთების შემდეგ დადასტურებული პუბლიკაციები აქ გამოჩნდება.</p>
+            <p>Categories: A. Global Economy &amp; Business · B. Tourism &amp; Travel · C. East Africa &amp; Georgia</p>
+          </div>
+        </div>
+
         <div class="news-grid" id="afiNewsGrid" aria-live="polite">
           <div class="news-empty">Loading the latest AFI publications…</div>
         </div>
@@ -735,6 +799,58 @@
       });
     });
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+    const AFI_FEED_CYCLE_KEY = 'afiFeedCycle_6h_v1';
+
+    function formatClock12(dateObj) {
+      const h = dateObj.getHours();
+      const m = String(dateObj.getMinutes()).padStart(2, '0');
+      const period = h >= 12 ? 'PM' : 'AM';
+      const h12 = String(h % 12 || 12).padStart(2, '0');
+      return `${h12}:${m} ${period}`;
+    }
+
+    function loadAFIFeedCycle() {
+      try {
+        const raw = localStorage.getItem(AFI_FEED_CYCLE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.lastSync === 'number') return parsed;
+        }
+      } catch (_) {}
+      return { lastSync: Date.now() };
+    }
+
+    function saveAFIFeedCycle(lastSync) {
+      try {
+        localStorage.setItem(AFI_FEED_CYCLE_KEY, JSON.stringify({ lastSync }));
+      } catch (_) {}
+    }
+
+    function renderAFIFeedSync(lastSync) {
+      const stamp = lastSync || Date.now();
+      const lastStr = formatClock12(new Date(stamp));
+      const nextStr = formatClock12(new Date(stamp + SIX_HOURS_MS));
+      const el = document.getElementById('afiFeedSyncTime');
+      if (el) {
+        el.innerHTML = `ბოლო სინქრონიზაცია: ${lastStr} · შემდეგი 6h ციკლი:<br>${nextStr}`;
+      }
+    }
+
+    function triggerAFISixHourSync(force) {
+      const state = loadAFIFeedCycle();
+      const now = Date.now();
+      if (force || !state.lastSync || (now - state.lastSync >= SIX_HOURS_MS)) {
+        saveAFIFeedCycle(now);
+        renderAFIFeedSync(now);
+      } else {
+        renderAFIFeedSync(state.lastSync);
+      }
+    }
+
+    triggerAFISixHourSync(false);
+    setInterval(() => triggerAFISixHourSync(false), SIX_HOURS_MS);
 
     // AFI Newsroom: load published Pages CMS Markdown posts from GitHub.
     (async function loadAFINews() {
