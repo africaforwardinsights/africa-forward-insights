@@ -4,18 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#081827">
-  <meta name="description" content="Africa Forward Insights is an independent African business intelligence and insights platform exploring markets, trade, investment, logistics and connectivity across Africa, with a focus on East Africa.">
-  <title>Africa Forward Insights | Understanding African Markets</title>
+  <meta name="description" content="Africa Forward Insights (AFI) is an independent African business intelligence platform exploring markets, trade, investment, connectivity, tourism, sustainable economic development, and ONE PLATE — An AFI Initiative.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Africa Forward Insights | Understanding African Markets &amp; ONE PLATE">
+  <meta property="og:description" content="Independent African business intelligence, market research, trade and investment perspectives, and ONE PLATE — An AFI Initiative exploring practical, economically sustainable food access.">
+  <meta property="og:image" content="grok_1793732848049.jpg">
+  <title>Africa Forward Insights | Understanding African Markets &amp; ONE PLATE</title>
   <link rel="icon" type="image/jpeg" href="grok_1793732848049.jpg">
   <style>
     :root {
       --navy: #081827;
       --navy-2: #0d2235;
       --navy-3: #122d43;
+      --green: #0f2f28;
+      --green-2: #163d34;
       --gold: #d6ad62;
       --gold-light: #efd39a;
       --ink: #172838;
-      --muted: #657585;
+      --muted: #5d6e7e;
       --paper: #f4f6f7;
       --white: #ffffff;
       --line: rgba(255,255,255,.13);
@@ -30,110 +37,285 @@
       color: var(--ink);
       background: var(--paper);
       line-height: 1.65;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--gold);
+      color: #101e2a;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
     .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
     .topline { height: 4px; background: linear-gradient(90deg, var(--gold), #f2dfb5 48%, var(--gold)); }
     header {
-      position: absolute; inset: 4px 0 auto; z-index: 10;
+      position: absolute; inset: 4px 0 auto; z-index: 20;
       color: var(--white);
     }
     .nav {
       min-height: 92px; display: flex; align-items: center; justify-content: space-between;
-      gap: 28px; border-bottom: 1px solid var(--line);
+      gap: 20px; border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 235px; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 220px; flex-shrink: 0; }
     .brand-logo {
       width: 58px; height: 58px; flex: 0 0 58px; display: block;
       object-fit: cover; object-position: top center; border-radius: 50%;
       border: 1px solid rgba(214,173,98,.8); background: #fff;
     }
     .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
-    .brand-name strong { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
-    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .19em; text-transform: uppercase; margin-top: 5px; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 12px; color: #d4dce3; }
+    .brand-name strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #d4dce3; }
     .nav-links a { transition: color .2s ease; white-space: nowrap; }
     .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a.nav-oneplate {
+      color: var(--gold-light);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(214,173,98,.45);
+      padding-bottom: 2px;
+    }
     .nav-cta {
       border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
-      padding: 11px 17px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
-      text-transform: uppercase; white-space: nowrap;
+      padding: 11px 16px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
+      text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+      transition: background .2s ease, color .2s ease;
     }
-    .menu-toggle { display: none; background: none; color: white; border: 1px solid var(--line); padding: 9px 12px; border-radius: 4px; font-size: 20px; }
+    .nav-cta:hover { background: var(--gold); color: #101e2a; }
+    .menu-toggle {
+      display: none; background: none; color: white; border: 1px solid var(--line);
+      padding: 9px 12px; border-radius: 4px; font-size: 20px; cursor: pointer; line-height: 1;
+    }
     .hero {
       min-height: 720px; position: relative; overflow: hidden; color: white;
       background:
-        linear-gradient(90deg, rgba(5,19,32,.97) 0%, rgba(7,25,42,.88) 49%, rgba(7,25,42,.54) 100%),
+        linear-gradient(90deg, rgba(5,19,32,.97) 0%, rgba(7,25,42,.89) 50%, rgba(12,37,43,.62) 100%),
         radial-gradient(circle at 78% 40%, rgba(214,173,98,.19), transparent 28%),
-        linear-gradient(135deg, #102c43 0%, #081827 58%, #10283b 100%);
-      display: flex; align-items: center; padding: 150px 0 90px;
+        linear-gradient(135deg, #102c43 0%, #081827 56%, #0f2f28 100%);
+      display: flex; align-items: center; padding: 148px 0 88px;
     }
     .hero::before {
       content: ""; position: absolute; width: 610px; height: 610px; right: -60px; top: 95px;
       border: 1px solid rgba(214,173,98,.16); border-radius: 50%;
       box-shadow: 0 0 0 55px rgba(214,173,98,.025), 0 0 0 110px rgba(214,173,98,.02);
+      pointer-events: none;
     }
     .hero::after {
       content: "AFRICA"; position: absolute; right: 4%; bottom: 7%;
       font-size: clamp(70px, 13vw, 180px); font-weight: 800; letter-spacing: .08em;
       color: rgba(255,255,255,.025); line-height: 1; pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 760px; }
-    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold-light); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
-    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--gold-light);
+      font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--gold); flex-shrink: 0; }
     h1 {
       font-family: Georgia, "Times New Roman", serif; font-weight: 400;
-      font-size: clamp(46px, 7vw, 82px); line-height: 1.06; letter-spacing: -.035em;
-      margin: 25px 0 23px; max-width: 820px;
+      font-size: clamp(44px, 6.8vw, 80px); line-height: 1.06; letter-spacing: -.035em;
+      margin: 24px 0 22px; max-width: 820px;
     }
     h1 em { color: var(--gold-light); font-style: normal; }
-    .hero-lead { color: #c6d0d9; max-width: 610px; font-size: 17px; line-height: 1.8; margin: 0 0 34px; }
+    .hero-lead { color: #c6d0d9; max-width: 630px; font-size: 17px; line-height: 1.8; margin: 0 0 28px; }
+    .hero-initiative-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      background: rgba(15,47,40,.72); border: 1px solid rgba(214,173,98,.38);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 28px; max-width: 680px;
+    }
+    .hero-initiative-copy { font-size: 13px; color: #e3ece8; line-height: 1.5; }
+    .hero-initiative-copy strong { color: var(--gold-light); letter-spacing: .04em; }
+    .hero-initiative-link {
+      font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold-light); white-space: nowrap;
+    }
+    .hero-initiative-link:hover { color: #ffffff; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 49px;
       padding: 0 22px; border-radius: 3px; font-size: 11px; font-weight: 700;
-      letter-spacing: .12em; text-transform: uppercase; transition: .2s ease;
+      letter-spacing: .12em; text-transform: uppercase; transition: .2s ease; cursor: pointer;
     }
-    .btn-gold { background: var(--gold); color: #101e2a; }
-    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #101e2a; border: 1px solid var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
     .btn-outline { border: 1px solid rgba(255,255,255,.35); color: white; }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
-    .hero-note { margin-top: 65px; display: flex; gap: 35px; flex-wrap: wrap; color: #9eafbd; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-note {
+      margin-top: 56px; display: flex; gap: 32px; flex-wrap: wrap;
+      color: #9eafbd; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    }
     .hero-note span { display: flex; align-items: center; gap: 9px; }
-    .hero-note span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .hero-note span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
     .intro-strip { background: #fff; border-bottom: 1px solid #e6eaed; }
     .intro-grid { display: grid; grid-template-columns: 1.1fr 2fr; gap: 60px; padding: 43px 0; align-items: center; }
-    .intro-label { color: #9a7840; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+    .intro-label { color: #8c6932; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
     .intro-grid p { margin: 0; font-family: Georgia, serif; font-size: clamp(19px, 2.4vw, 26px); line-height: 1.5; color: #203447; }
-    section { padding: 105px 0; }
-    .section-kicker { color: #9a7840; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 17px; }
-    .section-title { font-family: Georgia, serif; font-size: clamp(34px, 4.4vw, 51px); line-height: 1.13; font-weight: 400; letter-spacing: -.025em; margin: 0 0 22px; color: #142a3d; }
-    .section-lead { max-width: 690px; color: var(--muted); font-size: 15px; margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; }
+
+    section { padding: 100px 0; }
+    .section-kicker { color: #8c6932; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 16px; }
+    .section-title {
+      font-family: Georgia, serif; font-size: clamp(34px, 4.4vw, 51px);
+      line-height: 1.13; font-weight: 400; letter-spacing: -.025em; margin: 0 0 20px; color: #142a3d;
+    }
+    .section-lead { max-width: 700px; color: var(--muted); font-size: 15px; margin: 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
     .about-panel {
-      background: var(--navy); color: white; border-radius: var(--radius); padding: 43px;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
+      color: white; border-radius: var(--radius); padding: 43px;
       position: relative; overflow: hidden; min-height: 340px; box-shadow: var(--shadow);
     }
-    .about-panel::after { content: "AFI"; position: absolute; right: -5px; bottom: -52px; font-family: Georgia,serif; font-size: 190px; color: rgba(255,255,255,.045); }
-    .about-panel .small-cap { color: var(--gold-light); letter-spacing: .2em; font-size: 10px; text-transform: uppercase; }
-    .about-panel blockquote { position: relative; z-index: 1; margin: 28px 0 0; font-family: Georgia,serif; font-size: 30px; line-height: 1.35; }
+    .about-panel::after {
+      content: "AFI"; position: absolute; right: -5px; bottom: -52px;
+      font-family: Georgia, serif; font-size: 190px; color: rgba(255,255,255,.045); pointer-events: none;
+    }
+    .about-panel .small-cap { color: var(--gold-light); letter-spacing: .2em; font-size: 10px; text-transform: uppercase; font-weight: 700; }
+    .about-panel blockquote { position: relative; z-index: 1; margin: 28px 0 0; font-family: Georgia, serif; font-size: 30px; line-height: 1.35; }
     .about-panel blockquote span { color: var(--gold-light); }
     .about-copy p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
     .about-copy .section-title { max-width: 520px; }
+
     .focus { background: #eaf0f3; }
     .section-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 46px; }
-    .section-heading-row .section-lead { max-width: 410px; padding-bottom: 5px; }
+    .section-heading-row .section-lead { max-width: 430px; padding-bottom: 5px; }
     .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .focus-card {
-      background: white; padding: 31px 29px 30px; min-height: 245px; border: 1px solid #e1e7eb;
-      border-radius: 13px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      background: white; padding: 30px 28px; min-height: 245px; border: 1px solid #e1e7eb;
+      border-radius: 13px; display: flex; flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .focus-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
-    .card-number { color: #b38a49; font-family: Georgia,serif; font-size: 17px; }
-    .focus-card h3 { font-family: Georgia,serif; font-weight: 400; font-size: 23px; color: #142a3d; margin: 22px 0 10px; }
-    .focus-card p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.75; }
+    .focus-card.featured-initiative {
+      background: linear-gradient(165deg, #ffffff 0%, #f4f8f6 100%);
+      border-color: rgba(22,61,52,.35);
+    }
+    .card-number { color: #9c7538; font-family: Georgia, serif; font-size: 17px; }
+    .focus-card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 22px; color: #142a3d; margin: 20px 0 10px; }
+    .focus-card p { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.75; }
+    .focus-link {
+      margin-top: auto; color: #143a31; font-size: 11px; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .focus-link:hover { color: #8c6932; }
 
-    /* Independent Commercial Section: Six Paid Research Services */
+    /* ONE PLATE — An AFI Initiative */
+    .oneplate-sec {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(214,173,98,.11), transparent 30%),
+        linear-gradient(180deg, #eef4f1 0%, #f7f9f8 55%, #eef3f5 100%);
+      border-top: 1px solid #dce6e1;
+      border-bottom: 1px solid #dce6e1;
+    }
+    .oneplate-hero {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--green) 62%, var(--green-2) 100%);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 42px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(214,173,98,.32);
+      margin-bottom: 34px;
+    }
+    .oneplate-tag-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .oneplate-badge {
+      display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+      background: rgba(214,173,98,.16); border: 1px solid rgba(214,173,98,.5);
+      color: var(--gold-light); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .oneplate-status-pill {
+      display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22);
+      color: #dbe6e2; font-size: 11px; font-weight: 600;
+    }
+    .oneplate-hero h3 {
+      font-family: Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.18; margin: 0 0 14px; color: var(--white);
+    }
+    .oneplate-mission {
+      font-family: Georgia, serif; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45;
+      color: var(--gold-light); margin: 0 0 22px; max-width: 820px;
+    }
+    .oneplate-pillars {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.15); font-size: 12px; color: #d6e2dd;
+    }
+    .oneplate-pillars span::before { content: "• "; color: var(--gold-light); font-weight: 700; }
+
+    .oneplate-two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
+    }
+    .op-card {
+      background: var(--white); border: 1px solid #dce5e1; border-radius: 14px;
+      padding: 28px; box-shadow: 0 8px 24px rgba(12,35,30,.04);
+    }
+    .op-card-kicker {
+      color: #163d34; font-size: 10px; font-weight: 800; letter-spacing: .2em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .op-card h4 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 24px;
+      line-height: 1.25; color: #142a3d; margin: 0 0 12px;
+    }
+    .op-card p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.75; }
+
+    .op-priority-box {
+      background: var(--white); border: 1px solid #dce5e1; border-radius: 14px;
+      padding: 30px; margin-bottom: 24px;
+    }
+    .op-priority-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px;
+    }
+    .op-priority-item {
+      background: #f5f8f7; border: 1px solid #e2eae7; border-left: 3px solid var(--green-2);
+      border-radius: 8px; padding: 15px 16px; font-size: 13px; font-weight: 600; color: #142a3d;
+    }
+
+    .op-pilot-box {
+      background: var(--navy); color: var(--white); border-radius: 16px;
+      padding: 34px; margin-bottom: 24px; border: 1px solid rgba(214,173,98,.28);
+    }
+    .op-pilot-box .op-card-kicker { color: var(--gold-light); }
+    .op-pilot-box h4 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 26px;
+      line-height: 1.25; margin: 0 0 12px; color: var(--white);
+    }
+    .op-pilot-box > p { color: #c7d4dd; font-size: 14px; margin: 0 0 20px; line-height: 1.75; max-width: 820px; }
+    .op-topics-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .op-topic-item {
+      background: var(--navy-2); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px; padding: 16px 18px; font-size: 13px; color: #e2ebf1; line-height: 1.55;
+    }
+    .op-topic-item strong { display: block; color: var(--gold-light); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+
+    .op-bottom-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px;
+    }
+    .op-action-link {
+      display: inline-flex; align-items: center; margin-top: 18px;
+      color: #143a31; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .op-action-link:hover { color: #8c6932; }
+
+    /* Paid Research Services */
     .services-sec { background: #f4f6f7; }
     .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
     .service-card {
@@ -143,9 +325,9 @@
     }
     .service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
     .service-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .service-code { color: #b38a49; font-family: Georgia, serif; font-size: 17px; }
+    .service-code { color: #9c7538; font-family: Georgia, serif; font-size: 17px; }
     .service-badge {
-      color: #9a7840; font-size: 10px; font-weight: 800; letter-spacing: .16em;
+      color: #8c6932; font-size: 10px; font-weight: 800; letter-spacing: .16em;
       text-transform: uppercase;
     }
     .service-card h3 {
@@ -159,14 +341,14 @@
     }
     .service-scope { color: #142a3d; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
     .service-link {
-      color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em;
+      color: #8c6932; font-size: 11px; font-weight: 800; letter-spacing: .12em;
       text-transform: uppercase; transition: color .2s ease;
     }
     .service-link:hover { color: #142a3d; }
     .services-footnote {
       margin-top: 28px; padding: 20px 24px; background: #ffffff;
-      border: 1px solid #e1e7eb; border-left: 2px solid var(--gold);
-      border-radius: 10px; color: #5e6e7b; font-size: 12px;
+      border: 1px solid #e1e7eb; border-left: 3px solid var(--gold);
+      border-radius: 10px; color: #526473; font-size: 12px;
     }
 
     .insights { background: #fff; }
@@ -185,143 +367,182 @@
     }
     .insights-visual::before, .insights-visual::after {
       content: ""; position: absolute; border: 1px solid rgba(239,211,154,.36);
-      border-radius: 50%; width: 290px; height: 290px; right: -45px; top: 20px;
+      border-radius: 50%; width: 290px; height: 290px; right: -45px; top: 20px; pointer-events: none;
     }
-    .insights-visual::after { width: 210px; height: 210px; right: -5px; top: 60px; }
-    .visual-label { position: relative; z-index: 1; color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .insights-visual::after { width: 210px; height: 210px; right: -5px; top: 60px; pointer-events: none; }
+    .visual-label { position: relative; z-index: 1; color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
     .insights-copy { padding: 42px; display: flex; flex-direction: column; justify-content: center; }
     .insights-copy .section-kicker { color: var(--gold-light); }
-    .insights-copy h3 { font-family: Georgia,serif; font-size: clamp(27px,3vw,36px); line-height: 1.2; font-weight: 400; margin: 0 0 15px; }
-    .insights-copy p { color: #b9c6d0; font-size: 14px; margin: 0 0 23px; }
+    .insights-copy h3 { font-family: Georgia, serif; font-size: clamp(27px,3vw,36px); line-height: 1.2; font-weight: 400; margin: 0 0 15px; }
+    .insights-copy p { color: #b9c6d0; font-size: 14px; margin: 0 0 20px; }
     .text-link { color: var(--gold-light); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
     .text-link:hover { color: white; }
-    .editorial-note { margin-top: 18px; color: #8394a2; font-size: 11px; }
+    .editorial-note { margin-top: 18px; color: #98a9b7; font-size: 11px; }
+
     .markets { background: #eaf0f3; }
     .market-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 40px; }
     .market-card { background: white; border: 1px solid #dfe6ea; border-radius: 13px; padding: 27px; }
-    .market-card span { color: #a27b40; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
-    .market-card h3 { font-family: Georgia,serif; font-size: 24px; font-weight: 400; margin: 12px 0 9px; color: #142a3d; }
-    .market-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .market-footnote { color: #71808c; font-size: 11px; margin-top: 17px; }
-    .publications { background: white; }
-    .publication-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 38px; }
-    .publication-card { border: 1px solid #e1e7eb; border-radius: 13px; padding: 27px; min-height: 210px; }
-    .publication-card .pub-type { color: #9a7840; text-transform: uppercase; font-size: 10px; letter-spacing: .17em; font-weight: 800; }
-    .publication-card h3 { font-family: Georgia,serif; color: #142a3d; font-weight: 400; font-size: 22px; line-height: 1.3; margin: 15px 0 10px; }
-    .publication-card p { color: var(--muted); font-size: 13px; margin: 0; }
-    .editorial-standards { margin-top: 35px; padding: 24px 27px; border-left: 2px solid var(--gold); background: #f5f7f8; color: #5e6e7b; font-size: 13px; }
-    .newsroom { background: #f4f6f7; }
+    .market-card span { color: #8c6932; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    .market-card h3 { font-family: Georgia, serif; font-size: 24px; font-weight: 400; margin: 12px 0 9px; color: #142a3d; }
+    .market-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .market-footnote { color: #5d6e7e; font-size: 11px; margin-top: 17px; }
 
-    /* 6-Hour Synchronization Stand-By Model */
+    .publications { background: white; }
+    .publication-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 38px; }
+    .publication-card { border: 1px solid #e1e7eb; border-radius: 13px; padding: 25px; min-height: 210px; background: #fafbfc; }
+    .publication-card.featured-briefing { background: #f4f8f6; border-color: rgba(22,61,52,.28); }
+    .publication-card .pub-type { color: #8c6932; text-transform: uppercase; font-size: 10px; letter-spacing: .17em; font-weight: 800; }
+    .publication-card h3 { font-family: Georgia, serif; color: #142a3d; font-weight: 400; font-size: 21px; line-height: 1.3; margin: 14px 0 10px; }
+    .publication-card p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.7; }
+    .editorial-standards {
+      margin-top: 35px; padding: 22px 26px; border-left: 3px solid var(--gold);
+      background: #f5f7f8; color: #526473; font-size: 13px; border-radius: 0 8px 8px 0;
+    }
+
+    /* Newsroom & Unified Feed Status */
+    .newsroom { background: #f4f6f7; }
     .feed-cycle-box {
       background: var(--navy); color: var(--white);
       border: 1px solid rgba(214,173,98,.32); border-radius: 14px;
       padding: 24px 26px; margin-top: 28px; box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
     }
     .feed-cycle-top {
       display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: flex-start; gap: 14px; padding-bottom: 16px;
-      margin-bottom: 16px; border-bottom: 1px solid var(--line);
+      align-items: flex-start; gap: 18px; padding-bottom: 18px;
+      margin-bottom: 18px; border-bottom: 1px solid var(--line);
     }
     .feed-badge {
-      display: inline-flex; align-items: center; padding: 8px 16px;
-      border-radius: 999px; background: rgba(214,173,98,.14);
-      border: 1px solid rgba(214,173,98,.45); color: var(--gold-light);
-      font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      display: inline-flex; align-items: center; max-width: 100%;
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(214,173,98,.14); border: 1px solid rgba(214,173,98,.45);
+      color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: .04em;
     }
     .feed-sync-meta {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+      max-width: 100%;
     }
     .feed-sync-time {
-      font-size: 13px; color: #e2eaf0; line-height: 1.5;
+      font-size: 13px; color: #e2eaf0; line-height: 1.6;
+    }
+    .feed-sync-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     }
     .feed-sync-btn {
-      padding: 8px 18px; border-radius: 999px; background: transparent;
-      border: 1px solid rgba(214,173,98,.48); color: var(--gold-light);
+      padding: 9px 18px; border-radius: 999px; background: transparent;
+      border: 1px solid rgba(214,173,98,.55); color: var(--gold-light);
       font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: background .2s ease, color .2s ease, border-color .2s ease;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
     }
-    .feed-sync-btn:hover {
+    .feed-sync-btn:hover:not(:disabled) {
       background: var(--gold); border-color: var(--gold); color: #101e2a;
     }
+    .feed-sync-btn:disabled {
+      opacity: .65; cursor: wait;
+    }
+    .feed-feedback {
+      font-size: 12px; line-height: 1.5; color: #cbd7e0;
+    }
+    .feed-feedback.is-error {
+      color: #f6b8a8;
+    }
+    .feed-feedback.is-success {
+      color: #b7e4c7;
+    }
     .feed-standby-card {
-      background: var(--navy-2); border: 1px solid rgba(214,173,98,.32);
+      background: var(--navy-2); border: 1px solid rgba(214,173,98,.28);
       border-radius: 12px; padding: 22px 24px;
     }
     .feed-standby-card h3 {
-      margin: 0 0 12px; font-family: Georgia, serif; font-weight: 400;
-      font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; color: var(--white);
+      margin: 0 0 10px; font-family: Georgia, serif; font-weight: 400;
+      font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; color: var(--white);
     }
     .feed-standby-card p {
       margin: 0 0 10px; font-size: 14px; color: #c7d3dd; line-height: 1.7;
     }
     .feed-standby-card p:last-child {
-      margin-bottom: 0; color: #9eb0be; font-size: 13px;
+      margin-bottom: 0; color: #9eb0be; font-size: 12px;
     }
 
     .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
     .news-card { background: #fff; border: 1px solid #e1e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-    .news-card img { width: 100%; height: 175px; object-fit: cover; background: #dfe6ea; }
+    .news-card img.news-cover { width: 100%; height: 175px; object-fit: cover; background: #dfe6ea; }
     .news-card-body { padding: 23px; display: flex; flex-direction: column; flex: 1; }
-    .news-meta { color: #9a7840; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 800; }
-    .news-card h3 { color: #142a3d; font-family: Georgia,serif; font-weight: 400; font-size: 23px; line-height: 1.25; margin: 12px 0 9px; }
-    .news-card p { color: #657585; font-size: 13px; margin: 0 0 18px; }
+    .news-meta { color: #8c6932; text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 800; }
+    .news-card h3 { color: #142a3d; font-family: Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.25; margin: 12px 0 9px; }
+    .news-card p { color: #5d6e7e; font-size: 13px; margin: 0 0 18px; }
     .news-card details { margin-top: auto; border-top: 1px solid #e7ecef; padding-top: 14px; }
-    .news-card summary { color: #8b6b38; cursor: pointer; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .news-card summary { color: #8c6932; cursor: pointer; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .news-body { padding-top: 14px; color: #526473; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
-    .news-body h4 { color: #142a3d; font-family: Georgia,serif; font-weight: 400; font-size: 19px; margin: 16px 0 6px; }
-    .news-body ul { padding-left: 20px; }
-    .news-body ol { padding-left: 20px; }
+    .news-body h4 { color: #142a3d; font-family: Georgia, serif; font-weight: 400; font-size: 19px; margin: 16px 0 6px; }
+    .news-body ul, .news-body ol { padding-left: 20px; }
     .news-body img { display: block; max-width: 100%; height: auto; border-radius: 10px; margin: 18px 0; }
-    .news-body a { color: #8b6b38; text-decoration: underline; }
+    .news-body a { color: #8c6932; text-decoration: underline; }
     .news-body blockquote { margin: 16px 0; padding: 8px 16px; border-left: 3px solid var(--gold); background: #f5f7f8; }
     .news-body code { background: #eef1f3; padding: 2px 5px; border-radius: 4px; }
-    .news-empty { grid-column: 1/-1; padding: 28px; background: #fff; border: 1px dashed #cbd5dc; border-radius: 12px; color: #657585; font-size: 13px; }
-    .news-loading { color: #657585; font-size: 13px; }
-    .news-admin-link { display: inline-flex; margin-top: 24px; color: #9a7840; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 700px) { .news-grid { grid-template-columns: 1fr; } .news-card img { height: 195px; } .feed-cycle-box { padding: 18px; } .feed-standby-card { padding: 18px; } }
+    .news-empty { grid-column: 1/-1; padding: 28px; background: #fff; border: 1px dashed #c7d1d8; border-radius: 12px; color: #526473; font-size: 13px; }
+    .news-admin-link { display: inline-flex; margin-top: 24px; color: #8c6932; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .news-admin-link:hover { color: #142a3d; }
+
     .regions { background: var(--navy); color: white; position: relative; overflow: hidden; }
-    .regions::before { content: ""; position: absolute; width: 530px; height: 530px; border: 1px solid rgba(214,173,98,.15); border-radius: 50%; right: -180px; top: -150px; box-shadow: 0 0 0 60px rgba(214,173,98,.025), 0 0 0 120px rgba(214,173,98,.02); }
+    .regions::before {
+      content: ""; position: absolute; width: 530px; height: 530px; border: 1px solid rgba(214,173,98,.15);
+      border-radius: 50%; right: -180px; top: -150px;
+      box-shadow: 0 0 0 60px rgba(214,173,98,.025), 0 0 0 120px rgba(214,173,98,.02); pointer-events: none;
+    }
+    .regions .section-kicker { color: var(--gold-light); }
     .regions .section-title { color: white; }
     .regions .section-lead { color: #b3c0cb; }
     .regions-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: center; }
     .region-feature { border-left: 2px solid var(--gold); padding: 8px 0 8px 28px; margin-top: 36px; }
-    .region-feature strong { display: block; color: var(--gold-light); font-family: Georgia,serif; font-size: 28px; font-weight: 400; margin-bottom: 6px; }
-    .region-feature span { color: #b3c0cb; font-size: 13px; }
+    .region-feature strong { display: block; color: var(--gold-light); font-family: Georgia, serif; font-size: 28px; font-weight: 400; margin-bottom: 6px; }
+    .region-feature span { color: #b3c0cb; font-size: 13px; line-height: 1.65; display: block; }
     .region-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; border-top: 1px solid var(--line); }
     .region-list div { padding: 17px 0; border-bottom: 1px solid var(--line); color: #d6dee5; font-size: 13px; }
     .region-list div::before { content: "↗"; color: var(--gold); margin-right: 10px; }
+
     .approach { background: white; }
     .approach-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; margin-top: 50px; }
     .approach-item { border-top: 1px solid #d7dee3; padding-top: 22px; }
-    .approach-item .step { color: #a27b40; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
-    .approach-item h3 { font-family: Georgia,serif; font-weight: 400; font-size: 24px; margin: 15px 0 8px; color: #142a3d; }
-    .approach-item p { color: var(--muted); font-size: 13px; margin: 0; }
+    .approach-item .step { color: #8c6932; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+    .approach-item h3 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 15px 0 8px; color: #142a3d; }
+    .approach-item p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.7; }
+
     .connect { padding: 0; background: var(--gold); }
-    .connect-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; padding: 62px 0; }
-    .connect .section-kicker { color: #574321; margin-bottom: 10px; }
-    .connect h2 { font-family: Georgia,serif; font-size: clamp(30px,4vw,43px); line-height: 1.15; font-weight: 400; color: #132638; margin: 0; max-width: 650px; }
-    .connect .btn { background: var(--navy); color: white; flex-shrink: 0; }
-    .connect .btn:hover { background: #17334a; }
+    .connect-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 62px 0; }
+    .connect .section-kicker { color: #4a3717; margin-bottom: 10px; }
+    .connect h2 { font-family: Georgia, serif; font-size: clamp(28px,3.8vw,42px); line-height: 1.15; font-weight: 400; color: #132638; margin: 0 0 10px; max-width: 660px; }
+    .connect-sub { color: #2b3b49; font-size: 14px; margin: 0; max-width: 620px; line-height: 1.65; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
-    .connect .btn-outline-dark { background: transparent; color: #132638; border: 1px solid rgba(19,38,56,.55); }
-    .connect .btn-outline-dark:hover { background: rgba(19,38,56,.08); }
+    .connect .btn { background: var(--navy); color: white; border-color: var(--navy); }
+    .connect .btn:hover { background: #17334a; border-color: #17334a; }
+    .connect .btn-outline-dark { background: transparent; color: #132638; border: 1px solid rgba(19,38,56,.6); }
+    .connect .btn-outline-dark:hover { background: rgba(19,38,56,.09); }
+
     footer { background: #06131f; color: white; padding: 65px 0 27px; }
     .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 55px; padding-bottom: 48px; }
-    .footer-about p { max-width: 330px; color: #9eacb8; font-size: 13px; margin: 19px 0 0; }
+    .footer-about p { max-width: 340px; color: #9eacb8; font-size: 13px; margin: 19px 0 0; line-height: 1.7; }
     .footer-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; margin: 4px 0 18px; }
     .footer-links { display: flex; flex-direction: column; gap: 10px; color: #c1cbd3; font-size: 13px; }
     .footer-links a:hover { color: var(--gold-light); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: #81919f; font-size: 10px; letter-spacing: .08em; }
-    .footer-bottom strong { color: #c4ced6; font-weight: 500; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px;
+      display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      color: #96a5b2; font-size: 10px; letter-spacing: .08em;
+    }
+    .footer-bottom strong { color: #d5dee5; font-weight: 500; }
+
+    @media (max-width: 1060px) {
+      .nav-links { gap: 12px; font-size: 11px; }
+      .publication-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 900px) {
-      .nav-links { gap: 14px; font-size: 11px; }
-      .nav-links a:nth-child(4), .nav-links a:nth-child(5), .nav-links a:nth-child(6), .nav-links a:nth-child(7) { display: none; }
-      .about-grid, .regions-grid { gap: 45px; }
-      .focus-grid, .services-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 12px; font-size: 11px; }
+      .about-grid, .regions-grid, .oneplate-two-col, .op-bottom-grid { grid-template-columns: 1fr; gap: 28px; }
+      .focus-grid, .services-grid, .op-priority-grid, .op-topics-grid { grid-template-columns: repeat(2,1fr); }
       .insights-feature { grid-template-columns: 1fr 1fr; }
-      .market-grid, .publication-grid { grid-template-columns: repeat(2,1fr); }
+      .market-grid { grid-template-columns: repeat(2,1fr); }
+      .news-grid { grid-template-columns: repeat(2,1fr); }
     }
     @media (max-width: 700px) {
       .container { width: min(100% - 36px, 560px); }
@@ -333,34 +554,42 @@
       .menu-toggle { display: block; }
       .nav-cta { display: none; }
       .nav-links {
-        display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px;
-        background: #0a1c2c; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
+        display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 20px;
+        background: #0a1c2c; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 14px;
+        box-shadow: 0 18px 32px rgba(0,0,0,.35);
       }
       .nav-links.open { display: flex; }
-      .nav-links a { display: block !important; }
-      .hero { min-height: 680px; padding: 130px 0 65px; }
+      .nav-links a { display: block; width: 100%; padding: 4px 0; white-space: normal; }
+      .hero { min-height: 660px; padding: 126px 0 64px; }
       .hero::before { width: 390px; height: 390px; right: -220px; top: 210px; }
       .hero-lead { font-size: 15px; }
-      .hero-note { margin-top: 45px; gap: 14px 22px; }
+      .hero-initiative-banner { padding: 14px; }
+      .hero-initiative-link { white-space: normal; }
+      .hero-note { margin-top: 40px; gap: 14px 22px; }
       .intro-grid { grid-template-columns: 1fr; gap: 12px; padding: 31px 0; }
-      section { padding: 75px 0; }
+      section { padding: 72px 0; }
       .about-grid, .regions-grid, .insights-feature { grid-template-columns: 1fr; }
       .insights-visual { min-height: 210px; }
-      .insights-copy { padding: 30px; }
-      .market-grid, .publication-grid { grid-template-columns: 1fr; }
-      .about-panel { min-height: 280px; padding: 32px; }
-      .about-panel blockquote { font-size: 26px; }
-      .section-heading-row { display: block; margin-bottom: 32px; }
+      .insights-copy { padding: 28px; }
+      .market-grid, .publication-grid, .news-grid { grid-template-columns: 1fr; }
+      .about-panel { min-height: 260px; padding: 28px; }
+      .about-panel blockquote { font-size: 25px; }
+      .section-heading-row { display: block; margin-bottom: 30px; }
       .section-heading-row .section-lead { margin-top: 15px; }
-      .focus-grid, .services-grid { grid-template-columns: 1fr; gap: 12px; }
-      .focus-card, .service-card { min-height: 0; padding: 26px; }
-      .regions-grid { gap: 35px; }
+      .focus-grid, .services-grid, .op-priority-grid, .op-topics-grid { grid-template-columns: 1fr; gap: 12px; }
+      .focus-card, .service-card, .op-card, .op-priority-box, .op-pilot-box { padding: 22px; }
+      .oneplate-hero { padding: 26px 22px; }
       .approach-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
       .connect-inner { display: block; padding: 48px 0; }
-      .contact-actions { margin-top: 25px; }
+      .contact-actions { margin-top: 24px; flex-direction: column; }
       .contact-actions .btn { width: 100%; }
       .footer-grid { grid-template-columns: 1fr; gap: 32px; }
       .footer-bottom { display: block; line-height: 2; }
+      .feed-cycle-box { padding: 18px; }
+      .feed-standby-card { padding: 18px; }
+      .feed-sync-btn { width: 100%; justify-content: center; }
+      .news-card img.news-cover { height: 195px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -369,6 +598,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="topline"></div>
   <header>
     <div class="container nav">
@@ -382,6 +612,7 @@
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
+        <a href="#oneplate" class="nav-oneplate">ONE PLATE</a>
         <a href="#services">Research Services</a>
         <a href="#insights">Insights</a>
         <a href="#newsroom">Newsroom</a>
@@ -390,17 +621,25 @@
         <a href="#contact">Contact</a>
       </nav>
       <a class="nav-cta" href="#contact">Connect with AFI</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
           <div class="eyebrow">Independent African Business Intelligence</div>
           <h1>Understanding African Markets.<br><em>Connecting Global Opportunities.</em></h1>
-          <p class="hero-lead">Africa Forward Insights explores the forces shaping African markets — from trade and investment to logistics, infrastructure and regional connectivity.</p>
+          <p class="hero-lead">Africa Forward Insights explores the forces shaping African markets — from trade, investment, connectivity, tourism and sustainable economic development to practical food systems research.</p>
+
+          <div class="hero-initiative-banner" aria-label="ONE PLATE — An AFI Initiative highlight">
+            <div class="hero-initiative-copy">
+              <strong>ONE PLATE — An AFI Initiative:</strong> Exploring practical, economically sustainable ways to improve access to nutritious and affordable food.
+            </div>
+            <a class="hero-initiative-link" href="#oneplate">Explore ONE PLATE ↗</a>
+          </div>
+
           <div class="hero-actions">
             <a class="btn btn-gold" href="#about">Discover AFI</a>
             <a class="btn btn-outline" href="#services">Research Services</a>
@@ -430,9 +669,9 @@
         <div class="about-copy">
           <div class="section-kicker">About Africa Forward Insights</div>
           <h2 class="section-title">A considered view of a changing continent.</h2>
-          <p>Africa Forward Insights (AFI) is an independent platform focused on the business, economic and strategic developments shaping Africa.</p>
+          <p>Africa Forward Insights (AFI) is an independent African business intelligence and research platform focused on market research, economic analysis, trade insights, investment perspectives, connectivity, tourism and sustainable economic development.</p>
           <p>We bring together market perspectives and practical themes across trade, investment, logistics, aviation, tourism and economic development — helping readers understand how sectors, markets and regional corridors connect.</p>
-          <p>Our outlook is pan-African, with particular attention to the opportunities, dynamics and partnerships emerging across East Africa.</p>
+          <p>Our outlook is pan-African, with particular attention to the opportunities, dynamics and partnerships emerging across East Africa, alongside dedicated initiatives such as ONE PLATE — An AFI Initiative.</p>
         </div>
       </div>
     </section>
@@ -444,44 +683,147 @@
             <div class="section-kicker">What We Explore</div>
             <h2 class="section-title">The forces shaping<br>Africa’s next chapter.</h2>
           </div>
-          <p class="section-lead">Our coverage is built around the sectors, systems and relationships that influence how African economies grow and connect with the world.</p>
+          <p class="section-lead">Our coverage is built around the sectors, systems and relationships that influence how African economies grow, feed communities and connect with the world.</p>
         </div>
         <div class="focus-grid">
           <article class="focus-card">
             <div class="card-number">01 / Markets</div>
-            <h3>Markets & Economic Trends</h3>
+            <h3>Markets &amp; Economic Trends</h3>
             <p>Developments in African economies, market dynamics, policy direction and the wider business environment.</p>
           </article>
           <article class="focus-card">
             <div class="card-number">02 / Investment</div>
-            <h3>Business & Investment</h3>
+            <h3>Business &amp; Investment</h3>
             <p>Investment climates, enterprise growth, sector opportunities and the conditions that support sustainable business.</p>
           </article>
           <article class="focus-card">
             <div class="card-number">03 / Trade</div>
-            <h3>Trade & Logistics</h3>
+            <h3>Trade &amp; Logistics</h3>
             <p>Trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.</p>
           </article>
           <article class="focus-card">
             <div class="card-number">04 / Connectivity</div>
-            <h3>Aviation & Connectivity</h3>
+            <h3>Aviation &amp; Connectivity</h3>
             <p>Air links, regional mobility and the networks that connect people, markets and commercial centres.</p>
           </article>
           <article class="focus-card">
             <div class="card-number">05 / Tourism</div>
-            <h3>Tourism & Destinations</h3>
+            <h3>Tourism &amp; Destinations</h3>
             <p>Tourism development, destination economies and the role of travel in building cross-border connections.</p>
           </article>
-          <article class="focus-card">
-            <div class="card-number">06 / Development</div>
-            <h3>People & Development</h3>
-            <p>Human capital, entrepreneurship, skills and the broader foundations of inclusive economic progress.</p>
+          <article class="focus-card featured-initiative">
+            <div class="card-number">06 / Food Systems</div>
+            <h3>Food Systems &amp; Food Access</h3>
+            <p>Practical, economically sustainable approaches to nutritious and affordable food access, anchored by ONE PLATE — An AFI Initiative.</p>
+            <a class="focus-link" href="#oneplate">Read ONE PLATE overview ↗</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Independent Commercial Section: Six Paid Research Services -->
+    <!-- ONE PLATE — An AFI Initiative -->
+    <section class="oneplate-sec" id="oneplate" aria-labelledby="oneplate-heading">
+      <div class="container">
+        <div class="section-kicker">Dedicated Initiative Within Africa Forward Insights</div>
+        <h2 class="section-title" id="oneplate-heading">ONE PLATE — An AFI Initiative</h2>
+        <p class="section-lead">ONE PLATE operates as a focused research and partnership initiative within Africa Forward Insights — examining practical food-system pathways within AFI’s broader sustainable economic development work.</p>
+
+        <div class="oneplate-hero">
+          <div class="oneplate-tag-row">
+            <span class="oneplate-badge">ONE PLATE — An AFI Initiative</span>
+            <span class="oneplate-status-pill">Research initiative in development</span>
+          </div>
+          <h3>Practical Food Access Grounded in Economic Sustainability</h3>
+          <p class="oneplate-mission">Mission: “Exploring practical, economically sustainable ways to improve access to nutritious and affordable food.”</p>
+          <div class="oneplate-pillars" aria-label="ONE PLATE approach">
+            <span>Evidence-based</span>
+            <span>Non-political</span>
+            <span>Constructive and cooperative</span>
+            <span>Economically realistic</span>
+            <span>Open to private-sector, community, research, and institutional partnerships</span>
+          </div>
+        </div>
+
+        <div class="oneplate-two-col">
+          <article class="op-card">
+            <div class="op-card-kicker">A. The Challenge</div>
+            <h4>Economic and Practical Pressures on Food Access</h4>
+            <p>Access to nutritious and affordable food depends on everyday economic and operational realities: household purchasing power, input and transport costs, seasonal availability, cold-chain and storage constraints, and fragmented links between producers and urban retail markets. Addressing these pressures requires clear-eyed examination of unit economics and real-world logistics rather than short-term slogans.</p>
+          </article>
+
+          <article class="op-card">
+            <div class="op-card-kicker">B. Our Perspective</div>
+            <h4>An Interconnected Food System View</h4>
+            <p>ONE PLATE — An AFI Initiative views food access as an interconnected system linking agricultural production, consumer affordability, physical distribution, market access, post-harvest and supply-chain food loss, and local economic opportunity. Improvements in one link — such as reduced spoilage or shorter distribution routes — only endure when they remain viable for growers, distributors, vendors and households alike.</p>
+          </article>
+        </div>
+
+        <div class="op-priority-box">
+          <div class="op-card-kicker">C. Priority Areas</div>
+          <h4 style="font-family: Georgia, serif; font-weight: 400; font-size: 24px; color: #142a3d; margin: 0 0 6px;">Core Themes for Research and Collaboration</h4>
+          <p style="color: var(--muted); font-size: 13px; margin: 0;">Seven interconnected priority areas guide how ONE PLATE — An AFI Initiative structures inquiry and dialogue:</p>
+          <div class="op-priority-grid">
+            <div class="op-priority-item">Food affordability and household access</div>
+            <div class="op-priority-item">Local agricultural production</div>
+            <div class="op-priority-item">Farm-to-market distribution</div>
+            <div class="op-priority-item">Food loss reduction</div>
+            <div class="op-priority-item">Nutritious and affordable meals</div>
+            <div class="op-priority-item">Market access for small-scale producers</div>
+            <div class="op-priority-item">Sustainable business and community partnerships</div>
+          </div>
+        </div>
+
+        <div class="op-pilot-box">
+          <div class="op-card-kicker">D. Nairobi Research Pilot</div>
+          <h4>Nairobi, Kenya — Proposed Initial Research Location</h4>
+          <p>Nairobi, Kenya is proposed as the initial research location for ONE PLATE — An AFI Initiative. This is a research initiative in development, not an already operational or funded program, and no government endorsement, external funding or completed operational project is claimed. Initial scoping focuses on six practical research topics:</p>
+          <div class="op-topics-grid">
+            <div class="op-topic-item">
+              <strong>Topic 01</strong>
+              Prices of essential food products
+            </div>
+            <div class="op-topic-item">
+              <strong>Topic 02</strong>
+              Food supply chains from producers to consumers
+            </div>
+            <div class="op-topic-item">
+              <strong>Topic 03</strong>
+              Distribution costs and market barriers
+            </div>
+            <div class="op-topic-item">
+              <strong>Topic 04</strong>
+              Food loss and inefficiencies
+            </div>
+            <div class="op-topic-item">
+              <strong>Topic 05</strong>
+              Opportunities for local producers
+            </div>
+            <div class="op-topic-item">
+              <strong>Topic 06</strong>
+              Potential private-sector and community partnerships
+            </div>
+          </div>
+        </div>
+
+        <div class="op-bottom-grid">
+          <article class="op-card">
+            <div class="op-card-kicker">E. Partnerships</div>
+            <h4>Open, Constructive Cooperation</h4>
+            <p>ONE PLATE — An AFI Initiative is non-political and constructive in spirit, inviting businesses, researchers, food producers, distributors, institutions and community organizations to explore practical cooperation. Discussions focus on shared evidence, pilot design, supply-chain observation and viable operating models.</p>
+            <a class="op-action-link" href="mailto:africaforwardinsights@gmail.com?subject=ONE%20PLATE%20%E2%80%94%20An%20AFI%20Initiative%20Partnership%20Inquiry">Explore ONE PLATE partnership dialogue ↗</a>
+          </article>
+
+          <article class="op-card" id="oneplate-research">
+            <div class="op-card-kicker">F. Research and Updates</div>
+            <h4>Future Briefings and Progress Notes</h4>
+            <p>Research notes, scoping findings and progress updates for ONE PLATE — An AFI Initiative will be published through AFI’s editorial channels and <a href="#publications" style="text-decoration: underline; color: #143a31; font-weight: 600;">Food Systems Briefings</a> as verified work becomes available. No preliminary concept notes are presented as completed programmes.</p>
+            <a class="op-action-link" href="#publications">View Food Systems Briefings category ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paid Research Services -->
     <section class="services-sec" id="services">
       <div class="container">
         <div class="section-heading-row">
@@ -580,19 +922,19 @@
 
     <section class="insights" id="insights">
       <div class="container">
-        <div class="section-kicker">AFI Insights & Analysis</div>
+        <div class="section-kicker">AFI Insights &amp; Analysis</div>
         <h2 class="section-title">Beyond the headline.<br>Into the forces shaping markets.</h2>
-        <p class="section-lead">AFI Insights is the editorial heart of the platform: considered perspectives on the economic, commercial and strategic developments shaping Africa.</p>
+        <p class="section-lead">AFI Insights is the editorial heart of the platform: considered perspectives on trade, investment, connectivity, tourism, sustainable development and ONE PLATE — An AFI Initiative.</p>
         <div class="insights-feature">
           <div class="insights-visual">
-            <div class="visual-label">AFI Briefing Series · East Africa</div>
+            <div class="visual-label">AFI Briefing Series · East Africa &amp; Food Systems</div>
           </div>
           <div class="insights-copy">
-            <div class="section-kicker">Inaugural Editorial Theme</div>
-            <h3>East Africa’s Trade Corridors: A Regional Perspective</h3>
-            <p>An exploration of how ports, inland transport, border processes and regional markets fit together — and why corridor performance matters to businesses operating across East Africa.</p>
-            <a class="text-link" href="mailto:africaforwardinsights.media@gmail.com?subject=AFI%20Insights%20-%20East%20Africa%20Trade%20Corridors">Enquire about this briefing ↗</a>
-            <div class="editorial-note">Editorial theme announced. Research and publication to follow.</div>
+            <div class="section-kicker">Editorial Themes &amp; ONE PLATE</div>
+            <h3>East Africa’s Trade Corridors &amp; Food Access Perspectives</h3>
+            <p>Exploring how ports, inland transport, border processes and regional markets fit together — alongside ONE PLATE — An AFI Initiative on practical, economically sustainable food access.</p>
+            <a class="text-link" href="mailto:africaforwardinsights.media@gmail.com?subject=AFI%20Insights%20-%20Editorial%20%26%20ONE%20PLATE%20Briefing">Enquire about editorial themes ↗</a>
+            <div class="editorial-note">Editorial themes announced. Research and publications released as verified work is completed.</div>
           </div>
         </div>
       </div>
@@ -601,28 +943,34 @@
     <section class="newsroom" id="newsroom">
       <div class="container">
         <div class="section-kicker">AFI Newsroom</div>
-        <h2 class="section-title">Latest insights & updates.</h2>
-        <p class="section-lead">News, analysis and editorial perspectives from Africa Forward Insights.</p>
+        <h2 class="section-title">Latest insights &amp; updates.</h2>
+        <p class="section-lead">News, analysis and editorial perspectives from Africa Forward Insights, including research notes from ONE PLATE — An AFI Initiative.</p>
 
-        <div class="feed-cycle-box">
+        <div class="feed-cycle-box" role="region" aria-label="Unified Feed Status and 6-Hour Check Cycle">
           <div class="feed-cycle-top">
-            <span class="feed-badge">Unified Feed Stand-By · 6h Cycle</span>
+            <span class="feed-badge">Unified Feed Status · 6-Hour Check Cycle</span>
             <div class="feed-sync-meta">
-              <span class="feed-sync-time" id="afiFeedSyncTime"></span>
-              <button type="button" class="feed-sync-btn" onclick="triggerAFISixHourSync(true)">Refresh (6h Sync)</button>
+              <div class="feed-sync-time" id="afiFeedSyncTime" aria-live="polite">
+                <div>Last successful check: Not yet recorded</div>
+                <div>Next scheduled check: Calculating local schedule…</div>
+              </div>
+              <div class="feed-sync-row">
+                <button type="button" class="feed-sync-btn" id="afiCheckUpdatesBtn" onclick="triggerAFISixHourSync(true)">Check for Updates</button>
+                <span class="feed-feedback" id="afiFeedFeedback" role="status" aria-live="polite">Scheduled newsroom check on the AFI GitHub repository.</span>
+              </div>
             </div>
           </div>
           <div class="feed-standby-card">
-            <h3>No approved records are currently loaded.</h3>
-            <p>Once the 6-hour channel for server sources (UN Tourism, World Bank, AfDB, UNCTAD, UN, ITC and official tourism agencies) is connected, verified publications will appear here.</p>
-            <p>Categories: A. Global Economy &amp; Business · B. Tourism &amp; Travel · C. East Africa &amp; Georgia</p>
+            <h3>Scheduled Newsroom Update Check</h3>
+            <p id="afiFeedEmptyMessage">No verified updates are currently available. Publications and relevant information will appear here when they have been successfully retrieved and verified.</p>
+            <p>This six-hour cycle runs a scheduled check of published Markdown posts in the AFI GitHub repository (<code>africaforwardinsights/africa-forward-insights</code>, branch <code>main</code>, folder <code>content/posts</code>). It is not a live connection to external institutions such as UN Tourism, the World Bank, AfDB, UNCTAD, the United Nations or ITC unless dedicated external feeds are connected and verified.</p>
           </div>
         </div>
 
         <div class="news-grid" id="afiNewsGrid" aria-live="polite">
-          <div class="news-empty">Loading the latest AFI publications…</div>
+          <div class="news-empty">Checking the AFI Newsroom repository for published articles…</div>
         </div>
-        <a class="news-admin-link" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Editorial login ↗</a>
+        <a class="news-admin-link" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Editorial login (Pages CMS) ↗</a>
       </div>
     </section>
 
@@ -630,33 +978,33 @@
       <div class="container">
         <div class="section-kicker">African Market Monitor</div>
         <h2 class="section-title">A regional lens on a connected continent.</h2>
-        <p class="section-lead">Our market monitor is organised around regional context and cross-border connections. It will develop through sourced briefings and periodic market updates.</p>
+        <p class="section-lead">Our market monitor is organised around regional context and cross-border connections. It develops through sourced briefings, regional trade and development notes, and ONE PLATE research updates.</p>
         <div class="market-grid">
           <article class="market-card">
             <span>Regional Lens 01</span>
             <h3>East Africa</h3>
-            <p>Trade corridors, logistics networks, investment conditions, aviation links and regional integration.</p>
+            <p>Trade corridors, logistics networks, investment conditions, aviation links, regional integration and initial ONE PLATE research scoping in Nairobi, Kenya.</p>
           </article>
           <article class="market-card">
             <span>Regional Lens 02</span>
-            <h3>West & Central Africa</h3>
+            <h3>West &amp; Central Africa</h3>
             <p>Market access, infrastructure, industrial development and the connections linking regional economies.</p>
           </article>
           <article class="market-card">
             <span>Regional Lens 03</span>
-            <h3>North & Southern Africa</h3>
+            <h3>North &amp; Southern Africa</h3>
             <p>Trade relationships, energy and transport systems, sector development and wider continental connections.</p>
           </article>
         </div>
-        <p class="market-footnote">AFI does not publish live market statistics on this page. Data-led updates will include their source, reference period and publication date.</p>
+        <p class="market-footnote">AFI does not publish unverified live market feeds on this page. Data-led updates include their source, reference period and publication date when published.</p>
       </div>
     </section>
 
     <section class="publications" id="publications">
       <div class="container">
-        <div class="section-kicker">Reports & Publications</div>
+        <div class="section-kicker">Reports &amp; Publications</div>
         <h2 class="section-title">Research with context.<br>Insights with a purpose.</h2>
-        <p class="section-lead">A developing publication programme designed to make complex market themes accessible to business readers, institutions and international partners.</p>
+        <p class="section-lead">A developing publication programme designed to make complex market and food-system themes accessible to business readers, researchers, institutions and partners.</p>
         <div class="publication-grid">
           <article class="publication-card">
             <div class="pub-type">Market Briefings</div>
@@ -665,16 +1013,21 @@
           </article>
           <article class="publication-card">
             <div class="pub-type">Sector Notes</div>
-            <h3>Trade, logistics & connectivity</h3>
-            <p>Examination of the systems and infrastructure that support regional commerce.</p>
+            <h3>Trade, logistics &amp; connectivity</h3>
+            <p>Examination of the systems, corridors and infrastructure that support regional commerce.</p>
           </article>
           <article class="publication-card">
             <div class="pub-type">Special Reports</div>
-            <h3>Investment & development themes</h3>
-            <p>Longer-form analysis of cross-sector opportunities and strategic developments.</p>
+            <h3>Investment &amp; development themes</h3>
+            <p>Longer-form analysis of cross-sector opportunities and sustainable economic progress.</p>
+          </article>
+          <article class="publication-card featured-briefing">
+            <div class="pub-type">Food Systems Briefings</div>
+            <h3>ONE PLATE research &amp; briefings</h3>
+            <p>Dedicated briefings and research updates from ONE PLATE — An AFI Initiative on practical, economically sustainable food access.</p>
           </article>
         </div>
-        <div class="editorial-standards"><strong>Our editorial commitment:</strong> AFI aims to distinguish verified information, analysis and opinion. Published research will identify relevant sources and dates; provisional themes will not be presented as completed reports.</div>
+        <div class="editorial-standards"><strong>Our editorial commitment:</strong> AFI aims to distinguish verified information, analysis and opinion. Published research identifies relevant sources and dates; provisional themes and initiatives in development are not presented as completed programmes.</div>
       </div>
     </section>
 
@@ -683,10 +1036,10 @@
         <div>
           <div class="section-kicker">Geographic Perspective</div>
           <h2 class="section-title">One continent.<br>Many connected markets.</h2>
-          <p class="section-lead">AFI takes a pan-African view, recognising the diversity of the continent’s economies and the growing importance of regional integration.</p>
+          <p class="section-lead">AFI takes a pan-African view, recognising the diversity of the continent’s economies, the growing importance of regional integration and practical food-system needs.</p>
           <div class="region-feature">
             <strong>East Africa in Focus</strong>
-            <span>Nairobi-based perspective on a region of growing commercial, logistical and strategic significance.</span>
+            <span>Regional commercial, logistical and strategic perspective, including Nairobi, Kenya as the proposed initial research location for ONE PLATE — An AFI Initiative.</span>
           </div>
         </div>
         <div class="region-list" aria-label="African regions covered">
@@ -725,12 +1078,13 @@
     <section class="connect" id="contact">
       <div class="container connect-inner">
         <div>
-          <div class="section-kicker">Engage with AFI</div>
+          <div class="section-kicker">Engage &amp; Partner with AFI</div>
           <h2>Building connections through insight and informed dialogue.</h2>
+          <p class="connect-sub">Reach out for general AFI enquiries, media and publications, commissioned research, or research and partnership dialogue for ONE PLATE — An AFI Initiative.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn" href="mailto:africaforwardinsights@gmail.com">General Enquiries</a>
-          <a class="btn btn-outline-dark" href="mailto:africaforwardinsights.media@gmail.com">Media & Publications</a>
+          <a class="btn" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20%26%20ONE%20PLATE%20Enquiry%20%2F%20Partnership">General &amp; ONE PLATE Enquiries</a>
+          <a class="btn btn-outline-dark" href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications</a>
         </div>
       </div>
     </section>
@@ -747,27 +1101,28 @@
               <span>Independent Perspectives</span>
             </div>
           </a>
-          <p>Independent African business intelligence and insights — exploring markets, trade, investment and connectivity across the continent.</p>
+          <p>Independent African business intelligence and insights — exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE — An AFI Initiative.</p>
         </div>
         <div>
           <div class="footer-heading">Explore</div>
           <div class="footer-links">
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
+            <a href="#oneplate">ONE PLATE — An AFI Initiative</a>
             <a href="#services">Research Services</a>
-            <a href="#insights">Insights & Analysis</a>
+            <a href="#insights">Insights &amp; Analysis</a>
             <a href="#newsroom">AFI Newsroom</a>
             <a href="#markets">African Market Monitor</a>
-            <a href="#publications">Reports & Publications</a>
+            <a href="#publications">Reports &amp; Publications</a>
             <a href="#regions">Geographic Perspective</a>
             <a href="#approach">Our Approach</a>
           </div>
         </div>
         <div>
-          <div class="footer-heading">Contact</div>
+          <div class="footer-heading">Contact &amp; Partnerships</div>
           <div class="footer-links">
-            <a href="mailto:africaforwardinsights@gmail.com">General: africaforwardinsights@gmail.com</a>
-            <a href="mailto:africaforwardinsights.media@gmail.com">Media: africaforwardinsights.media@gmail.com</a>
+            <a href="mailto:africaforwardinsights@gmail.com">General &amp; ONE PLATE: africaforwardinsights@gmail.com</a>
+            <a href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications: africaforwardinsights.media@gmail.com</a>
             <a href="https://www.linkedin.com/company/africa-forward-insights/" target="_blank" rel="noopener noreferrer">AFI on LinkedIn ↗</a>
             <a href="https://www.facebook.com/share/1EY2VehXNt/" target="_blank" rel="noopener noreferrer">AFI on Facebook ↗</a>
             <a href="https://x.com/AFIInsights" target="_blank" rel="noopener noreferrer">AFI on X ↗</a>
@@ -782,210 +1137,437 @@
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const siteNav = document.getElementById('siteNav');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = siteNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-      menuToggle.textContent = isOpen ? '×' : '☰';
-    });
-    siteNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        siteNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
+    (function initNavigation() {
+      const menuToggle = document.getElementById('menuToggle');
+      const siteNav = document.getElementById('siteNav');
+      if (!menuToggle || !siteNav) return;
+
+      const setMenuState = open => {
+        siteNav.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = open ? '×' : '☰';
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = !siteNav.classList.contains('open');
+        setMenuState(isOpen);
       });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
-    const AFI_FEED_CYCLE_KEY = 'afiFeedCycle_6h_v1';
+      siteNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
 
-    function formatClock12(dateObj) {
-      const h = dateObj.getHours();
-      const m = String(dateObj.getMinutes()).padStart(2, '0');
-      const period = h >= 12 ? 'PM' : 'AM';
-      const h12 = String(h % 12 || 12).padStart(2, '0');
-      return `${h12}:${m} ${period}`;
-    }
-
-    function loadAFIFeedCycle() {
-      try {
-        const raw = localStorage.getItem(AFI_FEED_CYCLE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed.lastSync === 'number') return parsed;
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+          setMenuState(false);
+          menuToggle.focus();
         }
-      } catch (_) {}
-      return { lastSync: Date.now() };
-    }
+      });
 
-    function saveAFIFeedCycle(lastSync) {
-      try {
-        localStorage.setItem(AFI_FEED_CYCLE_KEY, JSON.stringify({ lastSync }));
-      } catch (_) {}
-    }
-
-    function renderAFIFeedSync(lastSync) {
-      const stamp = lastSync || Date.now();
-      const lastStr = formatClock12(new Date(stamp));
-      const nextStr = formatClock12(new Date(stamp + SIX_HOURS_MS));
-      const el = document.getElementById('afiFeedSyncTime');
-      if (el) {
-        el.innerHTML = `Last sync: ${lastStr} · Next 6h cycle:<br>${nextStr}`;
-      }
-    }
-
-    function triggerAFISixHourSync(force) {
-      const state = loadAFIFeedCycle();
-      const now = Date.now();
-      if (force || !state.lastSync || (now - state.lastSync >= SIX_HOURS_MS)) {
-        saveAFIFeedCycle(now);
-        renderAFIFeedSync(now);
-      } else {
-        renderAFIFeedSync(state.lastSync);
-      }
-    }
-
-    triggerAFISixHourSync(false);
-    setInterval(() => triggerAFISixHourSync(false), SIX_HOURS_MS);
-
-    // AFI Newsroom: load published Pages CMS Markdown posts from GitHub.
-    (async function loadAFINews() {
-      const grid = document.getElementById('afiNewsGrid');
-      if (!grid) return;
-      const OWNER = 'africaforwardinsights';
-      const REPO = 'africa-forward-insights';
-      const BRANCH = 'main';
-      const SITE_BASE = '/africa-forward-insights/';
-      const POSTS_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/content/posts?ref=${BRANCH}`;
-
-      const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-      const unquote = value => {
-        const v = String(value ?? '').trim();
-        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'")))
-          return v.slice(1, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/''/g, "'");
-        return v;
-      };
-
-      // Parse YAML front matter, including folded and literal text fields from Pages CMS.
-      const parsePost = raw => {
-        const match = raw.replace(/^\uFEFF/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-        if (!match) return null;
-        const lines = match[1].split(/\r?\n/), meta = {};
-        for (let i = 0; i < lines.length; i++) {
-          const field = lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
-          if (!field) continue;
-          const key = field[1];
-          let value = field[2] ?? '';
-          if (/^[>|][+-]?$/.test(value.trim())) {
-            const mode = value.trim()[0], parts = [];
-            while (i + 1 < lines.length && (/^\s/.test(lines[i + 1]) || lines[i + 1].trim() === '')) {
-              i++; parts.push(lines[i].replace(/^\s+/, ''));
-            }
-            value = mode === '>' ? parts.join(' ').replace(/\s+/g, ' ').trim() : parts.join('\n').trim();
-          } else value = unquote(value);
-          if (value === 'true') value = true;
-          else if (value === 'false') value = false;
-          meta[key] = value;
+      document.addEventListener('click', event => {
+        if (
+          siteNav.classList.contains('open') &&
+          !siteNav.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          setMenuState(false);
         }
-        return { ...meta, body: match[2].trim() };
-      };
+      });
+    })();
 
-      const resolveImagePath = input => {
-        const raw = String(input ?? '').trim();
-        if (!raw) return '';
-        if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:')) return raw;
-        if (raw.startsWith('/africa-forward-insights/')) return raw;
-        const clean = raw.replace(/^\.\//, '').replace(/^\/+/, '');
-        return SITE_BASE + clean;
-      };
-
-      const inlineMarkdown = text => {
-        let safe = escapeHTML(text);
-        safe = safe.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, url, title) =>
-          `<img src="${escapeHTML(resolveImagePath(url))}" alt="${alt}"${title ? ` title="${escapeHTML(title)}"` : ''} loading="lazy">`);
-        safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
-          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-        return safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/__(.*?)__/g, '<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em>$1</em>')
-          .replace(/_(.*?)_/g, '<em>$1</em>')
-          .replace(/`([^`]+)`/g, '<code>$1</code>');
-      };
-
-      const markdownToHTML = source => {
-        const lines = String(source ?? '').replace(/\r/g, '').split('\n');
-        const out = []; let para = [], listType = null, listItems = [];
-        const flushPara = () => { if (para.length) { out.push(`<p>${para.map(inlineMarkdown).join(' ')}</p>`); para = []; } };
-        const flushList = () => { if (listType && listItems.length) out.push(`<${listType}>${listItems.map(x => `<li>${inlineMarkdown(x)}</li>`).join('')}</${listType}>`); listType = null; listItems = []; };
-        for (const line of lines) {
-          const t = line.trim();
-          if (!t) { flushPara(); flushList(); continue; }
-          const head = t.match(/^(#{1,4})\s+(.+)$/);
-          if (head) { flushPara(); flushList(); const n = Math.min(head[1].length + 1, 5); out.push(`<h${n}>${inlineMarkdown(head[2])}</h${n}>`); continue; }
-          const ul = t.match(/^[-*+]\s+(.+)$/), ol = t.match(/^\d+[.)]\s+(.+)$/);
-          if (ul || ol) { flushPara(); const type = ul ? 'ul' : 'ol'; if (listType && listType !== type) flushList(); listType = type; listItems.push((ul || ol)[1]); continue; }
-          const quote = t.match(/^>\s?(.*)$/);
-          if (quote) { flushPara(); flushList(); out.push(`<blockquote>${inlineMarkdown(quote[1])}</blockquote>`); continue; }
-          flushList(); para.push(t);
-        }
-        flushPara(); flushList(); return out.join('');
-      };
-
-      const imageCandidates = value => {
-        const raw = String(value ?? '').trim(); if (!raw) return [];
-        if (/^(https?:)?\/\//i.test(raw)) return [raw];
-        const primary = resolveImagePath(raw), name = raw.split('/').pop();
-        const candidates = [primary];
-        // Fallbacks cover the earlier root-level Porti.png upload and media-folder upload.
-        if (name) candidates.push(SITE_BASE + name, SITE_BASE + 'assets/uploads/' + name);
-        return [...new Set(candidates)];
-      };
-
-      try {
-        const response = await fetch(POSTS_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-        if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-        const files = await response.json();
-        const mdFiles = files.filter(f => f.type === 'file' && /\.md$/i.test(f.name));
-        const posts = await Promise.all(mdFiles.map(async f => {
-          const r = await fetch(f.download_url, { cache: 'no-store' });
-          return r.ok ? parsePost(await r.text()) : null;
-        }));
-        const published = posts.filter(x => x && x.title && x.published !== false && x.published !== 'false')
-          .sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
-        if (!published.length) {
-          grid.innerHTML = '<div class="news-empty">The AFI Newsroom is being prepared. New articles and briefings will appear here.</div>';
-          return;
-        }
-        grid.innerHTML = published.map(post => {
-          const candidates = imageCandidates(post.cover_image);
-          const date = post.date && /^\d{4}-\d{2}-\d{2}/.test(post.date)
-            ? new Date(post.date.slice(0,10) + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'})
-            : escapeHTML(post.date || '');
-          const image = candidates.length ? `<img class="news-cover" data-candidates="${escapeHTML(JSON.stringify(candidates))}" data-candidate-index="0" src="${escapeHTML(candidates[0])}" alt="${escapeHTML(post.title)}" loading="lazy">` : '';
-          return `<article class="news-card">${image}<div class="news-card-body">
-            <div class="news-meta">${escapeHTML(post.category || 'AFI Insights')}${date ? ' · ' + date : ''}</div>
-            <h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.excerpt || '')}</p>
-            <details><summary>Read article</summary><div class="news-body">${markdownToHTML(post.body || '')}</div></details>
-          </div></article>`;
-        }).join('');
-        grid.querySelectorAll('img.news-cover').forEach(img => img.addEventListener('error', () => {
-          let list = []; try { list = JSON.parse(img.dataset.candidates || '[]'); } catch (_) {}
-          const next = Number(img.dataset.candidateIndex || 0) + 1;
-          if (next < list.length) { img.dataset.candidateIndex = String(next); img.src = list[next]; }
-          else img.remove();
-        }));
-      } catch (error) {
-        console.error('AFI Newsroom loading error:', error);
-        grid.innerHTML = '<div class="news-empty">AFI Newsroom articles could not be loaded at this time. Please refresh the page shortly.</div>';
+    (function setCopyrightYear() {
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        const current = new Date().getFullYear();
+        yearEl.textContent = String(current >= 2026 ? current : 2026);
       }
     })();
 
+    const AFI_REPO_CONFIG = {
+      owner: 'africaforwardinsights',
+      repo: 'africa-forward-insights',
+      branch: 'main',
+      directory: 'content/posts',
+      siteBase: '/africa-forward-insights/'
+    };
+
+    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+    const AFI_LAST_SUCCESS_KEY = 'afiNewsroomLastSuccessCheck_v1';
+
+    let activeCheckPromise = null;
+    let autoCycleTimerId = null;
+
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    const unquote = value => {
+      const v = String(value ?? '').trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+        return v.slice(1, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/''/g, "'");
+      }
+      return v;
+    };
+
+    const parsePost = raw => {
+      const match = String(raw ?? '').replace(/^\uFEFF/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+      if (!match) return null;
+      const lines = match[1].split(/\r?\n/), meta = {};
+      for (let i = 0; i < lines.length; i++) {
+        const field = lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
+        if (!field) continue;
+        const key = field[1];
+        let value = field[2] ?? '';
+        if (/^[>|][+-]?$/.test(value.trim())) {
+          const mode = value.trim()[0], parts = [];
+          while (i + 1 < lines.length && (/^\s/.test(lines[i + 1]) || lines[i + 1].trim() === '')) {
+            i++; parts.push(lines[i].replace(/^\s+/, ''));
+          }
+          value = mode === '>' ? parts.join(' ').replace(/\s+/g, ' ').trim() : parts.join('\n').trim();
+        } else {
+          value = unquote(value);
+        }
+        if (value === 'true') value = true;
+        else if (value === 'false') value = false;
+        meta[key] = value;
+      }
+      return { ...meta, body: match[2].trim() };
+    };
+
+    const resolveImagePath = input => {
+      const raw = String(input ?? '').trim();
+      if (!raw) return '';
+      if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+      if (raw.startsWith(AFI_REPO_CONFIG.siteBase)) return raw;
+      const clean = raw.replace(/^\.\//, '').replace(/^\/+/, '');
+      return AFI_REPO_CONFIG.siteBase + clean;
+    };
+
+    const isSafeUrl = url => {
+      const trimmed = String(url ?? '').trim();
+      return /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(trimmed) && !/^javascript:/i.test(trimmed);
+    };
+
+    const inlineMarkdown = text => {
+      let safe = escapeHTML(text);
+      safe = safe.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, url, title) => {
+        const resolved = isSafeUrl(url) ? resolveImagePath(url) : '';
+        if (!resolved) return escapeHTML(alt);
+        return `<img src="${escapeHTML(resolved)}" alt="${escapeHTML(alt)}"${title ? ` title="${escapeHTML(title)}"` : ''} loading="lazy">`;
+      });
+      safe = safe.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+        const decodedUrl = url.replace(/&amp;/g, '&');
+        if (!isSafeUrl(decodedUrl)) return escapeHTML(label);
+        const external = /^https?:\/\//i.test(decodedUrl);
+        return `<a href="${escapeHTML(decodedUrl)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+      });
+      return safe
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/__(.*?)__/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/_(.*?)_/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    };
+
+    const markdownToHTML = source => {
+      const lines = String(source ?? '').replace(/\r/g, '').split('\n');
+      const out = [];
+      let para = [], listType = null, listItems = [];
+      const flushPara = () => {
+        if (para.length) {
+          out.push(`<p>${para.map(inlineMarkdown).join(' ')}</p>`);
+          para = [];
+        }
+      };
+      const flushList = () => {
+        if (listType && listItems.length) {
+          out.push(`<${listType}>${listItems.map(x => `<li>${inlineMarkdown(x)}</li>`).join('')}</${listType}>`);
+        }
+        listType = null;
+        listItems = [];
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { flushPara(); flushList(); continue; }
+        const head = t.match(/^(#{1,4})\s+(.+)$/);
+        if (head) {
+          flushPara(); flushList();
+          const n = Math.min(head[1].length + 1, 5);
+          out.push(`<h${n}>${inlineMarkdown(head[2])}</h${n}>`);
+          continue;
+        }
+        const ul = t.match(/^[-*+]\s+(.+)$/), ol = t.match(/^\d+[.)]\s+(.+)$/);
+        if (ul || ol) {
+          flushPara();
+          const type = ul ? 'ul' : 'ol';
+          if (listType && listType !== type) flushList();
+          listType = type;
+          listItems.push((ul || ol)[1]);
+          continue;
+        }
+        const quote = t.match(/^>\s?(.*)$/);
+        if (quote) {
+          flushPara(); flushList();
+          out.push(`<blockquote>${inlineMarkdown(quote[1])}</blockquote>`);
+          continue;
+        }
+        flushList();
+        para.push(t);
+      }
+      flushPara();
+      flushList();
+      return out.join('');
+    };
+
+    const imageCandidates = value => {
+      const raw = String(value ?? '').trim();
+      if (!raw) return [];
+      if (/^(https?:)?\/\//i.test(raw)) return [raw];
+      const primary = resolveImagePath(raw), name = raw.split('/').pop();
+      const candidates = [primary];
+      if (name) candidates.push(AFI_REPO_CONFIG.siteBase + name, AFI_REPO_CONFIG.siteBase + 'assets/uploads/' + name);
+      return [...new Set(candidates)];
+    };
+
+    function formatLocalDateTime(ms) {
+      if (typeof ms !== 'number' || !Number.isFinite(ms)) return 'Not yet recorded';
+      try {
+        return new Intl.DateTimeFormat(undefined, {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        }).format(new Date(ms));
+      } catch (_) {
+        return new Date(ms).toLocaleString();
+      }
+    }
+
+    function readLastSuccessfulCheck() {
+      try {
+        const raw = localStorage.getItem(AFI_LAST_SUCCESS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const ts = typeof parsed === 'number' ? parsed : parsed && parsed.timestamp;
+        return typeof ts === 'number' && Number.isFinite(ts) && ts > 0 ? ts : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeLastSuccessfulCheck(timestampMs) {
+      try {
+        localStorage.setItem(AFI_LAST_SUCCESS_KEY, JSON.stringify({ timestamp: timestampMs }));
+      } catch (_) {}
+    }
+
+    function renderScheduleDisplay(lastSuccessMs, baseReferenceMs) {
+      const timeEl = document.getElementById('afiFeedSyncTime');
+      if (!timeEl) return;
+
+      const lastText = lastSuccessMs ? formatLocalDateTime(lastSuccessMs) : 'No successful check recorded yet';
+      const anchorMs = lastSuccessMs ?? baseReferenceMs ?? Date.now();
+      const now = Date.now();
+      let nextMs = anchorMs + SIX_HOURS_MS;
+      while (nextMs <= now) {
+        nextMs += SIX_HOURS_MS;
+      }
+      const nextText = formatLocalDateTime(nextMs);
+
+      timeEl.innerHTML =
+        `<div>Last successful check: <strong>${escapeHTML(lastText)}</strong></div>` +
+        `<div>Next scheduled check: <strong>${escapeHTML(nextText)}</strong></div>`;
+    }
+
+    function setButtonState(state, messageText) {
+      const btn = document.getElementById('afiCheckUpdatesBtn');
+      const feedback = document.getElementById('afiFeedFeedback');
+
+      if (btn) {
+        if (state === 'loading') {
+          btn.disabled = true;
+          btn.textContent = 'Checking…';
+          btn.setAttribute('aria-busy', 'true');
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Check for Updates';
+          btn.removeAttribute('aria-busy');
+        }
+      }
+
+      if (feedback && typeof messageText === 'string') {
+        feedback.textContent = messageText;
+        feedback.classList.remove('is-error', 'is-success');
+        if (state === 'error') feedback.classList.add('is-error');
+        if (state === 'success') feedback.classList.add('is-success');
+      }
+    }
+
+    function renderPublishedPosts(published) {
+      const grid = document.getElementById('afiNewsGrid');
+      const emptyCardMessage = document.getElementById('afiFeedEmptyMessage');
+      if (!grid) return;
+
+      if (!published.length) {
+        if (emptyCardMessage) {
+          emptyCardMessage.textContent = 'No verified updates are currently available. Publications and relevant information will appear here when they have been successfully retrieved and verified.';
+        }
+        grid.innerHTML = '<div class="news-empty">No verified updates are currently available. Publications and relevant information will appear here when they have been successfully retrieved and verified.</div>';
+        return;
+      }
+
+      if (emptyCardMessage) {
+        emptyCardMessage.textContent = `${published.length} published ${published.length === 1 ? 'record' : 'records'} retrieved from the AFI Newsroom repository.`;
+      }
+
+      grid.innerHTML = published.map(post => {
+        const candidates = imageCandidates(post.cover_image);
+        const date = post.date && /^\d{4}-\d{2}-\d{2}/.test(post.date)
+          ? new Date(post.date.slice(0, 10) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+          : escapeHTML(post.date || '');
+        const image = candidates.length
+          ? `<img class="news-cover" data-candidates="${escapeHTML(JSON.stringify(candidates))}" data-candidate-index="0" src="${escapeHTML(candidates[0])}" alt="${escapeHTML(post.title)}" loading="lazy">`
+          : '';
+        return `<article class="news-card">${image}<div class="news-card-body">
+          <div class="news-meta">${escapeHTML(post.category || 'AFI Insights')}${date ? ' · ' + date : ''}</div>
+          <h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.excerpt || '')}</p>
+          <details><summary>Read article</summary><div class="news-body">${markdownToHTML(post.body || '')}</div></details>
+        </div></article>`;
+      }).join('');
+
+      grid.querySelectorAll('img.news-cover').forEach(img => {
+        img.addEventListener('error', () => {
+          let list = [];
+          try { list = JSON.parse(img.dataset.candidates || '[]'); } catch (_) {}
+          const next = Number(img.dataset.candidateIndex || 0) + 1;
+          if (next < list.length) {
+            img.dataset.candidateIndex = String(next);
+            img.src = list[next];
+          } else {
+            img.remove();
+          }
+        });
+      });
+    }
+
+    async function performNewsroomRetrieval(isManualCheck) {
+      if (activeCheckPromise) {
+        return activeCheckPromise;
+      }
+
+      const grid = document.getElementById('afiNewsGrid');
+      const previousLastSuccess = readLastSuccessfulCheck();
+
+      setButtonState('loading', isManualCheck ? 'Checking AFI Newsroom on GitHub…' : 'Running scheduled newsroom check…');
+      if (grid && !grid.children.length) {
+        grid.innerHTML = '<div class="news-empty">Checking the AFI Newsroom repository for published articles…</div>';
+      }
+
+      const postsApi = `https://api.github.com/repos/${AFI_REPO_CONFIG.owner}/${AFI_REPO_CONFIG.repo}/contents/${AFI_REPO_CONFIG.directory}?ref=${AFI_REPO_CONFIG.branch}`;
+
+      activeCheckPromise = (async () => {
+        try {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            throw new Error('Network connection unavailable');
+          }
+
+          const response = await fetch(postsApi, {
+            headers: { Accept: 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (!response.ok) {
+            throw new Error(`Repository check returned status ${response.status}`);
+          }
+
+          const files = await response.json();
+          if (!Array.isArray(files)) {
+            throw new Error('Unexpected repository response format');
+          }
+
+          const mdFiles = files.filter(f => f && f.type === 'file' && /\.md$/i.test(f.name));
+          const posts = await Promise.all(mdFiles.map(async f => {
+            if (!f.download_url) return null;
+            const r = await fetch(f.download_url, { cache: 'no-store' });
+            return r.ok ? parsePost(await r.text()) : null;
+          }));
+
+          const published = posts
+            .filter(x => x && x.title && x.published !== false && x.published !== 'false')
+            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+          const completedAt = Date.now();
+          writeLastSuccessfulCheck(completedAt);
+          renderScheduleDisplay(completedAt, completedAt);
+          renderPublishedPosts(published);
+
+          const statusMsg = published.length
+            ? `Check succeeded: ${published.length} published ${published.length === 1 ? 'update' : 'updates'} verified.`
+            : 'Check succeeded: No verified updates are currently available.';
+          setButtonState('success', statusMsg);
+        } catch (error) {
+          console.error('AFI Newsroom check error:', error);
+          renderScheduleDisplay(previousLastSuccess, Date.now());
+          setButtonState('error', 'Update check temporarily unavailable. Previous verified status preserved; please try again.');
+
+          if (grid && (!grid.querySelector('.news-card'))) {
+            grid.innerHTML = '<div class="news-empty">AFI Newsroom updates could not be retrieved right now. The repository may be temporarily unreachable or empty; no unverified items are displayed.</div>';
+          }
+        } finally {
+          activeCheckPromise = null;
+        }
+      })();
+
+      return activeCheckPromise;
+    }
+
+    function triggerAFISixHourSync(force) {
+      if (activeCheckPromise) return activeCheckPromise;
+      const lastSuccess = readLastSuccessfulCheck();
+      const now = Date.now();
+      const due = force || !lastSuccess || (now - lastSuccess >= SIX_HOURS_MS);
+      if (due) {
+        return performNewsroomRetrieval(Boolean(force));
+      }
+      renderScheduleDisplay(lastSuccess, now);
+      setButtonState('success', 'Up to date within the current six-hour check window.');
+      return Promise.resolve();
+    }
+
+    function scheduleSixHourAutoCycle() {
+      if (autoCycleTimerId !== null) {
+        clearTimeout(autoCycleTimerId);
+        autoCycleTimerId = null;
+      }
+
+      const lastSuccess = readLastSuccessfulCheck();
+      const now = Date.now();
+      const nextDueMs = lastSuccess ? (lastSuccess + SIX_HOURS_MS) : (now + SIX_HOURS_MS);
+      const delayMs = Math.max(1000, Math.min(nextDueMs - now, SIX_HOURS_MS));
+
+      autoCycleTimerId = setTimeout(async () => {
+        if (document.visibilityState === 'visible') {
+          await performNewsroomRetrieval(false);
+        }
+        scheduleSixHourAutoCycle();
+      }, delayMs);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const lastSuccess = readLastSuccessfulCheck();
+        renderScheduleDisplay(lastSuccess, Date.now());
+        if (!lastSuccess || (Date.now() - lastSuccess >= SIX_HOURS_MS)) {
+          performNewsroomRetrieval(false);
+        }
+        scheduleSixHourAutoCycle();
+      }
+    });
+
+    (function bootstrapNewsroom() {
+      const storedLastSuccess = readLastSuccessfulCheck();
+      renderScheduleDisplay(storedLastSuccess, Date.now());
+      performNewsroomRetrieval(false);
+      scheduleSixHourAutoCycle();
+    })();
   </script>
 </body>
 </html>
