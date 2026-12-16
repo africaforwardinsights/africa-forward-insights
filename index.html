@@ -30,10 +30,7 @@
       --radius: 22px;
     }
     * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      overflow-anchor: none;
-    }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -41,12 +38,6 @@
       background: var(--paper);
       line-height: 1.65;
       overflow-x: clip;
-      overflow-anchor: none;
-    }
-    section[id],
-    div[id],
-    article[id] {
-      scroll-margin-top: 96px;
     }
     a { color: inherit; text-decoration: none; }
     a:focus-visible, button:focus-visible, summary:focus-visible {
@@ -306,7 +297,7 @@
     .op-section {
       background: var(--white); border: 1px solid #dde6e2; border-radius: 16px;
       padding: 34px 36px; box-shadow: 0 8px 26px rgba(10,30,28,.04);
-      scroll-margin-top: 96px;
+      scroll-margin-top: 28px;
     }
     .op-section-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -356,13 +347,6 @@
     }
     .op-callout strong { color: #142a3d; }
 
-    .op-inline-source {
-      color: #8c6932; font-weight: 700; text-decoration: underline;
-    }
-    .op-inline-source:hover {
-      color: #142a3d;
-    }
-
     /* Responsive Research Tables */
     .op-table-block { margin: 22px 0; }
     .op-table-caption {
@@ -391,7 +375,7 @@
     .op-table tbody tr:last-child td { border-bottom: none; }
     .op-num { font-variant-numeric: tabular-nums; font-weight: 700; color: #142a3d; white-space: nowrap; }
     .op-table-note {
-      margin-top: 8px; font-size: 12px; color: #556676; line-height: 1.65;
+      margin-top: 8px; font-size: 12px; color: #556676; line-height: 1.6;
     }
 
     .op-two-grid {
@@ -432,18 +416,10 @@
       background: #f8fafb; border: 1px solid #e1e8ec; border-radius: 10px;
       padding: 14px 18px; font-size: 13px; color: #2b3f50; line-height: 1.65;
     }
-    .op-ref-cat {
-      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .12em;
-      text-transform: uppercase; color: #163d34; background: #eaf3ef;
-      border: 1px solid #cfe0d9; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
-    }
     .op-ref-title { font-weight: 700; color: #142a3d; display: block; margin-bottom: 3px; }
     .op-ref-meta { font-size: 12px; color: #566877; display: block; }
-    .op-ref-links {
-      display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 6px;
-    }
     .op-ref-link {
-      display: inline-block; color: #8c6932; font-weight: 700;
+      display: inline-block; margin-top: 5px; color: #8c6932; font-weight: 700;
       font-size: 12px; text-decoration: underline; word-break: break-all;
     }
     .op-ref-link:hover { color: #142a3d; }
@@ -816,7 +792,7 @@
       </div>
     </section>
 
-    <div class="intro-strip" id="discover">
+    <div class="intro-strip">
       <div class="container intro-grid">
         <div class="intro-label">The AFI Perspective</div>
         <p>Clearer insight into African markets. Stronger connections between regional knowledge and global opportunity.</p>
@@ -884,24 +860,24 @@
       </div>
     </section>
 
-    <!-- ONE PLATE — An AFI Research Initiative & Nairobi Food Access & Supply Chain Research -->
+    <!-- ONE PLATE — Nairobi Food Access & Supply Chain Research -->
     <section class="oneplate-sec" id="oneplate" aria-labelledby="oneplate-heading">
       <div class="container">
-        <header class="op-pub-header" id="oneplate-initiative">
+        <header class="op-pub-header">
           <div class="op-pub-meta-row">
-            <span class="op-initiative-tag">ONE PLATE — An AFI Research Initiative</span>
+            <span class="op-initiative-tag">Independent AFI Research Publication</span>
             <span class="op-status-badge">Research in Development</span>
           </div>
           <h2 class="op-pub-title" id="oneplate-heading">
             ONE PLATE
             <span>An AFI Research Initiative</span>
           </h2>
-          <h3 class="op-pub-subtitle" id="oneplate-publication">ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h3>
+          <h3 class="op-pub-subtitle">ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h3>
           <p class="op-pub-intro">ONE PLATE explores practical, economically sustainable ways to improve access to nutritious and affordable food. Its initial research focus is Nairobi, Kenya, examining food prices, household affordability, agricultural supply chains, post-harvest losses, cold storage and food recovery models.</p>
           <div class="op-pub-facts">
             <span><strong>Initial Focus:</strong> Nairobi, Kenya</span>
             <span><strong>Editorial Status:</strong> Research in Development</span>
-            <span><strong>Evidence Base:</strong> National KNBS retail averages, historical Nairobi household baseline, dynamic wholesale observations &amp; third-party studies</span>
+            <span><strong>Evidence Base:</strong> Official statistics, third-party studies &amp; scoping analysis</span>
           </div>
         </header>
 
@@ -934,29 +910,29 @@
               <span class="op-scope-tag">Scoping Brief · Nairobi, Kenya</span>
             </div>
             <p>ONE PLATE is an independent research initiative within Africa Forward Insights (AFI) examining how practical, commercially viable improvements across urban food supply chains can strengthen household access to nutritious and affordable food. Its initial geographic focus is Nairobi, Kenya, and its surrounding peri-urban and regional supply corridors.</p>
-            <p>Existing official statistics and third-party studies indicate that urban food affordability in Kenya is shaped by distinct evidence layers that must be kept analytically separate: national consumer price inflation and retail price averages (<a class="op-inline-source" href="https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" target="_blank" rel="noopener noreferrer">KNBS, November 2026</a>), historical Nairobi household expenditure benchmarks (KNBS, 2021), dynamic Nairobi wholesale price observations (<a class="op-inline-source" href="https://www.esoko.global/prices.html" target="_blank" rel="noopener noreferrer">Esoko</a>), third-party peri-urban post-harvest studies (<a class="op-inline-source" href="https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2024.1474056/full" target="_blank" rel="noopener noreferrer">Frontiers in Horticulture, 2024</a>; <a class="op-inline-source" href="https://www.fsdkenya.org/blogs-publications/publications/understanding-agricultural-value-chains-that-supply-nairobi/" target="_blank" rel="noopener noreferrer">FSD Kenya</a>), and urban market food-loss research (<a class="op-inline-source" href="https://www.ifpri.org/topic/markets/" target="_blank" rel="noopener noreferrer">IFPRI</a>).</p>
+            <p>Existing official data and third-party empirical studies indicate that urban food affordability in Kenya is shaped by the interaction of consumer price inflation, household budget shares, post-harvest handling gaps on farms, transport expenses, and physical or quality losses inside urban markets. In November 2026, Kenya National Bureau of Statistics (KNBS) reported national overall annual inflation of 7.6% and food and non-alcoholic beverages inflation of 10.8%, while historical KNBS survey data (2021) recorded Nairobi monthly food expenditure at KSh 4,663 per adult equivalent (35.9% of total consumption expenditure).</p>
             <p>Rather than treating food access solely as a charitable or single-stage problem, ONE PLATE evaluates where unit economics, post-harvest handling, cold-chain economics, and surplus recovery intersect. This document synthesises verified baseline evidence and defines the research gaps that require primary field validation before any pilot intervention is designed.</p>
 
             <div class="op-stat-strip" aria-label="Selected baseline indicators">
               <div class="op-stat-box is-gold">
                 <div class="op-stat-val">10.8%</div>
-                <div class="op-stat-label">National Food &amp; Non-Alcoholic Beverages Inflation</div>
-                <div class="op-stat-meta">KNBS, Nov 2026 · National annual rate (national overall inflation: 7.6%)</div>
+                <div class="op-stat-label">Food &amp; Non-Alcoholic Beverages Inflation</div>
+                <div class="op-stat-meta">KNBS, Nov 2026 · National annual rate (overall inflation: 7.6%)</div>
               </div>
               <div class="op-stat-box">
                 <div class="op-stat-val">35.9%</div>
-                <div class="op-stat-label">Historical Nairobi Food Share of Consumption</div>
-                <div class="op-stat-meta">KNBS, 2021 historical survey baseline · KSh 4,663/month per adult equivalent</div>
+                <div class="op-stat-label">Nairobi Food Share of Consumption</div>
+                <div class="op-stat-meta">KNBS, 2021 historical report · KSh 4,663/month per adult equivalent</div>
               </div>
               <div class="op-stat-box">
                 <div class="op-stat-val">20%</div>
-                <div class="op-stat-label">Sample Mean Transport Share of Lot Expenses</div>
-                <div class="op-stat-meta">FSD Kenya third-party study · 37 tracked produce lots (range: 17–30%)</div>
+                <div class="op-stat-label">Mean Transport Share of Lot Expenses</div>
+                <div class="op-stat-meta">FSD Kenya study · 37 tracked produce lots (range: 17–30%)</div>
               </div>
               <div class="op-stat-box">
                 <div class="op-stat-val">961</div>
-                <div class="op-stat-label">Traders Surveyed Across 23 Nairobi Markets</div>
-                <div class="op-stat-meta">IFPRI Nairobi market research brief, Nov 2026</div>
+                <div class="op-stat-label">Traders Surveyed Across 23 Markets</div>
+                <div class="op-stat-meta">IFPRI research brief, Nov 2026 · Nairobi market food loss study</div>
               </div>
             </div>
           </section>
@@ -968,18 +944,18 @@
                 <div class="op-sec-num">Section 02</div>
                 <h3>Food Prices &amp; Household Affordability</h3>
               </div>
-              <span class="op-scope-tag">National KNBS Retail Averages &amp; Historical Nairobi Baseline</span>
+              <span class="op-scope-tag">National Prices &amp; Historical Nairobi Baseline</span>
             </div>
-            <p>Macroeconomic price movements directly affect household food purchasing power, particularly where food represents a substantial share of monthly household expenditure. According to the <a class="op-inline-source" href="https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" target="_blank" rel="noopener noreferrer">Kenya National Bureau of Statistics (KNBS) November 2026 CPI report</a>, Kenya’s overall annual inflation rate stood at <strong>7.6%</strong>, while annual inflation for the <strong>food and non-alcoholic beverages</strong> division reached <strong>10.8%</strong>.</p>
+            <p>Macroeconomic price movements directly affect household food purchasing power, particularly where food represents a substantial share of monthly household expenditure. According to the Kenya National Bureau of Statistics (KNBS) for November 2026, Kenya’s overall annual inflation rate stood at <strong>7.6%</strong>, while annual inflation for the <strong>food and non-alcoholic beverages</strong> division reached <strong>10.8%</strong>.</p>
 
             <div class="op-callout is-caution">
-              <strong>Distinction — National KNBS Retail Averages vs. Local Nairobi Prices:</strong> The November 2026 inflation rates (7.6% overall; 10.8% food and non-alcoholic beverages) and the retail commodity prices below are <strong>national KNBS figures</strong> (<a class="op-inline-source" href="https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" target="_blank" rel="noopener noreferrer">KNBS November 2026 CPI</a>; <a class="op-inline-source" href="https://cpiexplorer.knbs.or.ke/" target="_blank" rel="noopener noreferrer">KNBS CPI Explorer</a>). They represent national retail averages and are not Nairobi-specific inflation rates or direct Nairobi market quotations.
+              <strong>Geographic Scope Qualification:</strong> The November 2026 inflation rates (7.6% overall; 10.8% food and non-alcoholic beverages) and the retail commodity prices below are <strong>national figures</strong> published by KNBS. They are not Nairobi-specific inflation rates or direct Nairobi market quotations.
             </div>
 
             <div class="op-table-block">
               <div class="op-table-caption">
                 Selected KNBS National Average Retail Prices — November 2026
-                <span>Source: KNBS · National Retail Averages</span>
+                <span>Source: KNBS · National Coverage · Retail Averages</span>
               </div>
               <div class="op-table-wrap">
                 <table class="op-table">
@@ -988,7 +964,7 @@
                       <th scope="col">Commodity</th>
                       <th scope="col">Price</th>
                       <th scope="col">Unit</th>
-                      <th scope="col">Geographic &amp; Statistical Classification</th>
+                      <th scope="col">Geographic &amp; Observation Scope</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -996,59 +972,59 @@
                       <td>Loose maize flour</td>
                       <td class="op-num">81.74</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Beans</td>
                       <td class="op-num">190.45</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Tomatoes</td>
                       <td class="op-num">110.58</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Cabbage</td>
                       <td class="op-num">84.94</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Irish potatoes</td>
                       <td class="op-num">123.66</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Onions</td>
                       <td class="op-num">123.37</td>
                       <td>KSh/kg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Fresh packeted milk</td>
                       <td class="op-num">69.00</td>
                       <td>KSh/500 ml</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                     <tr>
                       <td>Eggs</td>
                       <td class="op-num">21.05</td>
                       <td>KSh/egg</td>
-                      <td>National KNBS retail average (Nov 2026)</td>
+                      <td>Kenya national average retail price (Nov 2026)</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p class="op-table-note">Source: <a class="op-inline-source" href="https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" target="_blank" rel="noopener noreferrer">KNBS Consumer Price Indices and Inflation Rates — November 2026</a> and <a class="op-inline-source" href="https://cpiexplorer.knbs.or.ke/" target="_blank" rel="noopener noreferrer">KNBS CPI Explorer</a>. Figures represent national retail averages and should not be read as Nairobi-specific retail quotations.</p>
+              <p class="op-table-note">Source: Kenya National Bureau of Statistics (KNBS), November 2026. Figures represent national retail averages across monitored outlets and should not be read as Nairobi-specific retail prices.</p>
             </div>
 
             <p>To contextualise household budget pressure in Nairobi, ONE PLATE references the KNBS 2021 household survey-based report, which recorded Nairobi food expenditure at <strong>KSh 4,663 per month per adult equivalent</strong>, representing a <strong>35.9% food share of total consumption expenditure</strong>.</p>
             <div class="op-callout">
-              <strong>Distinction — Historical Nairobi Household Expenditure Baseline:</strong> The Nairobi expenditure figure (KSh 4,663/month per adult equivalent) and 35.9% food share are <strong>historical baseline figures based on 2021 survey data</strong>, not current 2026 household expenditure measurements. Updated Nairobi-specific household expenditure data is required to quantify 2026 affordability shifts accurately.
+              <strong>Historical Data Qualification:</strong> The Nairobi expenditure figure (KSh 4,663/month per adult equivalent) and 35.9% food share are <strong>historical baseline figures based on 2021 survey data</strong>, not current 2026 household expenditure measurements. Updated Nairobi-specific household expenditure data is required to quantify 2026 affordability shifts accurately.
             </div>
           </section>
 
@@ -1059,14 +1035,14 @@
                 <div class="op-sec-num">Section 03</div>
                 <h3>Nairobi Market Supply &amp; Price Signals</h3>
               </div>
-              <span class="op-scope-tag">Dynamic Nairobi Wholesale Observations · Esoko</span>
+              <span class="op-scope-tag">Reported Wholesale Observations · Nairobi</span>
             </div>
-            <p>Wholesale price reporting in Nairobi captures trade across major urban market hubs where produce arrives in non-standardised trading units such as bunches, crates, nets and bags. Monitoring dynamic wholesale observations alongside national retail averages helps identify where unit standardization, handling, and distribution costs shape urban price spreads.</p>
+            <p>Wholesale price reporting in Nairobi captures trade across major urban market hubs where produce arrives in non-standardised trading units such as bunches, crates, nets and bags. Monitoring wholesale price signals helps identify spreads between bulk arrival pricing and retail consumer prices, while highlighting the importance of unit standardization.</p>
 
             <div class="op-table-block">
               <div class="op-table-caption">
-                Dynamic Nairobi Wholesale Price Observations (Esoko)
-                <span>Snapshot: 16 December 2026 · Nairobi Wholesale Markets</span>
+                Reported Nairobi Wholesale Price Observations
+                <span>Nairobi Wholesale Markets · Reported Trading Units</span>
               </div>
               <div class="op-table-wrap">
                 <table class="op-table">
@@ -1118,7 +1094,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="op-table-note"><strong>Observation snapshot: 16 December 2026. Prices are dynamic wholesale observations displayed by Esoko at the time of review and may change.</strong> Source: <a class="op-inline-source" href="https://www.esoko.global/prices.html" target="_blank" rel="noopener noreferrer">Esoko Market Prices</a>. These figures are dynamic wholesale observations — not fixed monthly or average prices — presented in their original trading units (bunch, crate, 13 kg net, 50 kg bag). Bunches and crates are not converted into per-kilogram prices without verified weights, and "Wakulima" and "Marikiti" are preserved as distinct reporting labels rather than assumed to be independent physical markets solely because they appear under separate labels.</p>
+              <p class="op-table-note"><strong>Methodological Note on Wholesale Observations:</strong> These figures are reported wholesale price observations presented in their original trading units (bunch, crate, 13 kg net, 50 kg bag). Bunches and crates are not converted into per-kilogram prices here because verified container and bunch weights vary across lots and seasons. In addition, "Wakulima" and "Marikiti" are preserved as distinct reporting labels as recorded in the underlying market series and are not assumed to be physically separate market complexes solely because they appear under separate reporting labels.</p>
             </div>
           </section>
 
@@ -1129,25 +1105,25 @@
                 <div class="op-sec-num">Section 04</div>
                 <h3>Kiambu–Nairobi Agricultural Supply Chain</h3>
               </div>
-              <span class="op-scope-tag">Third-Party Kiambu &amp; Value-Chain Studies</span>
+              <span class="op-scope-tag">Peri-Urban Production &amp; Transport Evidence</span>
             </div>
-            <p>Proximity to Nairobi makes neighbouring Kiambu County an important peri-urban horticultural supply zone, yet short geographic distance does not automatically prevent post-harvest deterioration or logistics friction. A <a class="op-inline-source" href="https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2024.1474056/full" target="_blank" rel="noopener noreferrer">2024 third-party study published in Frontiers in Horticulture</a> surveyed <strong>460 farmers</strong> and conducted <strong>25 key informant interviews</strong> in Kiambu County to examine post-harvest practices and loss drivers.</p>
+            <p>Proximity to Nairobi makes neighbouring Kiambu County an important peri-urban horticultural supply zone, yet short geographic distance does not automatically prevent post-harvest deterioration or logistics friction. A 2024 horticultural supply chain study in Kiambu surveyed <strong>460 farmers</strong> and conducted <strong>25 key informant interviews</strong> to examine post-harvest practices and loss drivers.</p>
 
             <div class="op-two-grid">
               <div class="op-subcard">
-                <h4>Third-Party Kiambu Study Findings (2024 Sample)</h4>
-                <p>Within the surveyed sample of 460 farmers in Kiambu, <strong>96% reported not undertaking post-harvest management measures</strong>, while <strong>85% identified market-related challenges</strong> as a cause of post-harvest losses. These are third-party findings from the particular study sample and location rather than current county-wide or Nairobi-wide measurements.</p>
+                <h4>Farm-Level Post-Harvest Practices (2024 Study Sample)</h4>
+                <p>Within the surveyed sample of 460 farmers in Kiambu, <strong>96% reported not undertaking post-harvest management measures</strong>, while <strong>85% identified market-related challenges</strong> as a cause of post-harvest losses. These findings reflect conditions within the specific 2024 study sample and location rather than current county-wide or Nairobi-wide measurements.</p>
               </div>
               <div class="op-subcard">
-                <h4>FSD Kenya Value-Chain Lot-Tracking Study</h4>
-                <p>Logistics expenses represent a major component of downstream produce pricing. A third-party supply-chain study by <a class="op-inline-source" href="https://www.fsdkenya.org/blogs-publications/publications/understanding-agricultural-value-chains-that-supply-nairobi/" target="_blank" rel="noopener noreferrer">FSD Kenya</a> (<a class="op-inline-source" href="https://www.fsdkenya.org/wp-content/uploads/2022/05/22-05-04-FIRE-agricultural-value-chains-study-Nairobi-3-studies-summary.pdf" target="_blank" rel="noopener noreferrer">3-studies summary PDF</a>) tracking <strong>37 produce lots</strong> found that transport costs averaged <strong>20% of total expenses</strong>, with an observed range of <strong>17–30%</strong>. This is a sample-specific result, not a universal transport-cost benchmark.</p>
+                <h4>Transport Cost Structure (FSD Kenya Lot-Tracking Study)</h4>
+                <p>Logistics expenses represent a major component of downstream produce pricing. A supply-chain study by <strong>FSD Kenya tracking 37 produce lots</strong> found that transport costs averaged <strong>20% of total expenses</strong>, with an observed range of <strong>17–30%</strong> across tracked lots. This represents a sample-specific empirical result rather than a universal transport-cost benchmark across all routes or seasons.</p>
               </div>
             </div>
 
             <div class="op-table-block">
               <div class="op-table-caption">
                 Crop-Specific Post-Harvest Losses Reported in the 2024 Kiambu Study
-                <span>Source: Frontiers in Horticulture (2024) · Sample: 460 Farmers &amp; 25 Key Informants</span>
+                <span>Sample: 460 Farmers &amp; 25 Key Informants · Study-Specific Findings</span>
               </div>
               <div class="op-table-wrap">
                 <table class="op-table">
@@ -1164,36 +1140,36 @@
                       <td>Carrots</td>
                       <td class="op-num">29%</td>
                       <td>% of harvested crop (study sample)</td>
-                      <td>Third-party 2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
+                      <td>2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
                     </tr>
                     <tr>
                       <td>Onions</td>
                       <td class="op-num">29%</td>
                       <td>% of harvested crop (study sample)</td>
-                      <td>Third-party 2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
+                      <td>2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
                     </tr>
                     <tr>
                       <td>Kale (Sukuma wiki)</td>
                       <td class="op-num">22%</td>
                       <td>% of harvested crop (study sample)</td>
-                      <td>Third-party 2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
+                      <td>2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
                     </tr>
                     <tr>
                       <td>Cabbage</td>
                       <td class="op-num">19%</td>
                       <td>% of harvested crop (study sample)</td>
-                      <td>Third-party 2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
+                      <td>2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
                     </tr>
                     <tr>
                       <td>Potatoes</td>
                       <td class="op-num">18%</td>
                       <td>% of harvested crop (study sample)</td>
-                      <td>Third-party 2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
+                      <td>2024 Kiambu study sample; not a county-wide or Nairobi-wide average</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p class="op-table-note">Source: <a class="op-inline-source" href="https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2024.1474056/full" target="_blank" rel="noopener noreferrer">Frontiers in Horticulture — Kiambu County study (2024)</a> (n = 460 farmers; 25 key informant interviews). Figures apply strictly to the surveyed study sample and location.</p>
+              <p class="op-table-note">Source: 2024 Kiambu horticultural post-harvest study (n = 460 farmers; 25 key informant interviews). Figures apply strictly to the surveyed study sample and location.</p>
             </div>
           </section>
 
@@ -1204,10 +1180,10 @@
                 <div class="op-sec-num">Section 05</div>
                 <h3>Food Loss in Nairobi Markets</h3>
               </div>
-              <span class="op-scope-tag">IFPRI Nairobi Market Research · November 2026</span>
+              <span class="op-scope-tag">IFPRI Brief · November 2026 · 23 Markets</span>
             </div>
-            <p>Once produce enters urban wholesale and retail markets, physical handling, exposure to heat, packaging stress, and slow daily turnover continue to affect product condition and trader margins. An <a class="op-inline-source" href="https://www.ifpri.org/topic/markets/" target="_blank" rel="noopener noreferrer">IFPRI research brief</a> published in November 2026 examined <strong>23 Nairobi markets</strong> and surveyed <strong>961 traders</strong> to assess the nature and extent of food loss in urban market environments.</p>
-            <p>A core analytical distinction in IFPRI’s Nairobi market research — and in ONE PLATE’s framework — is separating <strong>quality deterioration</strong> from <strong>produce physically lost or discarded</strong>:</p>
+            <p>Once produce enters urban wholesale and retail markets, physical handling, exposure to heat, packaging stress, and slow daily turnover continue to affect product condition and trader margins. An <strong>IFPRI research brief published in November 2026</strong> examined <strong>23 Nairobi markets</strong> and surveyed <strong>961 traders</strong> to assess the nature and extent of food loss in urban market environments.</p>
+            <p>A core analytical distinction in market food-loss research — and in ONE PLATE’s framework — is separating <strong>quality deterioration</strong> from <strong>produce physically lost or discarded</strong>:</p>
 
             <div class="op-two-grid">
               <div class="op-subcard">
@@ -1244,7 +1220,7 @@
               <span class="op-scope-tag">Existing Ecosystem Context · Kenya</span>
             </div>
             <p>Where edible surplus or cosmetically downgraded produce cannot clear through primary retail channels within its remaining shelf life, structured food recovery offers a mechanism to redirect safe food toward households and community institutions rather than landfill disposal.</p>
-            <p>In Kenya, existing operational initiatives illustrate the scale at which surplus redistribution can operate: for example, <a class="op-inline-source" href="https://www.foodbanking.org/global-reach/kenya/" target="_blank" rel="noopener noreferrer">Food Banking Kenya</a> reported 2025 distribution of <strong>more than one million kilograms of food</strong> through its network. ONE PLATE examines how such recovery logistics interact with wholesale market schedules, food-safety sorting standards, and transport costs.</p>
+            <p>In Kenya, existing operational initiatives demonstrate the scale at which surplus redistribution can operate: for example, <strong>Food Banking Kenya reported 2025 distribution of more than one million kilograms of food</strong> through its network. ONE PLATE examines how such recovery logistics interact with wholesale market schedules, food-safety sorting standards, and transport costs.</p>
             <div class="op-callout">
               <strong>Clarification on Institutional Status:</strong> Food Banking Kenya is cited solely as a documented example of existing food recovery activity in Kenya. ONE PLATE does not claim any partnership, operational affiliation, or joint programme with Food Banking Kenya or any other food-banking organisation.
             </div>
@@ -1313,7 +1289,7 @@
             </div>
             <p>ONE PLATE applies four methodological rules across all scoping notes and future publications:</p>
             <ul class="op-list">
-              <li><strong>Strict separation of evidence types:</strong> National KNBS retail averages, historical Nairobi household expenditure data (2021), dynamic wholesale observations (Esoko), third-party Kiambu and FSD Kenya value-chain studies, and IFPRI Nairobi market research are explicitly separated by source, date, and geographic scope.</li>
+              <li><strong>Source and scope attribution:</strong> Every figure is accompanied by its originating organisation or publication, observation or publication date, geographic boundary (national, county sample, or Nairobi market), and original unit of measurement.</li>
               <li><strong>Preservation of native units:</strong> Wholesale prices reported per bunch, crate, net, or bag are retained in their original trading units unless sample-verified container weights are documented.</li>
               <li><strong>Separation of physical loss from quality downgrade:</strong> Market observations distinguish cosmetic or shelf-life deterioration from produce physically discarded, avoiding inflated waste estimates.</li>
               <li><strong>Transparent staging:</strong> Desk synthesis of third-party evidence is explicitly separated from planned primary fieldwork in Nairobi, Kenya.</li>
@@ -1331,10 +1307,10 @@
             </div>
             <p>Based strictly on the official statistics and third-party studies reviewed above, four preliminary analytical conclusions guide ONE PLATE’s next research phase:</p>
             <ul class="op-list">
-              <li><strong>Affordability pressure is structurally acute:</strong> National food inflation of 10.8% in November 2026 (above 7.6% national overall inflation) compounds an urban environment where historical 2021 KNBS survey data already showed Nairobi households allocating 35.9% of consumption expenditure (KSh 4,663/month per adult equivalent) to food.</li>
-              <li><strong>Upstream handling and market linkages drive substantial losses in studied samples:</strong> In the 2024 Kiambu study sample (460 farmers), 96% did not apply post-harvest management measures and 85% cited market-related challenges as a loss driver, with reported crop losses ranging from 18% (potatoes) to 29% (carrots and onions).</li>
-              <li><strong>Transport is a material cost driver in tracked produce lots:</strong> FSD Kenya’s lot-tracking study (37 lots) indicates transport averaged 20% of total expenses (17–30%), meaning logistics efficiency directly shapes wholesale-to-retail spreads.</li>
-              <li><strong>Quality downgrades create distinct commercial and recovery pathways:</strong> Evidence from IFPRI’s November 2026 research across 23 Nairobi markets (961 traders) underscores the need to separate quality deterioration from physical discard when evaluating secondary grading, storage, or food recovery models.</li>
+              <li><strong>Affordability pressure is structurally acute:</strong> National food inflation of 10.8% in November 2026 (above 7.6% overall inflation) compounds an urban environment where historical 2021 KNBS data already showed Nairobi households allocating 35.9% of consumption expenditure (KSh 4,663/month per adult equivalent) to food.</li>
+              <li><strong>Upstream handling and market linkages drive substantial losses:</strong> In the 2024 Kiambu study sample (460 farmers), 96% did not apply post-harvest management measures and 85% cited market-related challenges as a loss driver, with reported crop losses ranging from 18% (potatoes) to 29% (carrots and onions).</li>
+              <li><strong>Transport is a material cost driver:</strong> FSD Kenya’s lot-tracking sample (37 lots) indicates transport averaged 20% of total expenses (17–30%), meaning logistics efficiency directly shapes wholesale-to-retail spreads.</li>
+              <li><strong>Quality downgrades create distinct commercial and recovery pathways:</strong> Evidence from IFPRI’s November 2026 brief across 23 Nairobi markets (961 traders) underscores the need to separate quality deterioration from physical discard when evaluating secondary grading, storage, or food recovery models.</li>
             </ul>
           </section>
 
@@ -1365,64 +1341,37 @@
                 <div class="op-sec-num">Section 12</div>
                 <h3>Sources &amp; References</h3>
               </div>
-              <span class="op-scope-tag">Verified Attribution &amp; Direct Links</span>
+              <span class="op-scope-tag">Verified Attribution</span>
             </div>
-            <p>All figures cited in this research brief derive from the official statistical releases and third-party studies listed below, categorised by evidence type and geographic scope.</p>
+            <p>All figures cited in this research brief derive from the organisations and publications listed below. Where an exact document URL is not verified in this static repository, the authoritative source organisation, publication period, and geographic coverage are stated without fabricating a link.</p>
             <ul class="op-ref-list">
               <li>
-                <span class="op-ref-cat">National KNBS Retail Averages &amp; CPI</span>
-                <span class="op-ref-title">Kenya National Bureau of Statistics (KNBS) — Consumer Price Indices and Inflation Rates (November 2026) &amp; CPI Explorer</span>
+                <span class="op-ref-title">Kenya National Bureau of Statistics (KNBS) — Consumer Price Indices and Inflation Rates (November 2026)</span>
                 <span class="op-ref-meta">Coverage: Kenya (National) · Date: November 2026 · Metrics cited: Overall annual inflation (7.6%), food and non-alcoholic beverages annual inflation (10.8%), and selected national average retail prices (loose maize flour KSh 81.74/kg; beans KSh 190.45/kg; tomatoes KSh 110.58/kg; cabbage KSh 84.94/kg; Irish potatoes KSh 123.66/kg; onions KSh 123.37/kg; fresh packeted milk KSh 69.00/500 ml; eggs KSh 21.05/egg).</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.knbs.or.ke/reports/consumer-price-indices-and-inflation-rates-november-2026/" target="_blank" rel="noopener noreferrer">KNBS November 2026 CPI Report ↗</a>
-                  <a class="op-ref-link" href="https://cpiexplorer.knbs.or.ke/" target="_blank" rel="noopener noreferrer">KNBS CPI Explorer ↗</a>
-                </div>
               </li>
               <li>
-                <span class="op-ref-cat">Historical Nairobi Household Expenditure</span>
                 <span class="op-ref-title">Kenya National Bureau of Statistics (KNBS) — Household Consumption &amp; Expenditure Report (2021 Survey Data)</span>
-                <span class="op-ref-meta">Coverage: Nairobi, Kenya (Historical baseline) · Reference period: 2021 · Metrics cited: Nairobi monthly food expenditure of KSh 4,663 per adult equivalent and 35.9% food share of total consumption expenditure. (General portal: knbs.or.ke; specific 2021 report URL not separately linked.)</span>
+                <span class="op-ref-meta">Coverage: Nairobi, Kenya (Historical baseline) · Reference period: 2021 · Metrics cited: Nairobi monthly food expenditure of KSh 4,663 per adult equivalent and 35.9% food share of total consumption expenditure.</span>
               </li>
               <li>
-                <span class="op-ref-cat">Dynamic Nairobi Wholesale Observations</span>
-                <span class="op-ref-title">Esoko — Nairobi Wholesale Market Price Observations (Wakulima, Marikiti, Gikomba Reporting Labels)</span>
-                <span class="op-ref-meta">Coverage: Nairobi wholesale markets · Observation snapshot: 16 December 2026 (dynamic wholesale observations displayed by Esoko at the time of review; not fixed monthly or average prices) · Units: Reported trading units (sukuma wiki: Wakulima KSh 32/bunch, Marikiti KSh 30/bunch; tomatoes: Gikomba KSh 3,400/crate, Wakulima KSh 3,520/crate; red onions: Wakulima KSh 2,150/13 kg net; Irish potatoes: Wakulima KSh 3,800/50 kg bag).</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.esoko.global/prices.html" target="_blank" rel="noopener noreferrer">Esoko Market Prices ↗</a>
-                </div>
+                <span class="op-ref-title">Nairobi Wholesale Market Price Observations (Wakulima, Marikiti, Gikomba Reporting Labels)</span>
+                <span class="op-ref-meta">Coverage: Nairobi wholesale markets · Units: Reported trading units (sukuma wiki: Wakulima KSh 32/bunch, Marikiti KSh 30/bunch; tomatoes: Gikomba KSh 3,400/crate, Wakulima KSh 3,520/crate; red onions: Wakulima KSh 2,150/13 kg net; Irish potatoes: Wakulima KSh 3,800/50 kg bag).</span>
               </li>
               <li>
-                <span class="op-ref-cat">Third-Party Kiambu Study Findings</span>
-                <span class="op-ref-title">Frontiers in Horticulture — Kiambu County Horticultural Post-Harvest Study (2024)</span>
+                <span class="op-ref-title">Kiambu Horticultural Post-Harvest Supply Chain Study (2024)</span>
                 <span class="op-ref-meta">Coverage: Kiambu County study sample (460 farmers surveyed; 25 key informant interviews) · Date: 2024 · Metrics cited: 96% not undertaking post-harvest management measures; 85% citing market-related causes of loss; crop-specific loss shares (carrots 29%, onions 29%, kale 22%, cabbage 19%, potatoes 18%).</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2024.1474056/full" target="_blank" rel="noopener noreferrer">Frontiers in Horticulture (2024) Full Article ↗</a>
-                </div>
               </li>
               <li>
-                <span class="op-ref-cat">Third-Party Value-Chain Logistics Study</span>
-                <span class="op-ref-title">Financial Sector Deepening Kenya (FSD Kenya) — Understanding Agricultural Value Chains that Supply Nairobi</span>
-                <span class="op-ref-meta">Coverage: Tracked produce lots supplying Nairobi (n = 37 lots) · Metrics cited: Transport costs averaging 20% of total expenses (observed range: 17–30%).</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.fsdkenya.org/blogs-publications/publications/understanding-agricultural-value-chains-that-supply-nairobi/" target="_blank" rel="noopener noreferrer">FSD Kenya Publication Page ↗</a>
-                  <a class="op-ref-link" href="https://www.fsdkenya.org/wp-content/uploads/2022/05/22-05-04-FIRE-agricultural-value-chains-study-Nairobi-3-studies-summary.pdf" target="_blank" rel="noopener noreferrer">FSD Kenya Study Summary PDF ↗</a>
-                </div>
+                <span class="op-ref-title">Financial Sector Deepening Kenya (FSD Kenya) — Horticultural Supply-Chain Lot-Tracking Study</span>
+                <span class="op-ref-meta">Coverage: Tracked produce lots (n = 37 lots) · Metrics cited: Transport costs averaging 20% of total expenses (observed range: 17–30%).</span>
               </li>
               <li>
-                <span class="op-ref-cat">IFPRI Nairobi Market Research</span>
-                <span class="op-ref-title">International Food Policy Research Institute (IFPRI) — Reducing Food Loss in Kenya's Markets (November 2026 Brief)</span>
+                <span class="op-ref-title">International Food Policy Research Institute (IFPRI) — Nairobi Market Food Loss Research Brief (November 2026)</span>
                 <span class="op-ref-meta">Coverage: 23 Nairobi markets (n = 961 traders surveyed) · Date: November 2026 · Focus: Empirical examination of quality deterioration versus physical food loss/discard in Nairobi markets.</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.ifpri.org/topic/markets/" target="_blank" rel="noopener noreferrer">IFPRI Markets Research Portal ↗</a>
-                </div>
               </li>
               <li>
-                <span class="op-ref-cat">Existing Food Recovery Context</span>
-                <span class="op-ref-title">Food Banking Kenya — Global FoodBanking Network (2025 Food Distribution Reporting)</span>
-                <span class="op-ref-meta">Coverage: Kenya network operations · Date: 2025 · Metric cited: Distribution of more than one million kilograms of food in 2025 (cited solely as an example of existing food recovery activity in Kenya; no partnership with ONE PLATE implied).</span>
-                <div class="op-ref-links">
-                  <a class="op-ref-link" href="https://www.foodbanking.org/global-reach/kenya/" target="_blank" rel="noopener noreferrer">Global FoodBanking Network — Kenya ↗</a>
-                </div>
+                <span class="op-ref-title">Food Banking Kenya — 2025 Food Distribution Reporting</span>
+                <span class="op-ref-meta">Coverage: Kenya network operations · Date: 2025 · Metric cited: Distribution of more than one million kilograms of food in 2025 (cited solely as an example of existing food recovery activity in Kenya).</span>
               </li>
             </ul>
           </section>
@@ -1755,73 +1704,6 @@
   </footer>
 
   <script>
-    (function enforceRootLandingPosition() {
-      if ('scrollRestoration' in history) {
-        try {
-          history.scrollRestoration = 'manual';
-        } catch (_) {}
-      }
-
-      const hasExplicitHash = () => Boolean(window.location.hash && window.location.hash.length > 1);
-
-      const scrollToTargetHash = smooth => {
-        if (!hasExplicitHash()) return false;
-        const targetId = decodeURIComponent(window.location.hash.slice(1));
-        const targetEl = document.getElementById(targetId);
-        if (!targetEl) return false;
-        targetEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-        return true;
-      };
-
-      const resetRootScrollTop = () => {
-        if (hasExplicitHash()) return;
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-      };
-
-      if (!hasExplicitHash()) {
-        resetRootScrollTop();
-      }
-
-      window.addEventListener('DOMContentLoaded', () => {
-        if (!hasExplicitHash()) {
-          resetRootScrollTop();
-          requestAnimationFrame(resetRootScrollTop);
-        } else {
-          scrollToTargetHash(false);
-        }
-      }, { once: true });
-
-      window.addEventListener('load', () => {
-        if (!hasExplicitHash()) {
-          resetRootScrollTop();
-          setTimeout(resetRootScrollTop, 50);
-        } else {
-          scrollToTargetHash(false);
-        }
-      }, { once: true });
-
-      window.addEventListener('pageshow', event => {
-        if (!hasExplicitHash()) {
-          resetRootScrollTop();
-          if (event.persisted) {
-            requestAnimationFrame(resetRootScrollTop);
-          }
-        } else {
-          scrollToTargetHash(false);
-        }
-      });
-
-      window.addEventListener('hashchange', () => {
-        if (!hasExplicitHash()) {
-          resetRootScrollTop();
-        } else {
-          scrollToTargetHash(true);
-        }
-      });
-    })();
-
     (function initNavigation() {
       const menuToggle = document.getElementById('menuToggle');
       const siteNav = document.getElementById('siteNav');
@@ -1840,41 +1722,7 @@
       });
 
       siteNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', event => {
-          const href = link.getAttribute('href') || '';
-          setMenuState(false);
-          if (href.startsWith('#') && href.length > 1) {
-            const targetEl = document.getElementById(href.slice(1));
-            if (targetEl) {
-              event.preventDefault();
-              try {
-                history.pushState(null, '', href);
-              } catch (_) {
-                window.location.hash = href;
-              }
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        });
-      });
-
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        if (anchor.closest('#siteNav')) return;
-        anchor.addEventListener('click', event => {
-          const href = anchor.getAttribute('href') || '';
-          if (href.length > 1) {
-            const targetEl = document.getElementById(href.slice(1));
-            if (targetEl) {
-              event.preventDefault();
-              try {
-                history.pushState(null, '', href);
-              } catch (_) {
-                window.location.hash = href;
-              }
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        });
+        link.addEventListener('click', () => setMenuState(false));
       });
 
       document.addEventListener('keydown', event => {
