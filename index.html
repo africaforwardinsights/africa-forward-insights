@@ -30,7 +30,10 @@
       --radius: 22px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-anchor: none;
+    }
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -38,6 +41,12 @@
       background: var(--paper);
       line-height: 1.65;
       overflow-x: clip;
+      overflow-anchor: none;
+    }
+    section[id],
+    div[id],
+    article[id] {
+      scroll-margin-top: 96px;
     }
     a { color: inherit; text-decoration: none; }
     a:focus-visible, button:focus-visible, summary:focus-visible {
@@ -297,7 +306,7 @@
     .op-section {
       background: var(--white); border: 1px solid #dde6e2; border-radius: 16px;
       padding: 34px 36px; box-shadow: 0 8px 26px rgba(10,30,28,.04);
-      scroll-margin-top: 28px;
+      scroll-margin-top: 96px;
     }
     .op-section-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -807,7 +816,7 @@
       </div>
     </section>
 
-    <div class="intro-strip">
+    <div class="intro-strip" id="discover">
       <div class="container intro-grid">
         <div class="intro-label">The AFI Perspective</div>
         <p>Clearer insight into African markets. Stronger connections between regional knowledge and global opportunity.</p>
@@ -875,19 +884,19 @@
       </div>
     </section>
 
-    <!-- ONE PLATE — Nairobi Food Access & Supply Chain Research -->
+    <!-- ONE PLATE — An AFI Research Initiative & Nairobi Food Access & Supply Chain Research -->
     <section class="oneplate-sec" id="oneplate" aria-labelledby="oneplate-heading">
       <div class="container">
-        <header class="op-pub-header">
+        <header class="op-pub-header" id="oneplate-initiative">
           <div class="op-pub-meta-row">
-            <span class="op-initiative-tag">Independent AFI Research Publication</span>
+            <span class="op-initiative-tag">ONE PLATE — An AFI Research Initiative</span>
             <span class="op-status-badge">Research in Development</span>
           </div>
           <h2 class="op-pub-title" id="oneplate-heading">
             ONE PLATE
             <span>An AFI Research Initiative</span>
           </h2>
-          <h3 class="op-pub-subtitle">ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h3>
+          <h3 class="op-pub-subtitle" id="oneplate-publication">ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h3>
           <p class="op-pub-intro">ONE PLATE explores practical, economically sustainable ways to improve access to nutritious and affordable food. Its initial research focus is Nairobi, Kenya, examining food prices, household affordability, agricultural supply chains, post-harvest losses, cold storage and food recovery models.</p>
           <div class="op-pub-facts">
             <span><strong>Initial Focus:</strong> Nairobi, Kenya</span>
@@ -1746,6 +1755,73 @@
   </footer>
 
   <script>
+    (function enforceRootLandingPosition() {
+      if ('scrollRestoration' in history) {
+        try {
+          history.scrollRestoration = 'manual';
+        } catch (_) {}
+      }
+
+      const hasExplicitHash = () => Boolean(window.location.hash && window.location.hash.length > 1);
+
+      const scrollToTargetHash = smooth => {
+        if (!hasExplicitHash()) return false;
+        const targetId = decodeURIComponent(window.location.hash.slice(1));
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return false;
+        targetEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        return true;
+      };
+
+      const resetRootScrollTop = () => {
+        if (hasExplicitHash()) return;
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      };
+
+      if (!hasExplicitHash()) {
+        resetRootScrollTop();
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (!hasExplicitHash()) {
+          resetRootScrollTop();
+          requestAnimationFrame(resetRootScrollTop);
+        } else {
+          scrollToTargetHash(false);
+        }
+      }, { once: true });
+
+      window.addEventListener('load', () => {
+        if (!hasExplicitHash()) {
+          resetRootScrollTop();
+          setTimeout(resetRootScrollTop, 50);
+        } else {
+          scrollToTargetHash(false);
+        }
+      }, { once: true });
+
+      window.addEventListener('pageshow', event => {
+        if (!hasExplicitHash()) {
+          resetRootScrollTop();
+          if (event.persisted) {
+            requestAnimationFrame(resetRootScrollTop);
+          }
+        } else {
+          scrollToTargetHash(false);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (!hasExplicitHash()) {
+          resetRootScrollTop();
+        } else {
+          scrollToTargetHash(true);
+        }
+      });
+    })();
+
     (function initNavigation() {
       const menuToggle = document.getElementById('menuToggle');
       const siteNav = document.getElementById('siteNav');
@@ -1764,7 +1840,41 @@
       });
 
       siteNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => setMenuState(false));
+        link.addEventListener('click', event => {
+          const href = link.getAttribute('href') || '';
+          setMenuState(false);
+          if (href.startsWith('#') && href.length > 1) {
+            const targetEl = document.getElementById(href.slice(1));
+            if (targetEl) {
+              event.preventDefault();
+              try {
+                history.pushState(null, '', href);
+              } catch (_) {
+                window.location.hash = href;
+              }
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        if (anchor.closest('#siteNav')) return;
+        anchor.addEventListener('click', event => {
+          const href = anchor.getAttribute('href') || '';
+          if (href.length > 1) {
+            const targetEl = document.getElementById(href.slice(1));
+            if (targetEl) {
+              event.preventDefault();
+              try {
+                history.pushState(null, '', href);
+              } catch (_) {
+                window.location.hash = href;
+              }
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
       });
 
       document.addEventListener('keydown', event => {
