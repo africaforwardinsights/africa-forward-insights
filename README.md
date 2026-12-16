@@ -1,34 +1,19 @@
-# Africa Forward Insights (AFI) + ONE PLATE — Nairobi Food Access & Supply Chain Research
+# Africa Forward Insights (AFI) + ONE PLATE — An AFI Initiative
 
-This repository contains the web platform for **Africa Forward Insights (AFI)** — an independent African business intelligence, market research, economic analysis, trade insights, investment perspectives, connectivity, tourism, and sustainable economic development platform — including **ONE PLATE — Nairobi Food Access & Supply Chain Research**.
+This repository contains the web platform for **Africa Forward Insights (AFI)** — an independent African business intelligence, market research, economic analysis, trade insights, investment perspectives, connectivity, tourism, and sustainable economic development platform — including **ONE PLATE — An AFI Initiative**.
 
 ## Overview
 
-- **Main Platform:** Africa Forward Insights (AFI), with a pan-African perspective and a strong East Africa focus.
-- **Research Publication (`#oneplate`):** **ONE PLATE — An AFI Research Initiative / ONE PLATE — Nairobi Food Access & Supply Chain Research**, exploring practical, economically sustainable ways to improve access to nutritious and affordable food. Clearly marked **Research in Development** — not an operational food distribution programme, funded project, or formal institutional partnership.
-- **Newsroom & Editorial Workflow:** Loads published Markdown posts from `africaforwardinsights/africa-forward-insights` (`branch: main`, `directory: content/posts`) and supports content authoring via **Pages CMS** (`https://app.pagescms.org/`).
-- **Six-Hour Newsroom Check Cycle:** Runs a scheduled English-language check using `Intl.DateTimeFormat` for local date/time formatting, persists the last successful check timestamp in `localStorage` only after a successful retrieval, and provides a manual **Check for Updates** button with loading, success, and error/unavailable states.
-
-## Publication Structure (`ONE PLATE — Nairobi Food Access & Supply Chain Research`)
-
-1. **Executive Summary**
-2. **Food Prices & Household Affordability** (KNBS November 2026 national inflation and retail prices; KNBS 2021 historical Nairobi expenditure baseline)
-3. **Nairobi Market Supply & Price Signals** (reported wholesale observations in native units without unverified unit conversions or assumptions about reporting labels)
-4. **Kiambu–Nairobi Agricultural Supply Chain** (2024 Kiambu study sample of 460 farmers and 25 key informants; FSD Kenya 37-lot study transport cost range)
-5. **Food Loss in Nairobi Markets** (IFPRI November 2026 brief across 23 Nairobi markets and 961 traders, distinguishing quality deterioration from physical loss/discard)
-6. **Cold Storage & Commercial Viability**
-7. **Food Recovery & Redistribution** (citing Food Banking Kenya's reported 2025 distribution of over 1 million kg strictly as an existing example, without implying partnership)
-8. **Initial Research Basket** (clearly labeled *"Proposed research basket — not an official Kenyan dietary standard"*)
-9. **Research Methodology**
-10. **Preliminary Findings**
-11. **Research Gaps**
-12. **Sources & References** (followed by the **Research Status & Disclaimer** notice)
+- **Main Platform:** Africa Forward Insights (AFI), with a pan-African view and a strong East Africa focus.
+- **Dedicated Initiative:** **ONE PLATE — An AFI Initiative** (*"Exploring practical, economically sustainable ways to improve access to nutritious and affordable food"*), presented as a research and partnership initiative within AFI (with Nairobi, Kenya proposed as the initial research location, clearly scoped as an initiative in development rather than an already operational or funded program).
+- **Editorial & Newsroom Workflow:** Fetches published Markdown articles from `africaforwardinsights/africa-forward-insights` (`branch: main`, `directory: content/posts`) and supports content authoring via **Pages CMS** (`https://app.pagescms.org/`).
+- **Six-Hour Newsroom Check Cycle:** Runs a scheduled check in English using `Intl.DateTimeFormat` for local date/time formatting, persists the last successful check timestamp in `localStorage` only after a successful retrieval, and exposes a manual **Check for Updates** action with loading, success, and error/unavailable states.
 
 ## Repository Structure
 
 ```text
 .
-├── index.html                  # Complete single-file AFI website, ONE PLATE research publication, and newsroom client
+├── index.html                  # Complete single-file responsive site, ONE PLATE section, and newsroom client
 ├── grok_1793732848049.jpg      # AFI logo and favicon asset
 └── content/
     └── posts/                  # Markdown newsroom articles managed via GitHub / Pages CMS
