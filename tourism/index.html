@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 / Tourism — Tourism &amp; Destinations | Africa Forward Insights</title>
+  <meta
+    name="description"
+    content="Africa Forward Insights (AFI) research report on 05 / Tourism — Tourism &amp; Destinations: Africa-wide analysis with East Africa as priority and Kenya as the initial country case."
+  />
+  <link
+    rel="canonical"
+    href="https://africaforwardinsights.github.io/africa-forward-insights/tourism/"
+  />
+  <style>
+    :root {
+      --bg-navy: #081827;
+      --bg-green: #0f2f28;
+      --accent-gold: #d6ad62;
+      --accent-gold-light: #efd39a;
+      --bg-light: #f4f6f7;
+      --surface-white: #ffffff;
+      --text-ink: #172838;
+      --text-muted: #4b5d6d;
+      --border-subtle: #d6dee4;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-light);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--bg-green);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--bg-navy);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--bg-navy);
+      color: var(--accent-gold-light);
+      padding: 0.75rem 1rem;
+      z-index: 2000;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    /* Top Navigation & Mobile Drawer */
+    .site-header {
+      background-color: var(--bg-navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent-gold);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-link span {
+      color: var(--accent-gold-light);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .desktop-nav a {
+      color: #f4f6f7;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a:focus-visible {
+      color: var(--accent-gold-light);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-green);
+      color: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 24, 39, 0.65);
+      z-index: 1400;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 88vw);
+      height: 100vh;
+      background-color: var(--bg-navy);
+      color: #ffffff;
+      border-left: 2px solid var(--accent-gold);
+      padding: 1.25rem;
+      z-index: 1500;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(239, 211, 154, 0.25);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      color: var(--accent-gold-light);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .drawer-close {
+      background: transparent;
+      color: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .drawer-nav a {
+      color: #f4f6f7;
+      text-decoration: none;
+      padding: 0.45rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a:focus-visible {
+      color: var(--accent-gold-light);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-green) 100%);
+      color: #ffffff;
+      padding: 3rem 1.25rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent-gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.2;
+      margin: 0 0 0.85rem 0;
+      color: #ffffff;
+    }
+
+    .hero-lead {
+      max-width: 78ch;
+      color: #e6edf2;
+      font-size: 1.05rem;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .scope-note {
+      background: rgba(8, 24, 39, 0.72);
+      border-left: 4px solid var(--accent-gold);
+      padding: 0.85rem 1rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.92rem;
+      color: #f4f6f7;
+      max-width: 86ch;
+    }
+
+    /* Layout Grid */
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .toc-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--bg-green);
+      border-radius: 6px;
+      padding: 1.15rem;
+      position: sticky;
+      top: 4.5rem;
+    }
+
+    .toc-heading {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin: 0 0 0.75rem 0;
+      color: var(--bg-navy);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      text-decoration: none;
+      padding: 0.2rem 0.25rem;
+      border-radius: 3px;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus-visible {
+      background-color: var(--bg-light);
+      color: var(--bg-navy);
+      font-weight: 600;
+    }
+
+    .content-column {
+      min-width: 0;
+    }
+
+    .research-section {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .research-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: var(--bg-navy);
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .research-section h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--bg-green);
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    .research-section p {
+      margin: 0 0 0.95rem 0;
+      max-width: 82ch;
+    }
+
+    .research-section ul {
+      margin: 0.25rem 0 1.1rem 0;
+      padding-left: 1.35rem;
+      max-width: 80ch;
+    }
+
+    .research-section li {
+      margin-bottom: 0.45rem;
+    }
+
+    .case-study-box {
+      background-color: var(--bg-light);
+      border-left: 4px solid var(--bg-green);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+      margin-top: 1rem;
+    }
+
+    /* Source Verification Matrix Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      min-width: 780px;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bg-navy);
+      padding: 0.65rem 0.75rem;
+      background-color: var(--bg-light);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      overflow-wrap: anywhere;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    thead th {
+      background-color: var(--bg-navy);
+      color: var(--accent-gold-light);
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fafbfc;
+    }
+
+    .source-list a {
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-navy);
+      color: #e6edf2;
+      border-top: 4px solid var(--accent-gold);
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-inner a {
+      color: var(--accent-gold-light);
+    }
+
+    @media (max-width: 900px) {
+      .page-container {
+        grid-template-columns: 1fr;
+      }
+
+      .toc-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to research content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../">Africa Forward Insights <span>(AFI)</span></a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="../">Home</a>
+        <a href="#section-01">Executive Summary</a>
+        <a href="#section-03">East Africa</a>
+        <a href="#section-12">Sources &amp; Matrix</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="drawerOpenBtn"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Open navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <aside
+    class="mobile-drawer"
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title">05 / Tourism Navigation</h2>
+      <button
+        type="button"
+        class="drawer-close"
+        id="drawerCloseBtn"
+        aria-label="Close navigation menu"
+      >
+        Close
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Section links">
+      <a href="../">AFI Home</a>
+      <a href="#section-01">01. Executive Summary</a>
+      <a href="#section-02">02. African Tourism Market Overview</a>
+      <a href="#section-03">03. East Africa Tourism Economy</a>
+      <a href="#section-04">04. Destination Competitiveness</a>
+      <a href="#section-05">05. Aviation &amp; Regional Connectivity</a>
+      <a href="#section-06">06. Hotels, Accommodation &amp; Hospitality</a>
+      <a href="#section-07">07. Safari, Nature &amp; Cultural Tourism</a>
+      <a href="#section-08">08. Business &amp; Corporate Travel</a>
+      <a href="#section-09">09. Tourism Investment &amp; Infrastructure</a>
+      <a href="#section-10">10. Travel Operators &amp; Distribution Networks</a>
+      <a href="#section-11">11. Cross-Border Tourism Opportunities</a>
+      <a href="#section-12">12. Sources, Methodology &amp; Research Gaps</a>
+    </nav>
+  </aside>
+
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-inner">
+      <div class="eyebrow">Sectoral Research · 05 / Tourism</div>
+      <h1 id="pageTitle">05 / Tourism — Tourism &amp; Destinations</h1>
+      <p class="hero-lead">
+        Independent research analysis across Africa, prioritizing East Africa and using Kenya as the initial country case.
+      </p>
+      <div class="scope-note">
+        <strong>Research Scope &amp; Integrity Notice:</strong> Strictly Africa-focused analysis with East Africa as the regional priority and Kenya as the initial country case. Verified statistics, provisional statistics, estimates, projections, draft policy documents, company-reported claims, and unresolved or partially verified evidence are kept distinct.
+      </div>
+    </div>
+  </section>
+
+  <div class="page-container">
+    <aside class="toc-box" aria-label="Table of contents">
+      <h2 class="toc-heading">Contents (12 Sections)</h2>
+      <ol class="toc-list">
+        <li><a href="#section-01">01. Executive Summary</a></li>
+        <li><a href="#section-02">02. African Tourism Market Overview</a></li>
+        <li><a href="#section-03">03. East Africa Tourism Economy</a></li>
+        <li><a href="#section-04">04. Destination Competitiveness</a></li>
+        <li><a href="#section-05">05. Aviation &amp; Regional Connectivity</a></li>
+        <li><a href="#section-06">06. Hotels, Accommodation &amp; Hospitality</a></li>
+        <li><a href="#section-07">07. Safari, Nature &amp; Cultural Tourism</a></li>
+        <li><a href="#section-08">08. Business &amp; Corporate Travel</a></li>
+        <li><a href="#section-09">09. Tourism Investment &amp; Infrastructure</a></li>
+        <li><a href="#section-10">10. Travel Operators &amp; Distribution Networks</a></li>
+        <li><a href="#section-11">11. Cross-Border Tourism Opportunities</a></li>
+        <li><a href="#section-12">12. Sources, Methodology &amp; Research Gaps</a></li>
+      </ol>
+    </aside>
+
+    <main id="main-content" class="content-column">
+      <section id="section-01" class="research-section" aria-labelledby="h-01">
+        <h2 id="h-01">01. Executive Summary</h2>
+        <p>
+          Tourism across Africa operates as a multi-layered economic system linking visitor demand, aviation and surface transport corridors, accommodation and hospitality enterprises, natural and cultural attractions, business and MICE (Meetings, Incentives, Conferences, and Exhibitions) activity, and private-sector travel intermediaries. Globally, UN Tourism reported a <strong>4%</strong> increase in international tourist arrivals in 2025 alongside estimated global tourism export revenues (visitor receipts plus passenger transport) of <strong>USD 2.2 trillion</strong>. Within Africa, UN Tourism reported approximately <strong>81 million</strong> international tourist arrivals in 2025—up <strong>8%</strong>—with <strong>North Africa</strong> recording <strong>11%</strong> growth.
+        </p>
+        <p>
+          At the continental macroeconomic level, the African Development Bank&rsquo;s <em>Africa&rsquo;s Macroeconomic Performance and Outlook &ndash; November 2026</em> (published 13 November 2026) places Africa&rsquo;s real GDP growth at <strong>4.5%</strong> (estimate) for 2025, <strong>4.6%</strong> (projection) for 2026, and <strong>4.5%</strong> (projection) for 2027, superseding the earlier May 2026 <em>African Economic Outlook</em> estimate of <strong>4.4%</strong>. In Kenya, the <em>Annual Tourism Sector Performance Report 2025</em> (v8, dated 4 June 2026; uploaded July 2026) records <strong>2,652,540</strong> international tourist arrivals in calendar year 2025 (<strong>+7.2%</strong> vs. 2024; explicitly <strong>provisional</strong>, including <strong>250,603</strong> Kenyan diaspora arrivals) and inbound tourism earnings of <strong>KSh 501.34 billion</strong> in 2025 vs. <strong>KSh 453.50 billion</strong> in 2024 (<strong>~10.55%</strong> nominal increase, <strong>page 52</strong>).
+        </p>
+        <p>
+          In parallel, Kenya&rsquo;s <em>2026 Economic Survey Popular Version</em> (published April 2026) reports <strong>2,550.6 thousand</strong> tourist arrivals in 2025 (<strong>+6.2%</strong> in the popular summary, <strong>page 12</strong>, <em>&ldquo;International Visitor Arrivals by Purpose of Visit (&rsquo;000)&rdquo;</em>) and a <strong>12.6%</strong> increase in hotel bed-nights occupancy to <strong>11,556.2 thousand</strong> in 2025. The discrepancy between Kenya&rsquo;s 2025 international tourist arrivals figure (<strong>2,652,540</strong> in the <em>Annual Tourism Sector Performance Report 2025</em>) and the KNBS <em>2026 Economic Survey Popular Version</em> figure (<strong>2,550.6 thousand</strong>) remains <strong>unresolved</strong> and is not merged or explained through invented methodological assumptions.
+        </p>
+      </section>
+
+      <section id="section-02" class="research-section" aria-labelledby="h-02">
+        <h2 id="h-02">02. African Tourism Market Overview</h2>
+        <p>
+          UN Tourism&rsquo;s 2025 assessment places international tourist arrivals in Africa at approximately <strong>81 million</strong> (<strong>+8%</strong> year-on-year), outpacing the <strong>4%</strong> global rate of international tourist arrival growth alongside estimated global tourism export revenues of <strong>USD 2.2 trillion</strong>. <strong>North Africa</strong> recorded <strong>11%</strong> growth in international tourist arrivals in 2025. Continental macroeconomic context from AfDB&rsquo;s <em>Africa&rsquo;s Macroeconomic Performance and Outlook &ndash; November 2026</em> (13 November 2026) indicates estimated African real GDP growth of <strong>4.5%</strong> in 2025 and projections of <strong>4.6%</strong> in 2026 and <strong>4.5%</strong> in 2027, superseding the May 2026 <em>African Economic Outlook</em> estimate of <strong>4.4%</strong>.
+        </p>
+        <p>Evaluating African tourism requires keeping distinct statistical indicators separate:</p>
+        <ul>
+          <li><strong>International tourist arrivals</strong> measure cross-border visitors and differ from <strong>domestic travel</strong> by residents.</li>
+          <li><strong>Tourism earnings/receipts</strong> measure visitor spending and differ from <strong>foreign traveller border movements</strong>, <strong>airline passengers</strong>, <strong>hotel bed-nights</strong>, <strong>employment</strong>, or <strong>overall GDP</strong>.</li>
+          <li>
+            In Southern Africa, Statistics South Africa&rsquo;s <em>International Tourism, 2025</em> (<code>Report No. 03-51-02</code>, covering 1 January to 31 December 2025) reports approximately <strong>26,883,000</strong> foreign travellers in 2025 vs. <strong>22,095,000</strong> in 2024 (<strong>+21.7%</strong>) and <strong>9,616,000</strong> South African resident travellers in 2025 vs. <strong>8,710,000</strong> in 2024 (<strong>+10.4%</strong>). These figures measure <strong>foreign and resident traveller movements across ports of entry/exit</strong> (arrivals, departures, and transits) and are not interchangeable with <strong>overnight tourist arrivals</strong>. Beyond North Africa&rsquo;s <strong>11%</strong> 2025 arrival growth, verified primary tourism statistics across West, Central, and Southern Africa remain incomplete and require direct primary verification.
+          </li>
+        </ul>
+      </section>
+
+      <section id="section-03" class="research-section" aria-labelledby="h-03">
+        <h2 id="h-03">03. East Africa Tourism Economy</h2>
+        <p>
+          East Africa serves as AFI&rsquo;s regional research priority, combining wildlife and cultural assets, regional travel corridors, and intergovernmental initiatives. On <strong>15 October 2026</strong>, the East African Community (EAC) announced ministerial adoption of the ten-year <strong>EAC Tourism Marketing Strategy (2027&ndash;2036)</strong> and regional coordination around <strong>AFCON 2027</strong>, alongside establishment classification/assessor work and ongoing circulation/review of updated study work on the <strong>EAC Single Tourist Visa</strong>.
+        </p>
+        <p>
+          In Kenya&mdash;AFI&rsquo;s initial country case&mdash;the <em>Annual Tourism Sector Performance Report 2025</em> reports <strong>2,652,540</strong> international tourist arrivals in 2025 (<strong>+7.2%</strong> vs. 2024; <strong>provisional</strong>, including <strong>250,603</strong> Kenyan diaspora arrivals) and inbound tourism earnings of <strong>KSh 501.34 billion</strong> in 2025 vs. <strong>KSh 453.50 billion</strong> in 2024 (<strong>~10.55%</strong> nominal increase, <strong>page 52</strong>). KNBS&rsquo;s <em>2026 Economic Survey Popular Version</em> (<strong>page 12</strong>, <em>&ldquo;International Visitor Arrivals by Purpose of Visit (&rsquo;000)&rdquo;</em>) reports <strong>2,550.6 thousand</strong> tourist arrivals for 2025 (<strong>+6.2%</strong> in the popular summary); this discrepancy remains <strong>unresolved</strong>.
+        </p>
+      </section>
+
+      <section id="section-04" class="research-section" aria-labelledby="h-04">
+        <h2 id="h-04">04. Destination Competitiveness</h2>
+        <p>
+          Destination competitiveness reflects how effectively a country or region converts natural and cultural attractions, accommodation and hospitality quality, transport connectivity, safety, and pricing into sustainable visitor demand. In Kenya, the <em>Kenya National Tourism Strategy 2025&ndash;2030</em> (<strong>Draft, October 2026</strong>) outlines strategic directions across product diversification, marketing, infrastructure, standards, sustainability, and institutional coordination&mdash;explicitly as a <strong>draft policy document</strong>, not an enacted or officially approved strategy.
+        </p>
+        <p>
+          At the regional level, the EAC&rsquo;s <strong>15 October 2026</strong> announcement emphasizes quality assurance&mdash;harmonizing tourism establishment classification standards, adopting common classification plaques and certificates, publishing classified facilities, and training assessors&mdash;ahead of AFCON 2027. Draft strategies and regional standards establish policy direction rather than guaranteeing competitiveness without verified service delivery, cost alignment, and infrastructure performance.
+        </p>
+      </section>
+
+      <section id="section-05" class="research-section" aria-labelledby="h-05">
+        <h2 id="h-05">05. Aviation &amp; Regional Connectivity</h2>
+        <p>
+          Air transport links long-haul inbound travel and regional African corridors. According to the African Airlines Association (AFRAA) <em>Annual Report 2026</em> (November 2026), African airlines carried <strong>113 million</strong> passengers in 2025 compared with <strong>98 million</strong> in 2024 (<strong>+15.3%</strong>), achieving a <strong>75.3%</strong> passenger load factor. IATA&rsquo;s November 2026 connectivity analysis highlights that Africa&rsquo;s air seat capacity and flight frequency per capita remain substantially below global levels relative to population.
+        </p>
+        <p>
+          Airline passenger counts measure air transport demand across airlines (including connecting, business, diaspora, and non-tourist passengers) and must not be equated with <strong>international tourist arrivals</strong> or <strong>hotel bed-nights</strong>. Route-level capacity, airfare affordability, and cross-border aviation facilitation across African corridors require primary corridor data.
+        </p>
+      </section>
+
+      <section id="section-06" class="research-section" aria-labelledby="h-06">
+        <h2 id="h-06">06. Hotels, Accommodation &amp; Hospitality</h2>
+        <p>
+          Accommodation and hospitality convert visitor arrivals and domestic trips into room nights, food and beverage spending, and employment. According to KNBS&rsquo;s <em>2026 Economic Survey Popular Version</em> (published April 2026), hotel bed-nights occupancy in Kenya increased by <strong>12.6%</strong> to <strong>11,556.2 thousand</strong> in 2025. KNBS&rsquo;s <em>Economic Survey 2026</em> (published 30 April 2026) also includes accommodation and lodge occupancy sections in Chapter 12, though individual cell values from those tables are not reproduced in the main text where direct page-cell verification is pending.
+        </p>
+        <p>
+          Note that the TRI <code>/statistics/</code> webpage explicitly labels its displayed figures as sample placeholders for layout and is not used as an independent official statistical source. Exact room-occupancy percentages, average daily rates (ADR), and RevPAR figures for Kenya and other African markets remain open evidence gaps.
+        </p>
+      </section>
+
+      <section id="section-07" class="research-section" aria-labelledby="h-07">
+        <h2 id="h-07">07. Safari, Nature &amp; Cultural Tourism</h2>
+        <p>
+          Wildlife reserves, national parks, coastal and marine ecosystems, and cultural heritage sites form core pillars of East African and broader African tourism. In West Africa, a World Bank Group results brief (published 22 June 2026) documents renovation of over <strong>20 cultural, historical, and natural sites</strong> across Ghana, Senegal, and The Gambia (2016&ndash;2027), including visits to the Kwame Nkrumah Mausoleum in Ghana rising from <strong>555,000</strong> (2019) to nearly <strong>850,000</strong> (2023). At the regional level, the <em>Kenya National Tourism Strategy 2025&ndash;2030</em> (<strong>Draft, October 2026</strong>) outlines diversification across nature, cultural, adventure, sports, and niche segments, while the EAC&rsquo;s <strong>15 October 2026</strong> announcement highlights transboundary conservation cooperation and regional heritage/tourism promotion.
+        </p>
+        <p>
+          Kenya park-level visitor figures from <em>Economic Survey 2026</em> (<strong>Table 12.11, page 292</strong>) are held in Section 12 pending direct inspection of the original PDF page, and audited conservation fee revenues and community-benefit payouts remain open research gaps.
+        </p>
+      </section>
+
+      <section id="section-08" class="research-section" aria-labelledby="h-08">
+        <h2 id="h-08">08. Business &amp; Corporate Travel</h2>
+        <p>
+          Business travel and <strong>MICE</strong> (meetings, incentives, conferences, and exhibitions) support urban hospitality, aviation, and convention activity alongside leisure travel. KNBS&rsquo;s <em>2026 Economic Survey Popular Version</em> (<strong>page 12</strong>, <em>&ldquo;International Visitor Arrivals by Purpose of Visit (&rsquo;000)&rdquo;</em>) classifies international visitor arrivals by stated purpose of visit, and Kenya&rsquo;s <em>Kenya National Tourism Strategy 2025&ndash;2030</em> (<strong>Draft, October 2026</strong>) identifies MICE and business tourism within its draft diversification framework.
+        </p>
+        <p>
+          Kenya conference and delegate figures from <em>Economic Survey 2026</em> (<strong>Table 12.14, page 297</strong>) are held in Section 12 pending direct inspection of the original PDF page, and disaggregated MICE expenditure and comparable multi-country MICE statistics across Africa remain open research gaps.
+        </p>
+      </section>
+
+      <section id="section-09" class="research-section" aria-labelledby="h-09">
+        <h2 id="h-09">09. Tourism Investment &amp; Infrastructure</h2>
+        <p>
+          Tourism investment relies on broader transport, utility, and institutional infrastructure alongside sector-specific policy. AfDB&rsquo;s <em>Africa&rsquo;s Macroeconomic Performance and Outlook &ndash; November 2026</em> (13 November 2026; <strong>4.5%</strong> estimated 2025 African real GDP growth; <strong>4.6%</strong> projected for 2026; <strong>4.5%</strong> projected for 2027, superseding the May 2026 <strong>4.4%</strong> estimate) provides continental macroeconomic context, while AFRAA&rsquo;s <em>Annual Report 2026</em> and IATA&rsquo;s November 2026 analysis highlight aviation capacity dynamics.
+        </p>
+        <p>Documented infrastructure and hospitality investment evidence includes both long-standing concessions and multi-year development programs:</p>
+        <ul>
+          <li>
+            <strong>Madagascar airport concession (existing concession approved 2016 / invested 2017):</strong> IFC&rsquo;s project disclosure (<code>Project 36882 &mdash; Airports Madagascar</code>) covers a 28-year concession operated by <strong>Ravinala Airports</strong> (A&eacute;roports de Paris Management, Bouygues B&acirc;timent International, Colas, and Meridiam) to expand, rehabilitate, operate, and maintain <strong>Ivato Airport</strong> (Antananarivo) and <strong>Fascene Airport</strong> (Nosy B&eacute;), with total project cost estimated at approximately <strong>EUR 220 million</strong> and indicative Board-approved IFC investment of <strong>USD 149.07 million</strong> (including up to <strong>EUR 45 million</strong> A loan). Rather than a new 2026 announcement, this project was <strong>approved on 6 December 2016</strong>, <strong>signed on 29 May 2017</strong>, and <strong>invested on 22 June 2017</strong>.
+          </li>
+          <li>
+            <strong>Hampton by Hilton Accra Airport (IFC financing):</strong> An IFC disclosure/release (16 September 2026; ESRS dated 3 December 2025) documents IFC financing for <strong>Hampton by Hilton Accra Airport</strong>, developed by <strong>PLP Properties Ltd</strong>, with an IFC <strong>A loan of up to US$10 million</strong> and a targeted Q2 2027 opening.
+          </li>
+          <li>
+            <strong>West Africa tourism investment &amp; coastal protection (World Bank Group):</strong> A World Bank Group results brief (22 June 2026) reports over <strong>$600 million</strong> in private tourism investment mobilized across Cabo Verde, Senegal, Ghana, and The Gambia (2017&ndash;2024), including <strong>$230 million</strong> in Cabo Verde, <strong>$350 million</strong> in catalyzed investment linked to coastal protection in Saly, Senegal (<strong>325,000 sq m</strong> beach restored, 2016&ndash;2023), <strong>$50 million</strong> for shoreline protection in The Gambia (targeting <strong>280,000 sq m</strong>), and grants/training to over <strong>20,000 MSMEs</strong>.
+          </li>
+          <li>
+            <strong>Sub-Saharan hospitality guarantees (MIGA/World Bank Group):</strong> A World Bank Group results brief (15 April 2025) reports <strong>$225 million</strong> in MIGA guarantees enabling <strong>$450 million</strong> in FDI across <strong>14 contracts of guarantee</strong>, <strong>17 hotel projects</strong>, and <strong>2,900 hotel rooms</strong> completed over three years.
+          </li>
+        </ul>
+        <p>
+          AFI operates strictly as an independent research and business intelligence platform and is not a travel agency, tour operator, booking platform, or tourism investment intermediary.
+        </p>
+      </section>
+
+      <section id="section-10" class="research-section" aria-labelledby="h-10">
+        <h2 id="h-10">10. Travel Operators &amp; Distribution Networks</h2>
+        <p>
+          Private-sector travel agencies, tour operators, and distribution networks connect travelers with flights, accommodation, ground transport, and multi-day itineraries. In East Africa, regional marketing under the <strong>EAC Tourism Marketing Strategy (2027&ndash;2036)</strong> and quality standards discussed in the EAC&rsquo;s <strong>15 October 2026</strong> announcement interact with private operators packaging regional and domestic travel.
+        </p>
+
+        <div class="case-study-box">
+          <h3>Industry Case Study &mdash; Kenya Travel &amp; Tourism Operator (Great Times Travel)</h3>
+          <p>
+            <strong>Great Times Travel</strong> is included strictly as an <strong>independent industry case study</strong> examining how a Kenya-based travel operator presents its business model publicly (<a href="https://greattimestravel.co.ke/" rel="noopener noreferrer" target="_blank">greattimestravel.co.ke</a> and <a href="https://greattimestravel.co.ke/about" rel="noopener noreferrer" target="_blank">greattimestravel.co.ke/about</a>). <strong>This case study does not imply or establish any partnership, sponsorship, endorsement, or commercial relationship with Africa Forward Insights (AFI).</strong>
+          </p>
+          <ul>
+            <li>
+              <strong>Publicly stated business model &amp; service lines:</strong> Based on its public website, Great Times Travel presents services covering air ticketing, safaris and tours, hotels and holidays, corporate travel management, MICE and events coordination, and airport transfers across domestic, regional, and international travel.
+            </li>
+            <li>
+              <strong>Company-reported claims vs. independent verification:</strong> Figures and milestones stated on the company&rsquo;s website&mdash;such as references to airline partners, hotel partners worldwide, cumulative travelers served, and industry awards&mdash;are <strong>company-reported claims</strong>, not independently audited performance or financial metrics.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="section-11" class="research-section" aria-labelledby="h-11">
+        <h2 id="h-11">11. Cross-Border Tourism Opportunities</h2>
+        <p>
+          Cross-border tourism within Africa can link complementary destinations and extend travel itineraries when air and surface links, border facilitation, and tourism standards align. On <strong>15 October 2026</strong>, EAC ministers adopted the ten-year <strong>EAC Tourism Marketing Strategy (2027&ndash;2036)</strong>, committed to leveraging <strong>AFCON 2027</strong> and regional tourism promotion, advanced establishment classification/assessor work, and directed circulation/review of updated study work on the <strong>EAC Single Tourist Visa</strong>.
+        </p>
+        <p>
+          Realizing cross-border opportunities across East Africa and broader African corridors depends on translating regional agreements and marketing initiatives into practical transport access, predictable border procedures, and verified multi-destination visitor tracking.
+        </p>
+      </section>
+
+      <section id="section-12" class="research-section" aria-labelledby="h-12">
+        <h2 id="h-12">12. Sources, Methodology &amp; Research Gaps</h2>
+        <p>
+          AFI applies strict analytical discipline across all 12 sections: separating verified statistics, provisional statistics, estimates, projections, draft policy documents, company-reported claims, research hypotheses, and open research gaps; keeping international tourist arrivals, foreign traveller movements, domestic travel, airline passengers, hotel bed-nights, tourism earnings, employment, and GDP distinct; distinguishing calendar and fiscal years; treating nominal figures as nominal rather than inflation-adjusted real growth; and leaving unresolved official discrepancies explicitly unresolved rather than inventing explanations.
+        </p>
+
+        <h3>Items Pending Direct PDF Page Verification (Moved Out of Main Text)</h3>
+        <ul>
+          <li>
+            <em>Kenya Economic Survey 2026</em> (<strong>Table 12.11, page 292</strong> &mdash; park-level visitor figures, including Nairobi National Park <code>459,900</code>, Lake Nakuru <code>340,100</code>, Amboseli <code>295,900</code>, and Maasai Mara <code>213,300</code>): held pending direct verbatim inspection of the original PDF page/table headers, units, and 2025 provisional flag.
+          </li>
+          <li>
+            <em>Kenya Economic Survey 2026</em> (<strong>Table 12.14, page 297</strong> &mdash; conference and delegate figures, including <code>12,671</code> local conferences, <code>998</code> international conferences, <code>758,278</code> local delegates, and <code>38,705</code> international delegates): held pending direct verbatim inspection of the original PDF page/table headers, units, and 2025 provisional flag.
+          </li>
+        </ul>
+
+        <h3>Final Corrected Source Verification Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>AFI 05 / Tourism &mdash; Final Corrected Source Verification Matrix</caption>
+            <thead>
+              <tr>
+                <th scope="col">Claim / Indicator</th>
+                <th scope="col">Exact Figure, Unit &amp; Wording</th>
+                <th scope="col">Reporting Period</th>
+                <th scope="col">Geographic &amp; Scope</th>
+                <th scope="col">Exact Source Title, Publication Date &amp; URL</th>
+                <th scope="col">Page / Table Reference</th>
+                <th scope="col">Evidence Classification</th>
+                <th scope="col">Notes &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Africa international tourist arrivals &amp; growth; North Africa growth</td>
+                <td><strong>~81 million</strong> arrivals (<strong>+8%</strong> Africa); <strong>+11%</strong> North Africa (count / % change)</td>
+                <td>Calendar Year 2025 (released 20 Jan 2026)</td>
+                <td>Africa &amp; North Africa international tourist arrivals</td>
+                <td><em>International Tourist Arrivals Up 4% in 2025, Reflecting Strong Travel Demand Around the World</em> (20 Jan 2026) &mdash; <a href="https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world" rel="noopener noreferrer" target="_blank">untourism.int</a></td>
+                <td>Regional 2025 summary</td>
+                <td><strong>Verified statistics</strong> (growth %); <strong>Estimated</strong> (~81M)</td>
+                <td>Distinct from domestic travel, foreign traveller movements, airline passengers, bed-nights, earnings, employment, and GDP.</td>
+              </tr>
+              <tr>
+                <td>Global international tourist arrivals &amp; tourism export revenues</td>
+                <td><strong>+4%</strong> arrivals growth; <strong>USD 2.2 trillion</strong> tourism export revenues (USD)</td>
+                <td>Calendar Year 2025 (released 20 Jan 2026)</td>
+                <td>Global (receipts + passenger transport)</td>
+                <td><em>International Tourist Arrivals Up 4% in 2025, Reflecting Strong Travel Demand Around the World</em> (20 Jan 2026) &mdash; <a href="https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world" rel="noopener noreferrer" target="_blank">untourism.int</a></td>
+                <td>Key takeaways / 2025 global summary</td>
+                <td><strong>Verified statistics</strong> (+4% arrivals); <strong>Estimated</strong> (USD 2.2T export revenues)</td>
+                <td>Combines international tourism receipts and passenger transport; not national GDP.</td>
+              </tr>
+              <tr>
+                <td>Africa real GDP growth (Nov 2026 update)</td>
+                <td><strong>4.5%</strong> (2025 est.), <strong>4.6%</strong> (2026 proj.), <strong>4.5%</strong> (2027 proj.) (% real GDP growth)</td>
+                <td>2025&ndash;2027 (published 13 Nov 2026)</td>
+                <td>Continental Africa real GDP growth</td>
+                <td><em>Africa&rsquo;s Macroeconomic Performance and Outlook &ndash; November 2026</em> (13 Nov 2026) &mdash; <a href="https://www.afdb.org/en/documents/africas-macroeconomic-performance-outlook-november-98553" rel="noopener noreferrer" target="_blank">afdb.org</a></td>
+                <td>Growth outlook section</td>
+                <td><strong>Estimated</strong> (2025: 4.5%); <strong>Projected</strong> (2026: 4.6%; 2027: 4.5%)</td>
+                <td>Supersedes May 2026 <em>African Economic Outlook</em> 4.4% figure; broader macro indicator than tourism output.</td>
+              </tr>
+              <tr>
+                <td>Kenya 2025 international tourist arrivals &amp; diaspora arrivals</td>
+                <td><strong>2,652,540</strong> international tourist arrivals (<strong>+7.2%</strong> vs. 2024), incl. <strong>250,603</strong> Kenyan diaspora arrivals (count / %)</td>
+                <td>Calendar Year 2025 (v8 dated 4 Jun 2026; uploaded Jul 2026)</td>
+                <td>Kenya international tourist arrivals</td>
+                <td><em>Annual Tourism Sector Performance Report 2025</em> (2026) &mdash; <a href="https://www.tourism.go.ke/wp-content/uploads/2026/07/ANNUAL-TOURISM-SECTOR-PERFORMANCE-REPORT-2025-Version-8pdf.pdf" rel="noopener noreferrer" target="_blank">tourism.go.ke</a></td>
+                <td>Arrivals summary (exact table/page not confirmed)</td>
+                <td><strong>Provisional statistics</strong> (2025 figure)</td>
+                <td>Kept separate from KNBS&rsquo;s <strong>2,550.6 thousand</strong> figure; discrepancy remains <strong>unresolved</strong> without invented explanations.</td>
+              </tr>
+              <tr>
+                <td>Kenya 2025 inbound tourism earnings</td>
+                <td><strong>KSh 501.34 billion</strong> (2025) vs. <strong>KSh 453.50 billion</strong> (2024); <strong>~10.55%</strong> increase (KSh billion / %)</td>
+                <td>2025 vs. 2024 (v8 dated 4 Jun 2026; uploaded Jul 2026)</td>
+                <td>Kenya inbound tourism earnings</td>
+                <td><em>Annual Tourism Sector Performance Report 2025</em> (2026) &mdash; <a href="https://www.tourism.go.ke/wp-content/uploads/2026/07/ANNUAL-TOURISM-SECTOR-PERFORMANCE-REPORT-2025-Version-8pdf.pdf" rel="noopener noreferrer" target="_blank">tourism.go.ke</a></td>
+                <td><strong>Page 52</strong></td>
+                <td><strong>Provisional statistics</strong> (2025 figure; nominal KSh)</td>
+                <td>Nominal KSh without inflation adjustment; distinct from employment or GDP.</td>
+              </tr>
+              <tr>
+                <td>KNBS <em>2026 Economic Survey Popular Version</em> arrivals &amp; bed-nights</td>
+                <td><strong>2,550.6 thousand</strong> tourist arrivals (<strong>+6.2%</strong>); <strong>11,556.2 thousand</strong> hotel bed-nights occupancy (<strong>+12.6%</strong>) (&rsquo;000 / %)</td>
+                <td>2025 (published Apr 2026)</td>
+                <td>Kenya</td>
+                <td><em>2026 Economic Survey Popular Version</em> (Apr 2026) &mdash; <a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf" rel="noopener noreferrer" target="_blank">knbs.or.ke</a></td>
+                <td><strong>Page 12</strong> (<em>&ldquo;International Visitor Arrivals by Purpose of Visit (&rsquo;000)&rdquo;</em>) &amp; accommodation section</td>
+                <td><strong>Verified statistics</strong> (from KNBS summary); <strong>Unresolved / partially verified</strong> on arrivals discrepancy vs. sector report</td>
+                <td>Arrivals difference vs. <strong>2,652,540</strong> remains <strong>unresolved</strong> without invented explanations.</td>
+              </tr>
+              <tr>
+                <td>KNBS <em>Economic Survey 2026</em> Table 12.11 &amp; Table 12.14 (pending direct PDF inspection)</td>
+                <td>Park-level visitors (<strong>Table 12.11, p. 292</strong>) &amp; conference/delegate counts (<strong>Table 12.14, p. 297</strong>)</td>
+                <td>2025 / survey period (published 30 Apr 2026)</td>
+                <td>Kenya parks &amp; conferences</td>
+                <td><em>Economic Survey 2026</em> (30 Apr 2026) &mdash; <a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf" rel="noopener noreferrer" target="_blank">knbs.or.ke</a></td>
+                <td><strong>Table 12.11, page 292</strong>; <strong>Table 12.14, page 297</strong></td>
+                <td><strong>Unresolved or partially verified evidence</strong> (pending direct PDF page inspection)</td>
+                <td>Excluded from main text and held in Section 12 pending direct inspection of original PDF pages.</td>
+              </tr>
+              <tr>
+                <td>South Africa foreign &amp; resident traveller movements</td>
+                <td><strong>26,883,000</strong> foreign travellers (<strong>+21.7%</strong> vs. 22,095,000 in 2024); <strong>9,616,000</strong> SA resident travellers (<strong>+10.4%</strong> vs. 8,710,000 in 2024) (travellers)</td>
+                <td>1 Jan&ndash;31 Dec 2025 (report <code>03-51-02</code>)</td>
+                <td>South Africa ports of entry/exit</td>
+                <td><em>International Tourism, 2025</em> (<code>Report No. 03-51-02</code>) &mdash; <a href="https://www.statssa.gov.za/publications/Report-03-51-02/Report-03-51-022025.pdf" rel="noopener noreferrer" target="_blank">statssa.gov.za</a></td>
+                <td>Border/population movement sections</td>
+                <td><strong>Verified statistics</strong> (border traveller movements)</td>
+                <td>Measures foreign/resident traveller movements across ports of entry/exit; distinct from overnight tourist arrivals.</td>
+              </tr>
+              <tr>
+                <td><em>Kenya National Tourism Strategy 2025&ndash;2030</em></td>
+                <td>Draft national tourism strategy framework</td>
+                <td>2025&ndash;2030 horizon; <strong>Draft, October 2026</strong></td>
+                <td>Kenya national tourism policy</td>
+                <td><em>Kenya National Tourism Strategy 2025&ndash;2030 (Draft, October 2026)</em> &mdash; <a href="https://www.tourism.go.ke/wp-content/uploads/2026/12/Kenya-National-Tourism-Strategy-2025-2030-DEC-26.pdf" rel="noopener noreferrer" target="_blank">tourism.go.ke</a></td>
+                <td>Draft policy text</td>
+                <td><strong>Draft policy documents</strong></td>
+                <td>Not an enacted or finalized strategy.</td>
+              </tr>
+              <tr>
+                <td>EAC Tourism Marketing Strategy (2027&ndash;2036)</td>
+                <td>10-year strategy (<code>2027&ndash;2036</code>), AFCON 2027 alignment, classification/assessors, Single Tourist Visa study review</td>
+                <td>Announced <strong>15 Oct 2026</strong> (strategy period <strong>2027&ndash;2036</strong>)</td>
+                <td>EAC Partner States</td>
+                <td><em>EAC Ministers Adopt Ten-Year Tourism Marketing Strategy and Commit to Leverage AFCON 2027</em> (15 Oct 2026) &mdash; <a href="https://www.eac.int/press-releases/156-tourism-wildlife-management/3608-eac-ministers-adopt-ten-year-tourism-marketing-strategy-and-commit-to-leverage-afcon-2027" rel="noopener noreferrer" target="_blank">eac.int</a></td>
+                <td>Press release (15 Oct 2026)</td>
+                <td><strong>Verified statistics</strong> / ministerial decisions (Single Tourist Visa study noted as ongoing review)</td>
+                <td>Separates ministerial decisions from ongoing technical studies.</td>
+              </tr>
+              <tr>
+                <td>AFRAA airline passenger traffic &amp; load factor</td>
+                <td>African airline passengers: <strong>113 million</strong> in 2025; <strong>98 million</strong> in 2024; annual growth: <strong>15.3%</strong>; passenger load factor: <strong>75.3%</strong> (passengers / %)</td>
+                <td>2025 vs. 2024 (published Nov 2026)</td>
+                <td>African airlines / air transport</td>
+                <td><em>AFRAA Annual Report 2026</em> (Nov 2026) &mdash; <a href="https://www.afraa.org/wp-content/uploads/2026/11/AFRAA_AR_2026_%E2%88%9A.pdf" rel="noopener noreferrer" target="_blank">afraa.org</a></td>
+                <td>Annual report (exact page/table not confirmed)</td>
+                <td><strong>Verified statistics</strong> (airline passenger &amp; load-factor figures)</td>
+                <td>Measures airline passengers, not international tourist arrivals or hotel bed-nights.</td>
+              </tr>
+              <tr>
+                <td>IATA air connectivity per capita (Nov 2026)</td>
+                <td>Africa&rsquo;s air seat capacity and flight frequency per capita remain below global levels (no invented numerical ratios beyond text)</td>
+                <td>Published November 2026</td>
+                <td>Africa vs. global air connectivity</td>
+                <td><em>Africa&rsquo;s Air Connectivity Remains Far Below Its Potential</em> (Nov 2026) &mdash; <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/africas-air-connectivity-remains-far-below-its-potential/" rel="noopener noreferrer" target="_blank">iata.org</a></td>
+                <td>Connectivity analysis (exact page/table not confirmed)</td>
+                <td><strong>Verified statistics</strong> / analytical assessment</td>
+                <td>No numerical comparisons invented beyond what is stated in the text/report.</td>
+              </tr>
+              <tr>
+                <td>Airports Madagascar concession (IFC Project 36882)</td>
+                <td><strong>~EUR 220 million</strong> estimated total cost; <strong>USD 149.07 million</strong> indicative Board-approved IFC investment (incl. up to <strong>EUR 45 million</strong> A loan); 28-year concession</td>
+                <td>Approved <strong>6 Dec 2016</strong>; signed <strong>29 May 2017</strong>; invested <strong>22 Jun 2017</strong></td>
+                <td>Antananarivo &amp; Nosy B&eacute;, Madagascar</td>
+                <td><em>36882 - Airports Madagascar - IFC Disclosure Portal</em> &mdash; <a href="https://disclosures.ifc.org/project-detail/SII/36882/airports-madagascar" rel="noopener noreferrer" target="_blank">disclosures.ifc.org</a></td>
+                <td>Project summary / Cost / Timeline</td>
+                <td><strong>Estimated</strong> cost (~EUR 220M) &amp; <strong>Indicative</strong> / <strong>Verified statistics</strong> project timeline (2016&ndash;2017)</td>
+                <td>Existing 2016/2017 concession&mdash;not a newly announced 2026 investment.</td>
+              </tr>
+              <tr>
+                <td>Hampton by Hilton Accra Airport (IFC financing)</td>
+                <td>IFC <strong>A loan up to US$10 million</strong>; sponsor PLP Properties Ltd; targeted opening Q2 2027</td>
+                <td>Disclosure 3 Dec 2025; release 16 Sep 2026</td>
+                <td>Accra, Ghana</td>
+                <td><em>IFC Investment in New Accra Hotel to Support Nearly 1,000 Jobs and Expand Midscale</em> (16 Sep 2026) &mdash; <a href="https://www.ifc.org/en/pressroom/2026/ifc-investment-in-new-accra-hotel-to-support-nearly-1-000-jobs-and-expand-midscale" rel="noopener noreferrer" target="_blank">ifc.org</a></td>
+                <td>Project summary</td>
+                <td><strong>Verified statistics</strong> (loan up to US$10M); <strong>Projected</strong> opening/jobs</td>
+                <td>Subject to project execution.</td>
+              </tr>
+              <tr>
+                <td>West Africa tourism investment, heritage sites &amp; coastal protection (WBG)</td>
+                <td><strong>&gt;$600M</strong> private tourism investment (2017&ndash;2024); <strong>$230M</strong> Cabo Verde; <strong>$350M</strong> linked to Saly, Senegal (<strong>325,000 sq m</strong> beach); <strong>$50M</strong> The Gambia shoreline (<strong>280,000 sq m</strong>); <strong>&gt;20,000</strong> MSMEs; <strong>&gt;20</strong> sites renovated; Kwame Nkrumah Mausoleum visits <strong>555,000</strong> (2019) to nearly <strong>850,000</strong> (2023)</td>
+                <td>2016&ndash;2027 / 2017&ndash;2024 windows (published 22 Jun 2026)</td>
+                <td>Cabo Verde, Senegal, Ghana, The Gambia</td>
+                <td><em>Unleashing West Africa&rsquo;s Potential: Tourism as a Catalyst for Investment, Conservation, and Economic Linkages</em> (22 Jun 2026) &mdash; <a href="https://www.worldbank.org/en/results/2026/06/22/unleashing-west-africa-s-potential-tourism-as-a-catalyst-for-investment-conservati" rel="noopener noreferrer" target="_blank">worldbank.org</a></td>
+                <td>Results highlights</td>
+                <td><strong>Verified statistics</strong> (from World Bank Group results brief)</td>
+                <td>Multi-year program results across stated windows.</td>
+              </tr>
+              <tr>
+                <td>Sub-Saharan hospitality guarantees (MIGA/WBG)</td>
+                <td><strong>$225M</strong> MIGA guarantees; <strong>$450M</strong> FDI; <strong>14</strong> contracts; <strong>17</strong> hotel projects; <strong>2,900</strong> rooms; <strong>1,860</strong> jobs retained</td>
+                <td>3-year result period (published 15 Apr 2025)</td>
+                <td>Sub-Saharan Africa hospitality projects</td>
+                <td><em>Hospitality Assured: MIGA Guarantees Boost Tourism Jobs in Africa</em> (15 Apr 2025) &mdash; <a href="https://www.worldbank.org/en/results/2025/04/15/hospitality-assured-miga-guarantees-boost-tourism-jobs-in-africa" rel="noopener noreferrer" target="_blank">worldbank.org</a></td>
+                <td>Results summary</td>
+                <td><strong>Verified statistics</strong> (from World Bank Group results brief)</td>
+                <td>Covers MIGA-guaranteed projects only.</td>
+              </tr>
+              <tr>
+                <td>Great Times Travel (Kenya operator)</td>
+                <td>Publicly stated services &amp; company-reported figures</td>
+                <td>Current public disclosures (2026)</td>
+                <td>Kenya &amp; regional/international travel</td>
+                <td><em>Great Times Travel</em> &amp; <em>About</em> &mdash; <a href="https://greattimestravel.co.ke/" rel="noopener noreferrer" target="_blank">greattimestravel.co.ke</a> and <a href="https://greattimestravel.co.ke/about" rel="noopener noreferrer" target="_blank">greattimestravel.co.ke/about</a></td>
+                <td>Public web pages</td>
+                <td><strong>Company-reported claims</strong> (independent case study)</td>
+                <td>Not independently audited and not an AFI partner or endorsement.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Source Register</h3>
+        <ul class="source-list">
+          <li><strong>UN Tourism (20 January 2026):</strong> <a href="https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world" rel="noopener noreferrer" target="_blank">International Tourist Arrivals Up 4% in 2025, Reflecting Strong Travel Demand Around the World</a></li>
+          <li><strong>African Development Bank (13 November 2026):</strong> <a href="https://www.afdb.org/en/documents/africas-macroeconomic-performance-outlook-november-98553" rel="noopener noreferrer" target="_blank">Africa&rsquo;s Macroeconomic Performance and Outlook &ndash; November 2026</a></li>
+          <li><strong>Ministry of Tourism and Wildlife / Tourism Research Institute (Kenya, 2026):</strong> <a href="https://www.tourism.go.ke/wp-content/uploads/2026/07/ANNUAL-TOURISM-SECTOR-PERFORMANCE-REPORT-2025-Version-8pdf.pdf" rel="noopener noreferrer" target="_blank">Annual Tourism Sector Performance Report 2025</a></li>
+          <li><strong>Kenya National Bureau of Statistics (April 2026):</strong> <a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf" rel="noopener noreferrer" target="_blank">2026 Economic Survey Popular Version</a> and <a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf" rel="noopener noreferrer" target="_blank">Economic Survey 2026</a></li>
+          <li><strong>Ministry of Tourism (Kenya, Draft October 2026):</strong> <a href="https://www.tourism.go.ke/wp-content/uploads/2026/12/Kenya-National-Tourism-Strategy-2025-2030-DEC-26.pdf" rel="noopener noreferrer" target="_blank">Kenya National Tourism Strategy 2025&ndash;2030 (Draft, October 2026)</a></li>
+          <li><strong>Tourism Research Institute (Kenya):</strong> <a href="https://tri.go.ke/statistics/" rel="noopener noreferrer" target="_blank">Tourism Statistics</a> (sample placeholder notice for layout; not used as an independent official statistical source)</li>
+          <li><strong>East African Community (15 October 2026):</strong> <a href="https://www.eac.int/press-releases/156-tourism-wildlife-management/3608-eac-ministers-adopt-ten-year-tourism-marketing-strategy-and-commit-to-leverage-afcon-2027" rel="noopener noreferrer" target="_blank">EAC Ministers Adopt Ten-Year Tourism Marketing Strategy and Commit to Leverage AFCON 2027</a></li>
+          <li><strong>African Airlines Association (AFRAA, November 2026):</strong> <a href="https://www.afraa.org/wp-content/uploads/2026/11/AFRAA_AR_2026_%E2%88%9A.pdf" rel="noopener noreferrer" target="_blank">AFRAA Annual Report 2026</a></li>
+          <li><strong>International Air Transport Association (IATA, November 2026):</strong> <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/africas-air-connectivity-remains-far-below-its-potential/" rel="noopener noreferrer" target="_blank">Africa&rsquo;s Air Connectivity Remains Far Below Its Potential</a></li>
+          <li><strong>Statistics South Africa (2025 report):</strong> <a href="https://www.statssa.gov.za/publications/Report-03-51-02/Report-03-51-022025.pdf" rel="noopener noreferrer" target="_blank">International Tourism, 2025 (Report No. 03-51-02)</a></li>
+          <li><strong>International Finance Corporation (IFC):</strong> <a href="https://disclosures.ifc.org/project-detail/SII/36882/airports-madagascar" rel="noopener noreferrer" target="_blank">36882 - Airports Madagascar</a> and <a href="https://www.ifc.org/en/pressroom/2026/ifc-investment-in-new-accra-hotel-to-support-nearly-1-000-jobs-and-expand-midscale" rel="noopener noreferrer" target="_blank">IFC Investment in New Accra Hotel to Support Nearly 1,000 Jobs and Expand Midscale</a></li>
+          <li><strong>World Bank Group:</strong> <a href="https://www.worldbank.org/en/results/2026/06/22/unleashing-west-africa-s-potential-tourism-as-a-catalyst-for-investment-conservati" rel="noopener noreferrer" target="_blank">Unleashing West Africa&rsquo;s Potential: Tourism as a Catalyst for Investment, Conservation, and Economic Linkages</a> and <a href="https://www.worldbank.org/en/results/2025/04/15/hospitality-assured-miga-guarantees-boost-tourism-jobs-in-africa" rel="noopener noreferrer" target="_blank">Hospitality Assured: MIGA Guarantees Boost Tourism Jobs in Africa</a></li>
+          <li><strong>Great Times Travel (Independent Industry Case Study):</strong> <a href="https://greattimestravel.co.ke/" rel="noopener noreferrer" target="_blank">Great Times Travel</a> and <a href="https://greattimestravel.co.ke/about" rel="noopener noreferrer" target="_blank">Great Times Travel About</a> (company-reported services and claims only; not an AFI partner or endorsement)</li>
+        </ul>
+
+        <h3>Remaining Research Gaps</h3>
+        <ul>
+          <li><strong>Unresolved Kenya 2025 Arrivals Discrepancy:</strong> The difference between Kenya&rsquo;s <em>Annual Tourism Sector Performance Report 2025</em> (<strong>2,652,540</strong> international tourist arrivals; <strong>+7.2%</strong> vs. 2024; <strong>provisional</strong>, including <strong>250,603</strong> Kenyan diaspora arrivals) and KNBS&rsquo;s <em>2026 Economic Survey Popular Version</em> (<strong>2,550.6 thousand</strong> tourist arrivals, <strong>+6.2%</strong>, <strong>page 12</strong>) remains <strong>unresolved</strong> without invented explanations.</li>
+          <li><strong>Pending Direct PDF Inspection of KNBS <em>Economic Survey 2026</em> Tables:</strong> Park-level visitor figures (<strong>Table 12.11, page 292</strong>) and conference/delegate counts (<strong>Table 12.14, page 297</strong>), as well as exact cell values for accommodation tables, remain held pending direct verbatim inspection of the original PDF pages.</li>
+          <li><strong>Room Occupancy Rates, ADR, RevPAR &amp; Conservation/MICE Financials:</strong> Verified room-occupancy percentages, average daily rates (ADR), RevPAR, conservation fee revenue breakdowns, community-benefit disbursements, and disaggregated MICE expenditure remain unconfirmed.</li>
+          <li><strong>Sub-Regional Coverage in West, Central &amp; Southern Africa:</strong> Beyond North Africa&rsquo;s <strong>11%</strong> 2025 arrival growth, Statistics South Africa&rsquo;s <em>International Tourism, 2025</em> (<code>Report No. 03-51-02</code>) border traveller movements, and World Bank Group/IFC investment disclosures, comprehensive verified country-level tourism series across West, Central, and Southern Africa remain incomplete.</li>
+          <li><strong>Draft Policy Status &amp; Non-Audit of Company Claims:</strong> <em>Kenya National Tourism Strategy 2025&ndash;2030</em> (<strong>Draft, October 2026</strong>) remains a draft policy document, and Great Times Travel&rsquo;s stated figures remain company-reported claims rather than independently audited performance.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Africa Forward Insights (AFI)</strong> &mdash; 05 / Tourism &mdash; Tourism &amp; Destinations
+      </div>
+      <div>
+        <a href="../">Return to AFI Home</a> &middot; <a href="#section-01">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById("drawerOpenBtn");
+      var closeBtn = document.getElementById("drawerCloseBtn");
+      var drawer = document.getElementById("mobileDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+
+      if (!openBtn || !closeBtn || !drawer || !backdrop) {
+        return;
+      }
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        backdrop.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        backdrop.setAttribute("aria-hidden", "true");
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          drawer.classList.remove("open");
+          backdrop.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+          backdrop.setAttribute("aria-hidden", "true");
+          openBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer.classList.contains("open")) {
+          closeDrawer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
