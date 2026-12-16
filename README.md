@@ -6,6 +6,7 @@ This repository contains the web platform for **Africa Forward Insights (AFI)** 
 
 - **Main Platform:** Africa Forward Insights (AFI), with a pan-African perspective and a strong East Africa focus.
 - **Research Publication (`#oneplate`):** **ONE PLATE — An AFI Research Initiative / ONE PLATE — Nairobi Food Access & Supply Chain Research**, exploring practical, economically sustainable ways to improve access to nutritious and affordable food. Clearly marked **Research in Development** — not an operational food distribution programme, funded project, or formal institutional partnership.
+- **Root & Anchor Navigation:** Opens at the top of the AFI homepage on root URLs without a hash (`history.scrollRestoration = 'manual'`, `overflow-anchor: none`, and top-of-page reset on load/`pageshow`/`hashchange`), while `#oneplate` scrolls directly to the ONE PLATE research section when intentionally requested.
 - **Newsroom & Editorial Workflow:** Loads published Markdown posts from `africaforwardinsights/africa-forward-insights` (`branch: main`, `directory: content/posts`) and supports content authoring via **Pages CMS** (`https://app.pagescms.org/`).
 - **Six-Hour Newsroom Check Cycle:** Runs a scheduled check using `Intl.DateTimeFormat` for local date/time formatting, persists the last successful check timestamp in `localStorage` only after a successful retrieval, and provides a manual **Check for Updates** button with loading, success, and error/unavailable states.
 
