@@ -228,6 +228,16 @@
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .focus-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
+    .focus-card.trade-highlight {
+      background: linear-gradient(160deg, #102a40 0%, #163738 100%);
+      border-color: rgba(214, 173, 98, .58);
+      box-shadow: 0 14px 30px rgba(8,24,39,.14);
+    }
+    .focus-card.trade-highlight .card-number { color: var(--gold-light); }
+    .focus-card.trade-highlight h3 { color: var(--white); }
+    .focus-card.trade-highlight p { color: #d0dde6; }
+    .focus-card.trade-highlight .focus-link { color: var(--gold-light); }
+    .focus-card.trade-highlight .focus-link:hover { color: #ffffff; }
     .focus-card.connectivity-highlight {
       background: linear-gradient(160deg, #102a40 0%, #163738 100%);
       border-color: rgba(214, 173, 98, .58);
@@ -717,7 +727,7 @@
             <h3>Business &amp; Investment</h3>
             <p>Investment climates, enterprise growth, sector opportunities and the conditions that support sustainable business across Africa.</p>
           </article>
-          <article class="focus-card">
+          <article class="focus-card trade-highlight">
             <div class="card-number">03 / Trade</div>
             <h3>Trade &amp; Logistics</h3>
             <p>African trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.</p>
