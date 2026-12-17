@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#081827" />
-  <meta name="description" content="05 / Tourism — Tourism & Destinations research package by Africa Forward Insights (AFI): tourism development, destination economies, East Africa, Kenya, and cross-border mobility." />
+  <meta name="description" content="05 / Tourism — Tourism & Destinations research by Africa Forward Insights (AFI): tourism development, destination economies, East Africa, and Kenya." />
   <meta name="robots" content="index, follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tourism & Destinations (05 / Tourism) | Africa Forward Insights" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="05 / Tourism — Tourism &amp; Destinations | Africa Forward Insights" />
   <meta property="og:description" content="Tourism development, destination economies and the role of travel in building cross-border connections within Africa." />
   <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg" />
-  <title>Tourism &amp; Destinations (05 / Tourism) | Africa Forward Insights</title>
+  <title>05 / Tourism — Tourism &amp; Destinations | Africa Forward Insights</title>
   <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg" />
   <style>
     :root {
@@ -91,7 +91,6 @@
       padding: 0 24px;
     }
 
-    /* Header & Top Navigation */
     .site-header {
       position: sticky;
       top: 0;
@@ -155,10 +154,10 @@
     }
 
     .desktop-nav a {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-on-dark-muted);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 6px;
       transition: color 0.18s ease, background-color 0.18s ease;
     }
@@ -201,15 +200,8 @@
       font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
 
-    .menu-toggle:hover {
-      background: #153450;
-      border-color: var(--accent-gold);
-    }
-
-    /* Slide-out Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -286,18 +278,12 @@
       border-radius: 6px;
       font-size: 0.92rem;
       color: var(--text-on-dark-muted);
-      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
     .drawer-nav a:hover,
     .drawer-nav a.is-active,
     .drawer-nav a[aria-current="page"] {
       background: rgba(200, 157, 84, 0.16);
-      color: #ffffff;
-    }
-
-    .drawer-nav a.is-active,
-    .drawer-nav a[aria-current="page"] {
       color: var(--accent-gold);
       font-weight: 600;
     }
@@ -308,9 +294,8 @@
       margin: 12px 0;
     }
 
-    /* Hero */
     .page-hero {
-      background: linear-gradient(135deg, #081827 0%, #0e273d 58%, #13324b 100%);
+      background: linear-gradient(135deg, #081827 0%, #0d2235 58%, #122d43 100%);
       color: var(--text-on-dark);
       padding: 56px 0 52px;
       border-bottom: 3px solid var(--accent-gold);
@@ -369,7 +354,6 @@
       color: var(--accent-gold);
     }
 
-    /* Main Content & Sticky Left TOC Layout */
     .content-layout {
       display: grid;
       grid-template-columns: 270px minmax(0, 1fr);
@@ -415,7 +399,6 @@
       color: var(--text-secondary);
       padding: 6px 9px;
       border-radius: 6px;
-      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
     .toc-list a:hover {
@@ -457,14 +440,6 @@
       font-weight: 750;
     }
 
-    .research-sec h3 {
-      margin: 24px 0 10px;
-      font-size: 1.12rem;
-      line-height: 1.35;
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
     .research-sec p {
       margin: 0 0 14px;
       color: var(--text-primary);
@@ -475,86 +450,6 @@
       margin-bottom: 0;
     }
 
-    .research-sec ul,
-    .research-sec ol {
-      margin: 0 0 16px;
-      padding-left: 22px;
-    }
-
-    .research-sec li {
-      margin-bottom: 8px;
-      font-size: 0.97rem;
-    }
-
-    .callout-note {
-      margin: 16px 0;
-      padding: 14px 18px;
-      background: #f8f6f0;
-      border-left: 4px solid var(--accent-gold);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.93rem;
-      color: var(--text-primary);
-    }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      margin: 12px 0 20px;
-      background: #ffffff;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      line-height: 1.45;
-      min-width: 920px;
-    }
-
-    thead th {
-      background: var(--bg-navy);
-      color: #ffffff;
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 11px;
-      border-bottom: 2px solid var(--accent-gold);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 10px 11px;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: top;
-      color: var(--text-primary);
-    }
-
-    tbody tr:nth-child(even) {
-      background: #fafbfd;
-    }
-
-    tbody tr:hover {
-      background: #f3f6f9;
-    }
-
-    tbody a {
-      color: #144d7a;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    tbody a:hover {
-      color: #0b2d48;
-    }
-
-    .crosswalk-list li {
-      margin-bottom: 10px;
-    }
-
-    /* Footer */
     .site-footer {
       background: var(--bg-navy);
       color: var(--text-on-dark);
@@ -611,7 +506,6 @@
       color: var(--text-on-dark-muted);
     }
 
-    /* Responsive Breakpoints */
     @media (max-width: 980px) {
       .content-layout {
         grid-template-columns: 1fr;
@@ -655,10 +549,6 @@
         grid-template-columns: 1fr;
         gap: 28px;
       }
-
-      .brand-name {
-        font-size: 0.9rem;
-      }
     }
   </style>
 </head>
@@ -675,15 +565,13 @@
         </div>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
+      <nav class="desktop-nav" aria-label="Main navigation">
         <a href="../">Home</a>
-        <a href="trade/">Trade &amp; Logistics</a>
-        <a href="tourism/" class="is-active" aria-current="page">Tourism &amp; Destinations</a>
-        <a href="oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
-        <a href="connectivity/">Aviation &amp; Connectivity</a>
-        <a href="#section-01">Executive Summary</a>
-        <a href="#section-03">East Africa</a>
-        <a href="#section-12">Sources &amp; Matrix</a>
+        <a href="../investment/">02 / Investment</a>
+        <a href="../trade/">Trade &amp; Logistics</a>
+        <a href="../tourism/" class="is-active" aria-current="page">Tourism &amp; Destinations</a>
+        <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+        <a href="../connectivity/">Aviation &amp; Connectivity</a>
         <a href="../#contact" class="nav-cta">Connect with AFI</a>
       </nav>
 
@@ -691,7 +579,7 @@
         type="button"
         class="menu-toggle"
         id="drawerOpenBtn"
-        aria-label="Open navigation and section menu"
+        aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobileDrawer"
       >
@@ -715,37 +603,26 @@
       <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation menu">&times;</button>
     </div>
     <nav class="drawer-nav" aria-label="Drawer navigation">
-      <a href="../">AFI Home</a>
-      <a href="trade/">Trade &amp; Logistics</a>
-      <a href="tourism/" class="is-active" aria-current="page">Tourism &amp; Destinations</a>
-      <a href="oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
-      <a href="connectivity/">Aviation &amp; Connectivity</a>
-      <a href="../#about">About AFI</a>
-      <a href="../#focus">Focus Areas</a>
-      <a href="../#services">Paid Research Services</a>
-      <a href="../#insights">AFI Insights</a>
-      <a href="../#markets">African Market Monitor</a>
-      <a href="../#publications">Reports &amp; Publications</a>
+      <a href="../">Home</a>
+      <a href="../investment/">02 / Investment</a>
+      <a href="../trade/">Trade &amp; Logistics</a>
+      <a href="../tourism/" class="is-active" aria-current="page">Tourism &amp; Destinations</a>
+      <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+      <a href="../connectivity/">Aviation &amp; Connectivity</a>
       <a href="../#contact">Connect with AFI</a>
       <div class="drawer-divider"></div>
       <a href="#section-01">01. Executive Summary</a>
-      <a href="#section-02">02. Tourism Overview &amp; Economic Role</a>
-      <a href="#section-03">03. East Africa Tourism</a>
-      <a href="#section-04">04. Kenya Tourism</a>
-      <a href="#section-05">05. Destination Profiles &amp; Archetypes</a>
-      <a href="#section-06">06. Regional &amp; Domestic Travel</a>
-      <a href="#section-07">07. Aviation, Air Access &amp; Facilitation</a>
-      <a href="#section-08">08. Hospitality, Infrastructure &amp; Investment</a>
-      <a href="#section-09">09. Conservation, Culture &amp; Sustainability</a>
-      <a href="#section-10">10. Cross-Border Mobility &amp; Facilitation</a>
-      <a href="#section-11">11. Strategic Opportunities &amp; Outlook</a>
-      <a href="#section-12">12. Sources, Matrix, Crosswalk &amp; Gaps</a>
+      <a href="#section-02">02. African Tourism &amp; Destination Economies</a>
+      <a href="#section-03">03. East Africa Travel &amp; Regional Links</a>
+      <a href="#section-04">04. Kenya Tourism, Hospitality &amp; Gateways</a>
+      <a href="#section-05">05. Air Access, Mobility &amp; Seasonality</a>
+      <a href="#section-06">06. Constraints, Sustainability &amp; Outlook</a>
     </nav>
   </aside>
 
   <section class="page-hero">
     <div class="container">
-      <div class="eyebrow">05 / Tourism &mdash; Research Package</div>
+      <div class="eyebrow">05 / Tourism &mdash; Tourism &amp; Destinations Research</div>
       <h1>Tourism &amp; <em>Destinations</em></h1>
       <p class="hero-desc">
         Tourism development, destination economies and the role of travel in building cross-border connections within Africa.
@@ -762,20 +639,14 @@
   <div class="container content-layout">
     <aside class="toc-sidebar" aria-label="Table of contents">
       <div class="toc-box">
-        <div class="toc-heading">Contents (12 Sections)</div>
+        <div class="toc-heading">Contents</div>
         <nav class="toc-list" aria-label="Jump to section">
           <a href="#section-01">01. Executive Summary</a>
-          <a href="#section-02">02. Tourism Overview &amp; Economic Role</a>
-          <a href="#section-03">03. East Africa Tourism</a>
-          <a href="#section-04">04. Kenya Tourism</a>
-          <a href="#section-05">05. Destination Profiles &amp; Archetypes</a>
-          <a href="#section-06">06. Regional &amp; Domestic Travel</a>
-          <a href="#section-07">07. Aviation, Air Access &amp; Facilitation</a>
-          <a href="#section-08">08. Hospitality, Infrastructure &amp; Investment</a>
-          <a href="#section-09">09. Conservation, Culture &amp; Sustainability</a>
-          <a href="#section-10">10. Cross-Border Mobility &amp; Facilitation</a>
-          <a href="#section-11">11. Strategic Opportunities &amp; Outlook</a>
-          <a href="#section-12">12. Sources, Matrix, Crosswalk &amp; Gaps</a>
+          <a href="#section-02">02. African Tourism &amp; Destination Economies</a>
+          <a href="#section-03">03. East Africa Travel &amp; Regional Links</a>
+          <a href="#section-04">04. Kenya Tourism, Hospitality &amp; Gateways</a>
+          <a href="#section-05">05. Air Access, Mobility &amp; Seasonality</a>
+          <a href="#section-06">06. Constraints, Sustainability &amp; Outlook</a>
         </nav>
       </div>
     </aside>
@@ -785,283 +656,50 @@
         <div class="sec-kicker">Section 01</div>
         <h2>Executive Summary</h2>
         <p>
-          Tourism across Africa operates as a multi-layered economic ecosystem connecting aviation, hospitality, local services, cultural heritage, and natural assets. At the continental level, Africa has recorded strong post-pandemic recovery alongside ongoing structural challenges around air connectivity, visa facilitation, infrastructure quality, and climate resilience.
+          Tourism and destination economies connect cultural and natural assets with hospitality, aviation, services, and local supply chains across Africa. UN Tourism's January 2026 <em>World Tourism Barometer</em> reports that international tourist arrivals in Africa rose <strong>12% in 2024</strong> (to roughly <strong>74 million</strong>) and increased by a further <strong>8% in 2025</strong>.
         </p>
         <p>
-          According to UN Tourism's <em>World Tourism Barometer</em> (published January 2026), international tourist arrivals in Africa reached approximately <strong>74 million in 2024</strong> (representing a <strong>12% increase</strong> over 2023 and <strong>7% above</strong> pre-pandemic 2019), followed by an <strong>8% year-on-year increase in 2025</strong> (around <strong>81 million</strong> when applying 8% growth to ~74 million).
-        </p>
-        <p>
-          Within East Africa and Kenya—our priority region and initial country case—tourism performance reflects both international recovery and domestic/regional market dynamics. In Kenya, international visitor arrivals via Jomo Kenyatta International Airport (JKIA) and Moi International Airport (MIA) reached <strong>1,719,595 in 2024</strong> (up <strong>14.8%</strong> from <strong>1,497,729 in 2023</strong>), while total hotel bed-nights occupied nationwide reached <strong>8,539,300 in 2024</strong> (up <strong>9.7%</strong> from <strong>7,786,500 in 2023</strong>), according to the Kenya National Bureau of Statistics (KNBS) <em>Economic Survey 2025</em>.
-        </p>
-        <p>
-          Sustaining this momentum requires treating tourism not as an isolated leisure sector, but as a cross-border connectivity and value-chain system linking air access, border facilitation, local supply chains, conservation, and destination investment.
+          In East Africa and Kenya, travel and business/conference activity support destination demand while remaining shaped by air connectivity, seasonality, service quality, and environmental and spatial management.
         </p>
       </article>
 
       <article class="research-sec" id="section-02">
         <div class="sec-kicker">Section 02</div>
-        <h2>Tourism Overview &amp; Economic Role</h2>
+        <h2>African Tourism &amp; Destination Economies</h2>
         <p>
-          Tourism contributes to African economies through foreign exchange earnings, employment across accommodation, transport, food services, and guiding, and spillover demand into agriculture, creative industries, and urban retail. Unlike extractive exports, tourism revenue often circulates through labor-intensive local service networks when domestic linkages are strong.
-        </p>
-        <p>
-          UN Tourism's January 2026 <em>World Tourism Barometer</em> highlights Africa's steady rebound: international arrivals grew <strong>12% in 2024</strong> over 2023 (reaching ~<strong>74 million</strong>, or <strong>7%</strong> above 2019) and rose a further <strong>8% in 2025</strong>. At the same time, macroeconomic headwinds—such as airfare costs, currency fluctuations, safety perceptions, and uneven domestic infrastructure—shape net economic retention within host countries.
+          Across Africa, tourism spans leisure, business travel, conferences, and regional visits, generating foreign exchange and supporting hospitality and related services where transport access and destination infrastructure are well developed.
         </p>
       </article>
 
       <article class="research-sec" id="section-03">
         <div class="sec-kicker">Section 03</div>
-        <h2>East Africa Tourism</h2>
+        <h2>East Africa Travel &amp; Regional Links</h2>
         <p>
-          East Africa combines complementary destination assets—wildlife parks and savannas, coastal beaches, mountain landscapes, cultural heritage, and business hubs—within relatively compact regional distances. For travelers and operators, multi-destination itineraries depend heavily on regional aviation links, ground transport corridors, and cross-border entry procedures.
-        </p>
-        <p>
-          While UN Tourism data confirms broad continental growth in 2024 and 2025, comparable, standardized sub-regional arrival totals across all East African Community (EAC) partner states vary in reporting periodicity and definitions. Strengthening regional tourism therefore requires aligning national statistics, easing intra-regional travel friction, and supporting overland and air connections between neighboring markets.
+          East Africa combines coastal, wildlife, cultural, and business hubs linked by regional air and ground routes. Cross-border travel and regional tourism flows benefit from smoother border facilitation, reliable air links, and coordinated destination promotion.
         </p>
       </article>
 
       <article class="research-sec" id="section-04">
         <div class="sec-kicker">Section 04</div>
-        <h2>Kenya Tourism</h2>
+        <h2>Kenya Tourism, Hospitality &amp; Gateways</h2>
         <p>
-          Kenya serves as a cornerstone tourism market in East Africa, anchored by Nairobi's role as a regional business and aviation hub alongside coastal resorts, wildlife reserves, conservancies, and conference tourism.
-        </p>
-        <p>
-          Key verified indicators from the KNBS <em>Economic Survey 2025</em> (2023–2024 series) include:
-        </p>
-        <ul>
-          <li><strong>International visitor arrivals (JKIA &amp; MIA):</strong> <strong>1,719,595 in 2024</strong> compared with <strong>1,497,729 in 2023</strong> (<strong>+14.8%</strong>).</li>
-          <li><strong>Total hotel bed-nights occupied:</strong> <strong>8,539,300 in 2024</strong> compared with <strong>7,786,500 in 2023</strong> (<strong>+9.7%</strong>).</li>
-          <li><strong>National parks and game reserves visitors:</strong> <strong>2,923,400 in 2024</strong> compared with <strong>2,684,300 in 2023</strong> (<strong>+8.9%</strong>).</li>
-          <li><strong>International conferences held:</strong> <strong>296 in 2024</strong> compared with <strong>242 in 2023</strong> (<strong>+22.3%</strong>).</li>
-        </ul>
-        <p>
-          Official KNBS <em>Economic Survey 2026</em> tourism figures were not retrieved in this research round and remain a documented research gap alongside full 2025/2026 tourism earnings and domestic/international bed-night splits.
+          In Kenya, KNBS's <em>Economic Survey 2025</em> records international visitor arrivals through JKIA and MIA rising from <strong>1,497,729 in 2023</strong> to <strong>1,719,595 in 2024</strong> (<strong>+14.8%</strong>), alongside international conferences increasing from <strong>242 in 2023</strong> to <strong>296 in 2024</strong> (<strong>+22.3%</strong>). The September 2026 <em>Kenya Country Private Sector Diagnostic</em> also notes that coastal bed-nights in 2024 were roughly <strong>25%</strong> above pre-pandemic levels.
         </p>
       </article>
 
       <article class="research-sec" id="section-05">
         <div class="sec-kicker">Section 05</div>
-        <h2>Destination Profiles &amp; Archetypes</h2>
+        <h2>Air Access, Mobility &amp; Seasonality</h2>
         <p>
-          Rather than treating destinations as uniform, tourism analysis benefits from distinguishing distinct destination archetypes across Africa:
+          Destination performance depends heavily on international and regional air links, ground transfers, seasonal demand patterns, and border processing efficiency—including upgrades such as JKIA's biometric e-gate rollout in December 2026.
         </p>
-        <ul>
-          <li><strong>Wildlife &amp; Nature Destinations:</strong> National parks, reserves, and community/private conservancies—such as Kenya's parks and reserves (which recorded <strong>2,923,400 visitors in 2024</strong> per KNBS 2025)—relying on ecological integrity, road access, and conservation financing.</li>
-          <li><strong>Coastal &amp; Marine Destinations:</strong> Indian Ocean, Red Sea, Mediterranean, and Atlantic coastlines offering resort, leisure, and marine experiences, sensitive to seasonality, beach/marine management, and air connectivity.</li>
-          <li><strong>Urban, Business &amp; MICE Hubs:</strong> Cities such as Nairobi that combine corporate travel, diplomatic activity, medical/transit stays, and international conferences (<strong>296 international conferences in Kenya in 2024</strong> per KNBS 2025).</li>
-          <li><strong>Cultural, Heritage &amp; Emerging Eco-Destinations:</strong> Historical sites, gastronomy, community tourism, and nature trails that diversify seasonality and broaden local participation when supported by standards and market access.</li>
-        </ul>
       </article>
 
       <article class="research-sec" id="section-06">
         <div class="sec-kicker">Section 06</div>
-        <h2>Regional &amp; Domestic Travel</h2>
+        <h2>Constraints, Sustainability &amp; Outlook</h2>
         <p>
-          <strong>Analytical observation:</strong> Domestic holidays, visiting friends and relatives (VFR), and intra-African regional travel help smooth seasonal swings associated with long-haul international markets. When regional transport is affordable and predictable, neighboring countries can build repeat multi-country travel circuits.
-        </p>
-        <p>
-          In Kenya, KNBS 2025 data confirms strong overall accommodation and park attendance alongside international arrivals, though granular domestic versus foreign bed-night breakdowns and regional EAC visitor shares were not extracted in this round and are noted as research gaps.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-07">
-        <div class="sec-kicker">Section 07</div>
-        <h2>Aviation, Air Access &amp; Facilitation</h2>
-        <p>
-          Air transport is decisive for long-haul tourism and time-sensitive regional travel across Africa. High ticket costs, limited direct intra-African routes, and airport capacity constraints can raise trip costs and deter multi-stop itineraries.
-        </p>
-        <p>
-          At the continental policy level, the Single African Air Transport Market (SAATM) lists <strong>38 subscribed states</strong> on the African Civil Aviation Commission (AFCAC) registry. Subscription signals political commitment toward liberalized air transport under the Yamoussoukro Decision, though practical route expansion depends on bilateral implementation, airline fleet/commercial viability, and airport infrastructure.
-        </p>
-        <p>
-          In Kenya, JKIA and MIA serve as primary international air gateways (accounting for <strong>1,719,595 recorded arrivals in 2024</strong> per KNBS 2025), while ongoing airport modernization and border processes shape the traveler arrival experience.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-08">
-        <div class="sec-kicker">Section 08</div>
-        <h2>Hospitality, Infrastructure &amp; Investment</h2>
-        <p>
-          <strong>Analytical observation:</strong> Tourism investment spans hotels, lodges, serviced apartments, transport fleets, attractions, and enabling infrastructure such as roads, power, water, and digital payment systems. Commercial viability depends on realistic occupancy assumptions, operating cost control (including energy and maintenance), skilled hospitality workforce pipelines, and clear regulatory permitting.
-        </p>
-        <p>
-          While KNBS 2025 records <strong>8,539,300 hotel bed-nights in 2024</strong> in Kenya, verified continental or Kenya-specific hotel investment pipeline figures and room-occupancy series were not established in this research package.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-09">
-        <div class="sec-kicker">Section 09</div>
-        <h2>Conservation, Culture &amp; Sustainability</h2>
-        <p>
-          <strong>Analytical observation:</strong> In nature- and heritage-led destinations, environmental degradation, human-wildlife pressures, climate variability, and over-concentration at flagship sites can erode long-term destination appeal. Sustainable tourism models aim to align visitor revenue with habitat conservation, community livelihoods, and cultural stewardship—while avoiding unverified green claims or overstated community impacts.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-10">
-        <div class="sec-kicker">Section 10</div>
-        <h2>Cross-Border Mobility &amp; Facilitation</h2>
-        <p>
-          Entry formalities, visa rules, electronic travel authorizations, and border clearance times directly affect how easily travelers combine destinations across African borders.
-        </p>
-        <p>
-          At Nairobi's Jomo Kenyatta International Airport (JKIA), Kenyan authorities launched <strong>10 Automated Border Control (ABC) biometric e-gates</strong> alongside 3D screening upgrades on <strong>16 December 2026</strong>, with initial pilot reporting indicating rollout for eligible Kenyan citizens as part of border modernization. Broader visa and regional pass policies across Africa vary by nationality and bilateral/regional agreements and require country-specific verification at the time of travel.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-11">
-        <div class="sec-kicker">Section 11</div>
-        <h2>Strategic Opportunities &amp; Outlook</h2>
-        <p>
-          <strong>Analytical observation:</strong> Africa's tourism outlook—supported by UN Tourism's reported 2024 and 2025 arrival gains and resilient East African/Kenyan activity—points to opportunities in regional circuit development, business and conference travel (MICE), domestic/regional market engagement, hospitality service quality, and nature- and culture-aligned experiences.
-        </p>
-        <p>
-          Realizing these opportunities over the medium term depends on better air connectivity, smoother border facilitation, reliable infrastructure, and disciplined, evidence-backed investment decisions rather than headline growth alone.
-        </p>
-      </article>
-
-      <article class="research-sec" id="section-12">
-        <div class="sec-kicker">Section 12</div>
-        <h2>Sources, Matrix, Crosswalk &amp; Gaps</h2>
-        <p>
-          This research package applies AFI's verification discipline across Africa, East Africa, and Kenya. Every factual claim is linked to a source entry below, mapped in the Claim-to-Source Crosswalk, and recorded in the Research Gaps register where primary figures or granular breakdowns remain to be verified.
-        </p>
-
-        <h3>Source Verification Matrix</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Claim Supported</th>
-                <th>Sec.</th>
-                <th>Coverage</th>
-                <th>Source Title &amp; Institution</th>
-                <th>URL</th>
-                <th>Pub. Date</th>
-                <th>Page / Table / Indicator</th>
-                <th>Period &amp; Unit</th>
-                <th>Type &amp; Status</th>
-                <th>Limitations</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>Africa international arrivals ~74M in 2024 (+12% vs. 2023, +7% vs. 2019) and +8% in 2025 (~81M derived)</td>
-                <td>1, 2, 3, 11</td>
-                <td>Africa</td>
-                <td><em>World Tourism Barometer</em> (Jan 2026) — UN Tourism</td>
-                <td><a href="https://www.untourism.int/news/international-tourism-reaches-1-5-billion-arrivals-in-2025-as-growth-moderates-to-more-historical-levels" target="_blank" rel="noopener noreferrer">UN Tourism Barometer</a></td>
-                <td>Jan 2026</td>
-                <td>Regional performance — Africa</td>
-                <td>2024 &amp; 2025; % &amp; approx. arrivals</td>
-                <td>Primary / Verified</td>
-                <td>~74M and ~81M are derived from reported ~74M 2024 &amp; +8% 2025 growth; sub-regional splits vary.</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Kenya arrivals at JKIA &amp; MIA: 1,719,595 (2024) vs. 1,497,729 (2023), +14.8%</td>
-                <td>1, 4, 7</td>
-                <td>Kenya (JKIA &amp; MIA)</td>
-                <td><em>Economic Survey 2025</em> — Kenya National Bureau of Statistics (KNBS)</td>
-                <td><a href="https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS Economic Survey 2025 (PDF)</a></td>
-                <td>May 2025</td>
-                <td>Tourism — International visitor arrivals (JKIA &amp; MIA)</td>
-                <td>2023–2024; Visitors &amp; %</td>
-                <td>Primary / Verified</td>
-                <td>Covers JKIA &amp; MIA arrivals only; 2026 Survey not retrieved in this round.</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Kenya hotel bed-nights: 8,539,300 (2024) vs. 7,786,500 (2023), +9.7%</td>
-                <td>1, 4, 8</td>
-                <td>Kenya</td>
-                <td><em>Economic Survey 2025</em> — Kenya National Bureau of Statistics (KNBS)</td>
-                <td><a href="https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS Economic Survey 2025 (PDF)</a></td>
-                <td>May 2025</td>
-                <td>Tourism — Hotel bed-nights occupied</td>
-                <td>2023–2024; Bed-nights &amp; %</td>
-                <td>Primary / Verified</td>
-                <td>Aggregate bed-nights; domestic vs. international breakdown not extracted here.</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Kenya national parks &amp; game reserves visitors: 2,923,400 (2024) vs. 2,684,300 (2023), +8.9%</td>
-                <td>4, 5</td>
-                <td>Kenya</td>
-                <td><em>Economic Survey 2025</em> — Kenya National Bureau of Statistics (KNBS)</td>
-                <td><a href="https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS Economic Survey 2025 (PDF)</a></td>
-                <td>May 2025</td>
-                <td>Tourism — Visitors to national parks &amp; game reserves</td>
-                <td>2023–2024; Visitors &amp; %</td>
-                <td>Primary / Verified</td>
-                <td>Covers parks/reserves per KNBS table; excludes separate private conservancy tallies if not inside.</td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>Kenya international conferences: 296 (2024) vs. 242 (2023), +22.3%</td>
-                <td>4, 5</td>
-                <td>Kenya</td>
-                <td><em>Economic Survey 2025</em> — Kenya National Bureau of Statistics (KNBS)</td>
-                <td><a href="https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS Economic Survey 2025 (PDF)</a></td>
-                <td>May 2025</td>
-                <td>Tourism — International conferences</td>
-                <td>2023–2024; Count &amp; %</td>
-                <td>Primary / Verified</td>
-                <td>Count of conferences; delegate spend or venue distribution not extracted here.</td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>38 states subscribed to SAATM solemn commitment</td>
-                <td>7</td>
-                <td>Africa (38 states)</td>
-                <td><em>Single African Air Transport Market (SAATM) States</em> — AFCAC</td>
-                <td><a href="https://www.afcac.org/en/saatm-states" target="_blank" rel="noopener noreferrer">AFCAC SAATM States</a></td>
-                <td>2026 listing</td>
-                <td>SAATM subscribed states registry (38)</td>
-                <td>Current listing; State count</td>
-                <td>Primary / Verified</td>
-                <td>Subscription reflects commitment; full operational implementation varies across states.</td>
-              </tr>
-              <tr>
-                <td>7</td>
-                <td>10 biometric ABC e-gates &amp; 3D scanners launched at JKIA (initial pilot for eligible Kenyan citizens)</td>
-                <td>10</td>
-                <td>Kenya (JKIA)</td>
-                <td><em>Biometric e-gates launched at JKIA as Kenya upgrades border security</em> — The Star</td>
-                <td><a href="https://www.the-star.co.ke/news/2026-12-16-biometric-e-gates-launched-at-jkia-as-kenya-upgrades-border-security" target="_blank" rel="noopener noreferrer">The Star Report (16 Dec 2026)</a></td>
-                <td>16 Dec 2026</td>
-                <td>JKIA ABC biometric e-gates launch report</td>
-                <td>Dec 2026; 10 e-gates</td>
-                <td>Secondary / Verified launch report</td>
-                <td>Press report on launch/pilot scope; long-term throughput/expansion data pending.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Claim-to-Source Crosswalk</h3>
-        <ul class="crosswalk-list">
-          <li><strong>Section 01 (Executive Summary):</strong> UN Tourism Jan 2026 Barometer (Row 1); KNBS Economic Survey 2025 arrivals and bed-nights (Rows 2–3).</li>
-          <li><strong>Section 02 (Tourism Overview &amp; Economic Role):</strong> UN Tourism Jan 2026 Barometer (Row 1); economic spillover framing is analytical context.</li>
-          <li><strong>Section 03 (East Africa Tourism):</strong> UN Tourism Jan 2026 Barometer (Row 1); regional circuit and statistical harmonization commentary is analytical.</li>
-          <li><strong>Section 04 (Kenya Tourism):</strong> KNBS Economic Survey 2025 arrivals, bed-nights, parks/reserves visitors, and international conferences (Rows 2–5).</li>
-          <li><strong>Section 05 (Destination Profiles &amp; Archetypes):</strong> KNBS Economic Survey 2025 parks/reserves and conferences (Rows 4–5); destination archetypes are analytical framing.</li>
-          <li><strong>Section 06 (Regional &amp; Domestic Travel):</strong> KNBS Economic Survey 2025 bed-nights/arrivals context (Rows 2–3); domestic vs. regional breakdown is analytical / research gap.</li>
-          <li><strong>Section 07 (Aviation, Air Access &amp; Facilitation):</strong> AFCAC SAATM registry (Row 6); KNBS 2025 JKIA/MIA arrivals (Row 2).</li>
-          <li><strong>Section 08 (Hospitality, Infrastructure &amp; Investment):</strong> KNBS 2025 bed-nights (Row 3); investment and pipeline metrics are analytical / research gap.</li>
-          <li><strong>Section 09 (Conservation, Culture &amp; Sustainability):</strong> Analytical framework for sustainability and conservation alignment.</li>
-          <li><strong>Section 10 (Cross-Border Mobility &amp; Facilitation):</strong> JKIA 10 biometric ABC e-gates report (Row 7).</li>
-          <li><strong>Section 11 (Strategic Opportunities &amp; Outlook):</strong> Synthesizes Rows 1–7 within an analytical outlook.</li>
-        </ul>
-
-        <h3>Research Gaps &amp; Methodology</h3>
-        <p>
-          <strong>Methodology:</strong> This package synthesizes primary official statistics (UN Tourism, KNBS <em>Economic Survey 2025</em>, AFCAC) and verified launch reporting (The Star, 16 December 2026), clearly separating verified figures and statutory/policy commitments from analytical interpretation.
-        </p>
-        <p>
-          <strong>Documented Research Gaps:</strong> (1) KNBS <em>Economic Survey 2026</em> tourism tables and 2025/2026 Kenya tourism earnings/receipts; (2) standardized, comparable sub-regional East African Community tourist arrival series; (3) disaggregated domestic vs. international hotel bed-night and visitor origin splits; and (4) verified hospitality investment pipelines, room-supply/occupancy benchmarks, and quantified airfare/visa impacts on African travel demand.
+          Sustaining destination growth requires balancing visitor demand with natural-resource conservation, spatial and land planning, safety and infrastructure readiness, and broad-based local economic participation.
         </p>
       </article>
     </main>
@@ -1087,16 +725,12 @@
           <div class="footer-heading">Explore</div>
           <div class="footer-links">
             <a href="../">Home</a>
-            <a href="trade/">Trade &amp; Logistics</a>
-            <a href="tourism/">Tourism &amp; Destinations</a>
-            <a href="oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
-            <a href="connectivity/">Aviation &amp; Connectivity</a>
-            <a href="../#about">About AFI</a>
-            <a href="../#focus">Focus Areas</a>
-            <a href="../#services">Research Services</a>
-            <a href="../#insights">Insights &amp; Analysis</a>
-            <a href="../#markets">African Market Monitor</a>
-            <a href="../#publications">Reports &amp; Publications</a>
+            <a href="../investment/">02 / Investment</a>
+            <a href="../trade/">Trade &amp; Logistics</a>
+            <a href="../tourism/">Tourism &amp; Destinations</a>
+            <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+            <a href="../connectivity/">Aviation &amp; Connectivity</a>
+            <a href="../#contact">Connect with AFI</a>
           </div>
         </div>
 
