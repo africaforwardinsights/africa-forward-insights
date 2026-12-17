@@ -90,6 +90,12 @@
       border-bottom: 1px solid rgba(214,173,98,.45);
       padding-bottom: 2px;
     }
+    .nav-links a.nav-tourism {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
     .nav-cta {
       border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
       padding: 11px 16px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
@@ -202,13 +208,25 @@
     }
     .focus-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
     .focus-card.tourism-highlight {
-      background: linear-gradient(165deg, #ffffff 0%, #fbf7ee 100%);
-      border-color: rgba(214, 173, 98, .55);
+      background: linear-gradient(160deg, var(--navy-2) 0%, var(--navy-3) 100%);
+      border-color: rgba(214, 173, 98, .62);
+      box-shadow: 0 14px 30px rgba(8,24,39,.14);
     }
+    .focus-card.tourism-highlight .card-number { color: var(--gold-light); }
+    .focus-card.tourism-highlight h3 { color: var(--white); }
+    .focus-card.tourism-highlight p { color: #cbd7e2; }
+    .focus-card.tourism-highlight .focus-link { color: var(--gold-light); }
+    .focus-card.tourism-highlight .focus-link:hover { color: #ffffff; }
     .focus-card.featured-initiative {
-      background: linear-gradient(165deg, #ffffff 0%, #f4f8f6 100%);
-      border-color: rgba(22,61,52,.35);
+      background: linear-gradient(160deg, var(--green) 0%, var(--green-2) 100%);
+      border-color: rgba(214, 173, 98, .55);
+      box-shadow: 0 14px 30px rgba(15,47,40,.14);
     }
+    .focus-card.featured-initiative .card-number { color: var(--gold-light); }
+    .focus-card.featured-initiative h3 { color: var(--white); }
+    .focus-card.featured-initiative p { color: #d5e4de; }
+    .focus-card.featured-initiative .focus-link { color: var(--gold-light); }
+    .focus-card.featured-initiative .focus-link:hover { color: #ffffff; }
     .card-number { color: #9c7538; font-family: Georgia, serif; font-size: 17px; }
     .focus-card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 22px; color: #142a3d; margin: 20px 0 10px; }
     .focus-card p { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.75; }
@@ -596,6 +614,7 @@
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
+        <a href="tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
         <a href="#oneplate" class="nav-oneplate">ONE PLATE</a>
         <a href="#services">Research Services</a>
         <a href="#insights">Insights</a>
