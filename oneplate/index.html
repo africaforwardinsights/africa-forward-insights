@@ -8,25 +8,26 @@
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ONE PLATE — Nairobi Food Access &amp; Supply Chain Research | Africa Forward Insights">
-  <meta property="og:description" content="Dedicated research publication from ONE PLATE — An AFI Initiative on food access, supply chains, post-harvest loss, cold storage and redistribution starting in Nairobi, Kenya.">
+  <meta property="og:description" content="Dedicated research publication from ONE PLATE — An AFI Initiative on food access, supply chains, post-harvest losses, cold storage and food recovery starting in Nairobi, Kenya.">
   <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg">
   <title>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research | Africa Forward Insights</title>
   <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg">
   <style>
     :root {
       --navy: #081827;
-      --navy-2: #0d2235;
+      --navy-2: #0e2438;
       --green: #0f2f28;
       --green-2: #163d34;
       --gold: #d6ad62;
       --gold-light: #efd39a;
       --ink: #172838;
-      --muted: #5d6e7e;
+      --muted: #556675;
       --paper: #f4f6f7;
       --white: #ffffff;
       --line: rgba(255,255,255,.13);
-      --shadow: 0 22px 60px rgba(3,17,29,.16);
-      --radius: 22px;
+      --border: #dfe6ea;
+      --shadow: 0 20px 50px rgba(8,24,39,.12);
+      --radius: 20px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -59,34 +60,58 @@
       border-radius: 3px;
     }
     .skip-link:focus { left: 16px; }
-    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .container { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
     .topline { height: 4px; background: linear-gradient(90deg, var(--gold), #f2dfb5 48%, var(--gold)); }
 
     header {
-      background: var(--navy);
+      background: linear-gradient(125deg, var(--navy) 0%, var(--green) 65%, var(--green-2) 100%);
       color: var(--white);
       border-bottom: 1px solid var(--line);
-      position: relative;
     }
     .nav {
-      min-height: 88px;
+      min-height: 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 210px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
     .brand-logo {
-      width: 54px; height: 54px; flex: 0 0 54px; display: block;
+      width: 52px; height: 52px; flex: 0 0 52px; display: block;
       object-fit: cover; object-position: top center; border-radius: 50%;
       border: 1px solid rgba(214,173,98,.8); background: #fff;
     }
     .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
     .brand-name strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-top: 5px; }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #d4dce3; }
-    .nav-links a { white-space: nowrap; transition: color .2s ease; }
+    .brand-name span { color: #c4d1cd; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #d8e2df; }
+    .nav-links a { transition: color .2s ease; white-space: nowrap; }
     .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a.nav-investment {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
+    .nav-links a.nav-trade {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
+    .nav-links a.nav-tourism {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
+    .nav-links a.nav-connectivity {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
     .nav-links a.is-active,
     .nav-links a[aria-current="page"] {
       color: var(--gold-light);
@@ -94,12 +119,10 @@
       border-bottom: 1px solid rgba(239,211,154,.85);
       padding-bottom: 2px;
     }
-    .nav-links a.mobile-nav-connect {
-      display: none;
-    }
+    .nav-links a.mobile-nav-connect { display: none; }
     .nav-cta {
       border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
-      padding: 10px 16px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
+      padding: 10px 15px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
       text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
       transition: background .2s ease, color .2s ease;
     }
@@ -109,402 +132,377 @@
       padding: 9px 12px; border-radius: 4px; font-size: 20px; cursor: pointer; line-height: 1;
     }
 
-    .report-hero {
-      background:
-        linear-gradient(125deg, rgba(5,19,32,.97) 0%, rgba(15,47,40,.92) 65%, rgba(22,61,52,.85) 100%),
-        linear-gradient(135deg, #081827 0%, #0f2f28 100%);
-      color: var(--white);
-      padding: 64px 0 56px;
-      border-bottom: 1px solid rgba(214,173,98,.28);
+    .hero-banner { padding: 56px 0 60px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--gold-light);
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
+      margin-bottom: 16px;
     }
-    .back-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--gold-light); font-size: 11px; font-weight: 800;
-      letter-spacing: .14em; text-transform: uppercase; margin-bottom: 20px;
-    }
-    .back-link:hover { color: #ffffff; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .op-badge {
-      display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
-      background: rgba(214,173,98,.16); border: 1px solid rgba(214,173,98,.5);
-      color: var(--gold-light); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-    }
-    .op-status {
-      display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
-      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22);
-      color: #dbe6e2; font-size: 11px; font-weight: 600;
-    }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
     h1 {
-      font-family: Georgia, "Times New Roman", serif; font-weight: 400;
-      font-size: clamp(32px, 4.8vw, 56px); line-height: 1.12; letter-spacing: -.025em;
-      margin: 0 0 18px; max-width: 920px;
+      font-family: Georgia, serif; font-weight: 400;
+      font-size: clamp(34px, 5vw, 56px); line-height: 1.12; letter-spacing: -.025em;
+      margin: 0 0 18px; color: var(--white); max-width: 900px;
     }
-    .report-lead {
-      color: #d6e2dd; font-size: 16px; line-height: 1.75; max-width: 820px; margin: 0 0 24px;
+    .hero-sub { color: #dce7e3; font-size: 16px; line-height: 1.75; max-width: 780px; margin: 0 0 26px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .meta-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: .06em; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(214,173,98,.4); color: #eef5f2;
     }
-    .status-banner {
-      background: rgba(8,24,39,.72); border: 1px solid rgba(214,173,98,.38);
-      border-radius: 12px; padding: 16px 20px; max-width: 860px;
-      font-size: 13px; color: #e6eef2; line-height: 1.65;
-    }
-    .status-banner strong { color: var(--gold-light); }
-
-    .toc-band {
-      background: var(--white);
-      border-bottom: 1px solid #dfe6ea;
-      padding: 20px 0;
-    }
-    .toc-heading {
-      font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
-      color: #8c6932; margin: 0 0 12px;
-    }
-    .toc-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .toc-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: #f4f6f7;
-      border: 1px solid #dce4e9;
-      color: #142a3d;
-      font-size: 12px;
-      font-weight: 600;
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
-    }
-    .toc-link:hover {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--gold-light);
-    }
-
-    main { padding: 56px 0 84px; }
-    .chapter-card {
-      background: var(--white);
-      border: 1px solid #e1e7eb;
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(14,38,57,.04);
-    }
-    .chapter-num {
-      color: #8c6932; font-size: 10px; font-weight: 800;
-      letter-spacing: .2em; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .chapter-card h2 {
-      font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.8vw, 32px);
-      line-height: 1.22; color: #142a3d; margin: 0 0 14px;
-    }
-    .chapter-card p {
-      color: #3d5061; font-size: 14px; margin: 0 0 14px; line-height: 1.75; max-width: 82ch;
-    }
-    .chapter-card p:last-child { margin-bottom: 0; }
-    .epistemic-tag {
-      display: inline-block;
-      margin: 4px 8px 14px 0;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      background: #eef4f1;
-      color: #143a31;
-      border: 1px solid #cfe0d8;
-    }
-    .epistemic-tag.scope-note {
-      background: #fbf5e8;
-      color: #7a581d;
-      border-color: #ead3a4;
-    }
-    .bullet-list {
-      margin: 0 0 14px; padding-left: 20px; color: #3d5061; font-size: 14px; line-height: 1.75; max-width: 82ch;
-    }
-    .bullet-list li + li { margin-top: 8px; }
-    .bullet-list strong { color: #142a3d; }
-
-    .connect-strip {
-      background: var(--gold);
-      padding: 48px 0;
-      color: #132638;
-    }
-    .connect-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
-    }
-    .connect-inner h2 {
-      font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 34px); margin: 0 0 8px;
-    }
-    .connect-inner p { margin: 0; font-size: 14px; color: #2b3b49; max-width: 640px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
-      padding: 0 20px; border-radius: 3px; font-size: 11px; font-weight: 700;
-      letter-spacing: .12em; text-transform: uppercase; background: var(--navy); color: #ffffff;
-      border: 1px solid var(--navy); transition: .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 47px;
+      padding: 0 22px; border-radius: 3px; font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; transition: .2s ease; cursor: pointer;
     }
-    .btn:hover { background: #17334a; border-color: #17334a; }
+    .btn-gold { background: var(--gold); color: #101e2a; border: 1px solid var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.35); color: white; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
 
-    footer { background: #06131f; color: white; padding: 52px 0 24px; }
-    .footer-row {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
-      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #c1cbd3;
+    main { padding: 56px 0 76px; }
+    .report-sheet {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 44px; box-shadow: var(--shadow);
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .report-toc {
+      background: #f7faf9; border: 1px solid #dce5e1; border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 36px;
+    }
+    .report-toc-title {
+      font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+      color: #163d34; margin-bottom: 12px;
+    }
+    .toc-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    .toc-links a { font-size: 12px; font-weight: 600; color: #142a3d; border-bottom: 1px solid rgba(22,61,52,.25); padding-bottom: 2px; }
+    .toc-links a:hover { color: #8c6932; border-bottom-color: #8c6932; }
+
+    .report-section + .report-section {
+      margin-top: 38px; padding-top: 34px; border-top: 1px solid #e5ece9;
+    }
+    .sec-kicker {
+      color: #163d34; font-size: 10px; font-weight: 800; letter-spacing: .2em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .report-section h2 {
+      font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.2; color: #142a3d; margin: 0 0 14px;
+    }
+    .report-section h3 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 20px;
+      line-height: 1.3; color: #142a3d; margin: 22px 0 10px;
+    }
+    .report-section p { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.75; }
+    .report-section p:last-child { margin-bottom: 0; }
+    .report-list { margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .report-list li + li { margin-top: 8px; }
+    .report-list strong { color: #142a3d; }
+
+    .two-col-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 18px 0; }
+    .info-box {
+      background: #f9fbfa; border: 1px solid #dce5e1; border-radius: 14px; padding: 22px;
+    }
+    .info-box h4 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 18px; color: #142a3d; margin: 0 0 8px;
+    }
+    .info-box p { font-size: 13px; margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin: 18px 0; border: 1px solid #dce5e1; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.55; min-width: 720px; }
+    th {
+      background: var(--navy); color: var(--gold-light); font-weight: 700; text-align: left;
+      padding: 12px 14px; letter-spacing: .04em; font-size: 11px; text-transform: uppercase;
+    }
+    td { padding: 12px 14px; border-top: 1px solid #e5ece9; color: var(--ink); vertical-align: top; }
+    tr:nth-child(even) td { background: #fafcfb; }
+
+    .callout-dark {
+      background: var(--navy); color: var(--white); border-radius: 14px;
+      padding: 24px 26px; border: 1px solid rgba(214,173,98,.3); margin: 18px 0;
+    }
+    .callout-dark .sec-kicker { color: var(--gold-light); }
+    .callout-dark p { color: #cdd9e2; font-size: 13.5px; margin: 0; }
+    .callout-dark p + p { margin-top: 10px; }
+
+    .closing-cta-box {
+      margin-top: 34px; background: linear-gradient(125deg, var(--navy) 0%, var(--green) 100%);
+      color: var(--white); border-radius: 16px; padding: 28px 30px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .closing-cta-box h3 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: var(--white); }
+    .closing-cta-box p { margin: 0; color: #d6e2de; font-size: 13.5px; max-width: 620px; }
+
+    footer { background: #06131f; color: white; padding: 56px 0 26px; }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 48px; padding-bottom: 40px; }
+    .footer-about p { max-width: 340px; color: #9eacb8; font-size: 13px; margin: 18px 0 0; line-height: 1.7; }
+    .footer-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; margin: 4px 0 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; color: #c1cbd3; font-size: 13px; }
     .footer-links a:hover { color: var(--gold-light); }
     .footer-bottom {
-      padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      color: #96a5b2; font-size: 11px;
+      border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px;
+      display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      color: #96a5b2; font-size: 10px; letter-spacing: .08em;
     }
 
+    @media (max-width: 900px) {
+      .two-col-cards, .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .report-sheet { padding: 28px 22px; }
+    }
     @media (max-width: 700px) {
       .container { width: min(100% - 32px, 560px); }
-      .nav { min-height: 76px; }
+      .nav { min-height: 74px; }
       .brand-logo { width: 46px; height: 46px; flex-basis: 46px; }
+      .brand-name strong { font-size: 11px; }
+      .brand-name span { font-size: 8px; }
       .menu-toggle { display: block; }
       .nav-cta { display: none; }
       .nav-links {
-        display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 20px;
-        background: #0a1c2c; border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: flex-start; gap: 12px;
-        z-index: 30;
+        display: none; position: absolute; top: 78px; left: 16px; right: 16px; padding: 18px 20px;
+        background: #0a1c2c; border: 1px solid var(--line); border-radius: 10px;
+        flex-direction: column; align-items: flex-start; gap: 14px;
+        box-shadow: 0 18px 32px rgba(0,0,0,.35); z-index: 30;
       }
       .nav-links.open { display: flex; }
       .nav-links a { display: block; width: 100%; padding: 4px 0; white-space: normal; }
       .nav-links.open a.mobile-nav-connect {
-        display: block;
-        color: var(--gold-light);
-        font-weight: 700;
-        padding-top: 8px;
-        border-top: 1px solid var(--line);
+        display: block; color: var(--gold-light); font-weight: 700;
+        padding-top: 8px; border-top: 1px solid var(--line);
       }
-      .report-hero { padding: 44px 0 40px; }
-      .chapter-card { padding: 22px; }
-      .toc-nav { display: grid; grid-template-columns: 1fr; }
-      .toc-link { width: 100%; justify-content: flex-start; }
+      .hero-banner { padding: 38px 0 44px; }
+      .report-sheet { padding: 22px 16px; }
+      .closing-cta-box { padding: 22px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to research content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="topline"></div>
 
   <header>
-    <div class="container nav">
-      <a class="brand" href="../" aria-label="Africa Forward Insights home">
-        <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
-        <div class="brand-name">
-          <strong>Africa Forward Insights</strong>
-          <span>ONE PLATE Research</span>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="../" aria-label="Africa Forward Insights home">
+          <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+          <div class="brand-name">
+            <strong>Africa Forward Insights</strong>
+            <span>ONE PLATE Initiative</span>
+          </div>
+        </a>
+        <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../investment/" class="nav-investment">02 / Investment</a>
+          <a href="../trade/" class="nav-trade">Trade &amp; Logistics</a>
+          <a href="../tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
+          <a href="../oneplate/" class="is-active" aria-current="page">ONE PLATE / Food Systems &amp; Food Access</a>
+          <a href="../connectivity/" class="nav-connectivity">Aviation &amp; Connectivity</a>
+          <a href="../#contact" class="mobile-nav-connect">Connect with AFI</a>
+        </nav>
+        <a class="nav-cta" href="../#contact">Connect with AFI</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
+      </div>
+
+      <div class="hero-banner">
+        <div class="eyebrow">ONE PLATE — An AFI Initiative · Full Research Publication</div>
+        <h1>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h1>
+        <p class="hero-sub">A dedicated research initiative within Africa Forward Insights (AFI) examining practical, economically sustainable approaches to nutritious and affordable food access — starting with Nairobi, Kenya as the initial research location within East Africa.</p>
+        <div class="meta-pills">
+          <span class="meta-pill">Focus: East Africa</span>
+          <span class="meta-pill">Initial Research Location: Nairobi, Kenya</span>
+          <span class="meta-pill">Status: Research in development</span>
+          <span class="meta-pill">Evidence Standard: Strict Source Verification</span>
         </div>
-      </a>
-      <nav class="nav-links" id="siteNav" aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../trade/">Trade &amp; Logistics</a>
-        <a href="../tourism/">Tourism &amp; Destinations</a>
-        <a href="../oneplate/" class="is-active" aria-current="page">ONE PLATE / Food Systems &amp; Food Access</a>
-        <a href="../connectivity/">Aviation &amp; Connectivity</a>
-        <a href="../#about">About</a>
-        <a href="../#focus">Focus Areas</a>
-        <a href="../#services">Research Services</a>
-        <a href="../#newsroom">Newsroom</a>
-        <a href="../#contact" class="mobile-nav-connect">Connect with AFI</a>
-      </nav>
-      <a class="nav-cta" href="../#contact">Connect with AFI</a>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="mailto:africaforwardinsights@gmail.com?subject=ONE%20PLATE%20Research%20Dialogue%20%28Nairobi%2C%20Kenya%29">Engage on ONE PLATE Research</a>
+          <a class="btn btn-outline" href="../#oneplate">Back to AFI Home Overview</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section class="report-hero">
-    <div class="container">
-      <a class="back-link" href="../">← Back to Africa Forward Insights Home</a>
-      <div class="pill-row">
-        <span class="op-badge">ONE PLATE — An AFI Initiative</span>
-        <span class="op-status">Research in Development · Africa Scope (East Africa Priority)</span>
-      </div>
-      <h1>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h1>
-      <p class="report-lead">Dedicated research publication under Africa Forward Insights examining practical, economically sustainable pathways to improve access to nutritious and affordable food, with Nairobi, Kenya as the initial research location.</p>
-      <div class="status-banner">
-        <strong>Scope &amp; Status Notice:</strong> This publication covers research in development within an Africa-only focus (East Africa priority; Nairobi, Kenya initial research location). It is not an operational food distribution programme, funded project, or institutional partnership, and it separates national statistics, third-party studies, preliminary observations, proposed research scope, and research gaps.
-      </div>
-    </div>
-  </section>
-
-  <div class="toc-band">
-    <div class="container">
-      <div class="toc-heading">Research Publication Contents (12 Sections)</div>
-      <nav class="toc-nav" aria-label="Research sections">
-        <a class="toc-link" href="#sec-01">01. Executive Summary</a>
-        <a class="toc-link" href="#sec-02">02. Food Prices &amp; Affordability</a>
-        <a class="toc-link" href="#sec-03">03. Nairobi Market Signals</a>
-        <a class="toc-link" href="#sec-04">04. Kiambu–Nairobi Supply Chain</a>
-        <a class="toc-link" href="#sec-05">05. Food Loss in Nairobi Markets</a>
-        <a class="toc-link" href="#sec-06">06. Cold Storage Viability</a>
-        <a class="toc-link" href="#sec-07">07. Food Recovery &amp; Redistribution</a>
-        <a class="toc-link" href="#sec-08">08. Initial Research Basket</a>
-        <a class="toc-link" href="#sec-09">09. Research Methodology</a>
-        <a class="toc-link" href="#sec-10">10. Preliminary Findings</a>
-        <a class="toc-link" href="#sec-11">11. Research Gaps</a>
-        <a class="toc-link" href="#sec-12">12. Sources &amp; References</a>
-      </nav>
-    </div>
-  </div>
-
   <main id="main-content">
     <div class="container">
-      <article class="chapter-card" id="sec-01">
-        <div class="chapter-num">Section 01</div>
-        <h2>Executive Summary</h2>
-        <span class="epistemic-tag">Research Scope &amp; Status</span>
-        <p>ONE PLATE — An AFI Initiative explores practical, economically sustainable ways to improve access to nutritious and affordable food across African markets, starting with Nairobi, Kenya as the initial research location within East Africa.</p>
-        <p>Rather than treating food access solely as a short-term relief question, this research framework examines how agricultural production, transport logistics, wholesale and retail trading, post-harvest and market food loss, cold storage economics, and food recovery interact in practice.</p>
-      </article>
+      <article class="report-sheet">
+        <nav class="report-toc" aria-label="ONE PLATE research sections">
+          <div class="report-toc-title">Research Document Sections</div>
+          <div class="toc-links">
+            <a href="#op-01">01. Executive Summary</a>
+            <a href="#op-02">02. Mission, Purpose &amp; Scope</a>
+            <a href="#op-03">03. Food Access &amp; Price Context</a>
+            <a href="#op-04">04. Supply Chains, Post-Harvest Losses &amp; Cold Storage</a>
+            <a href="#op-05">05. Food Recovery &amp; Redistribution</a>
+            <a href="#op-06">06. Proposed Research Methodology</a>
+            <a href="#op-07">07. Preliminary Observations &amp; Research Gaps</a>
+            <a href="#op-08">08. Source Ledger &amp; Evidence Status</a>
+          </div>
+        </nav>
 
-      <article class="chapter-card" id="sec-02">
-        <div class="chapter-num">Section 02</div>
-        <h2>Food Prices and Household Affordability</h2>
-        <span class="epistemic-tag scope-note">National Kenyan Figures — Not Nairobi-Specific</span>
-        <p>Household food affordability depends on income, retail prices, and non-food budget pressures. For Kenya at the national level in November 2026, the Kenya National Bureau of Statistics (KNBS) reported national headline inflation of <strong>7.6%</strong> and national food inflation of <strong>10.8%</strong>.</p>
-        <p>These KNBS inflation figures are national-level indicators for Kenya and must not be read as Nairobi-specific retail prices or city-level household cost-of-living averages. Historical 2021 Nairobi household expenditure figures are not published here pending direct primary verification.</p>
-      </article>
+        <section class="report-section" id="op-01">
+          <div class="sec-kicker">Section 01</div>
+          <h2>Executive Summary</h2>
+          <p><strong>ONE PLATE — An AFI Initiative</strong> is a dedicated research effort within <strong>Africa Forward Insights (AFI)</strong> exploring practical, economically sustainable ways to improve access to nutritious and affordable food. Its geographic scope is anchored in <strong>East Africa</strong>, with <strong>Nairobi, Kenya</strong> designated as the initial research location.</p>
+          <p>Rather than treating urban food access solely as a charity or relief issue, ONE PLATE examines the commercial, logistical, and operational mechanics that shape food affordability and availability — including supply-chain transport costs, post-harvest and market losses, cold-storage viability, and food recovery and redistribution models. At this stage, ONE PLATE is a research initiative in development and does not operate food programmes or claim institutional partnerships.</p>
+        </section>
 
-      <article class="chapter-card" id="sec-03">
-        <div class="chapter-num">Section 03</div>
-        <h2>Nairobi Market Supply and Price Signals</h2>
-        <span class="epistemic-tag scope-note">Verification Pending for Snapshot Data</span>
-        <p>Tracking wholesale and retail price signals in Nairobi requires observing how seasonal supply, transport charges, and trader handling affect daily availability across urban markets.</p>
-        <p>Historical Esoko wholesale price snapshot data is not published on this page until the primary snapshot evidence and native trading units have been directly verified.</p>
-      </article>
+        <section class="report-section" id="op-02">
+          <div class="sec-kicker">Section 02</div>
+          <h2>Mission, Purpose &amp; Scope</h2>
+          <p><strong>Mission:</strong> To generate clear, source-grounded research on practical, economically sustainable pathways toward nutritious and affordable food access across East Africa, beginning in Nairobi, Kenya.</p>
+          <div class="two-col-cards">
+            <div class="info-box">
+              <h4>In Scope</h4>
+              <p>Research scoping across Nairobi food market dynamics, farm-to-market supply chains linking Kenya and East Africa, post-harvest and market food loss, cold-chain commercial feasibility, and food recovery/redistribution mechanisms.</p>
+            </div>
+            <div class="info-box">
+              <h4>Out of Scope / Boundaries</h4>
+              <p>ONE PLATE is not an active food bank, meal distribution operation, grant-funded programme, or official partnership with external bodies. National statistics are not presented as Nairobi-specific figures unless city-level data is separately verified.</p>
+            </div>
+          </div>
+        </section>
 
-      <article class="chapter-card" id="sec-04">
-        <div class="chapter-num">Section 04</div>
-        <h2>Kiambu–Nairobi Agricultural Supply Chain</h2>
-        <span class="epistemic-tag">Verified Study Metrics (FSD Kenya)</span>
-        <span class="epistemic-tag scope-note">Separate Samples — Kiambu Study</span>
-        <p>Peri-urban agricultural zones such as Kiambu County play an important role in supplying fresh produce to Nairobi, shaped by farm-level cultivation choices, road transport costs, and market handling.</p>
-        <ul class="bullet-list">
-          <li><strong>FSD Kenya transport cost evidence:</strong> Verified FSD Kenya study findings on <strong>37 tracked lots</strong> report an average transport cost of <strong>20%</strong> within a <strong>17–30%</strong> range.</li>
-          <li><strong>Kiambu study sample boundary:</strong> In the 2024 Kiambu horticultural value-chain study (<em>Frontiers in Horticulture</em>), farming-household observations and the <strong>25 key informant</strong> interviews represent distinct components and are not combined into a single sample. Detailed sub-sample counts and methodology remain subject to direct verification from the source text before citing granular breakdowns.</li>
-        </ul>
-      </article>
+        <section class="report-section" id="op-03">
+          <div class="sec-kicker">Section 03</div>
+          <h2>Food Access &amp; Price Context</h2>
+          <p>Food affordability in urban East Africa reflects household incomes, food inflation, seasonal supply shifts, and distribution costs along the value chain from farms and wholesale markets to retail outlets and informal vendors.</p>
+          <p>For Kenya overall (national level), the <strong>Kenya National Bureau of Statistics (KNBS)</strong> reported in its November 2026 CPI release that national annual headline inflation was <strong>7.6%</strong> and national annual food inflation was <strong>10.8%</strong>. Because these are national figures for Kenya, city-specific Nairobi price indices and household food-basket breakdowns remain an explicit research priority rather than an assumed substitution.</p>
+        </section>
 
-      <article class="chapter-card" id="sec-05">
-        <div class="chapter-num">Section 05</div>
-        <h2>Food Loss in Nairobi Markets</h2>
-        <span class="epistemic-tag">Preliminary Observation &amp; Methodological Note</span>
-        <p>Food loss in urban markets involves both physical spoilage/discard and quality deterioration that reduces market value or nutritional quality before produce reaches consumers.</p>
-        <p>Preliminary observations note that perishable produce faces distinct handling pressures across holding periods and trading formats, while specific sample counts from the November 2026 IFPRI / TechnoServe NutriSave market survey brief are withheld pending direct verification of the primary survey tables.</p>
-      </article>
+        <section class="report-section" id="op-04">
+          <div class="sec-kicker">Section 04</div>
+          <h2>Supply Chains, Post-Harvest Losses &amp; Cold Storage</h2>
+          <p>Perishable produce and staple foods moving toward Nairobi pass through multi-stage transport, aggregation, wholesale, and retail links where handling delays, heat exposure, and road/logistics friction can erode quality and increase unit costs.</p>
+          <p>In a transport cost study documented by <strong>Financial Sector Deepening (FSD) Kenya</strong> covering <strong>37 lots</strong>, average transport cost was reported at <strong>20%</strong> within a <strong>17–30%</strong> range. While this benchmark illustrates how transport costs can weigh on agricultural movement, exact commodity-by-commodity loss percentages, wholesale-to-retail markups in Nairobi, and unit economics of cold-storage facilities require primary data collection and source verification before being generalized.</p>
+        </section>
 
-      <article class="chapter-card" id="sec-06">
-        <div class="chapter-num">Section 06</div>
-        <h2>Cold Storage and Commercial Viability</h2>
-        <span class="epistemic-tag">Analytical Commentary</span>
-        <p>Cold storage can help preserve perishable crops and smooth short-term supply fluctuations, but commercial viability depends on capital cost, electricity or cooling energy cost, utilization rates, crop shelf-life economics, and what buyers or traders are able to pay for cooled produce.</p>
-        <p>No standalone financial return or cooling-cost projection is claimed here as an established outcome; economic feasibility requires direct operational assessment under local Nairobi conditions.</p>
-      </article>
+        <section class="report-section" id="op-05">
+          <div class="sec-kicker">Section 05</div>
+          <h2>Food Recovery &amp; Redistribution</h2>
+          <p>Surplus or near-expiry edible food along production, wholesale, processing, and retail chains is an important subject for sustainable food-access research, provided safety, cold-chain integrity, and financial sustainability are evaluated realistically.</p>
+          <p>As an external reference point rather than an AFI programme or partnership, the <strong>Global FoodBanking Network (GFN)</strong> reported that in <strong>2025</strong> food banking in Kenya distributed <strong>1,050,850 kg</strong> of food across <strong>211</strong> community service agencies. ONE PLATE treats such external reporting as context for understanding existing food recovery scale in Kenya while scoping how sustainable models operate in Nairobi.</p>
+        </section>
 
-      <article class="chapter-card" id="sec-07">
-        <div class="chapter-num">Section 07</div>
-        <h2>Food Recovery and Redistribution</h2>
-        <span class="epistemic-tag">External Example Only — No AFI Partnership</span>
-        <p>Food recovery and redistribution channels address surplus or short-shelf-life food through community organizations where food safety and logistics allow.</p>
-        <p>As an external example in Kenya, the Global FoodBanking Network reported 2025 Kenya distribution of <strong>1,050,850 kg</strong> across <strong>211</strong> community service agencies. This is cited strictly as a third-party example and does not indicate or imply any partnership, affiliation, or operational role with Africa Forward Insights or ONE PLATE.</p>
-      </article>
+        <section class="report-section" id="op-06">
+          <div class="sec-kicker">Section 06</div>
+          <h2>Proposed Research Methodology</h2>
+          <ul class="report-list">
+            <li><strong>Primary Source &amp; Statistical Discipline:</strong> Prioritize official statistical releases, peer-reviewed or institutional studies, and direct interviews/field observations where permitted, clearly separating verified facts from working hypotheses.</li>
+            <li><strong>Geographic &amp; Market Segmentation:</strong> Distinguish national Kenyan indicators, East African regional corridor context, and Nairobi-specific market channels (wholesale markets, retail outlets, institutional buyers, and logistics nodes).</li>
+            <li><strong>Value-Chain &amp; Cost-Structure Mapping:</strong> Examine transport, storage, handling, spoilage, and margin dynamics to assess where practical operational or commercial improvements are realistic.</li>
+            <li><strong>Transparent Gap Tracking:</strong> Record every unverified metric, sample limitation, or missing primary dataset explicitly rather than estimating or extrapolating figures.</li>
+          </ul>
+        </section>
 
-      <article class="chapter-card" id="sec-08">
-        <div class="chapter-num">Section 08</div>
-        <h2>Initial Research Basket</h2>
-        <span class="epistemic-tag scope-note">Proposed Research Basket — Not an Official Kenyan Dietary Standard</span>
-        <p><strong>Proposed research basket — not an official Kenyan dietary standard.</strong></p>
-        <p>For scoping purposes only, ONE PLATE considers a working set of staple and perishable food items relevant to urban household affordability and supply-chain tracking in Nairobi. This list is an analytical research tool under development and is not an official Kenyan government, nutritional, or dietary standard.</p>
-      </article>
+        <section class="report-section" id="op-07">
+          <div class="sec-kicker">Section 07</div>
+          <h2>Preliminary Observations &amp; Research Gaps</h2>
+          <div class="callout-dark">
+            <div class="sec-kicker">Working Research Notes — Not Final Conclusions</div>
+            <p><strong>Preliminary Observations:</strong> Affordability pressures in food markets interact closely with transport and logistics friction, post-harvest handling conditions, and supply consistency. Practical food-access solutions require viable operational economics rather than one-off gestures alone.</p>
+            <p><strong>Key Research Gaps:</strong> Verified Nairobi-specific post-harvest loss rates by crop, cold-storage utilization and energy-cost benchmarks in Nairobi markets, granular wholesale-to-retail price transmission data, and verified local recovery volumes specific to Nairobi are not yet consolidated as primary ONE PLATE datasets and remain active research gaps.</p>
+          </div>
+        </section>
 
-      <article class="chapter-card" id="sec-09">
-        <div class="chapter-num">Section 09</div>
-        <h2>Research Methodology</h2>
-        <span class="epistemic-tag">Methodology &amp; Verification Standards</span>
-        <p>ONE PLATE applies a conservative desk-and-scoping methodology focused on Africa (East Africa priority; Nairobi, Kenya initial research location):</p>
-        <ul class="bullet-list">
-          <li><strong>Source separation:</strong> National macroeconomic statistics, transport studies, third-party value-chain studies, and external food recovery reporting are labeled by scope and date rather than merged indiscriminately.</li>
-          <li><strong>Strict verification gate:</strong> Unverified figures, unconfirmed sample counts, and unverified historical snapshots are withheld or flagged rather than presented as established facts.</li>
-          <li><strong>Non-partnership neutrality:</strong> Mention of external organizations or studies reflects public evidence or examples, not endorsements or partnerships.</li>
-        </ul>
-      </article>
+        <section class="report-section" id="op-08">
+          <div class="sec-kicker">Section 08</div>
+          <h2>Source Ledger &amp; Evidence Status</h2>
+          <p>The table below summarizes the evidentiary status of key reference points cited in this research document.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Topic / Metric</th>
+                  <th>Cited Figure / Scope</th>
+                  <th>Source &amp; Period</th>
+                  <th>Evidence Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>National Headline &amp; Food Inflation</strong></td>
+                  <td><strong>7.6%</strong> headline inflation; <strong>10.8%</strong> food inflation (Kenya national)</td>
+                  <td>KNBS CPI release, November 2026</td>
+                  <td>Verified national statistic; not a Nairobi-specific figure</td>
+                </tr>
+                <tr>
+                  <td><strong>Agricultural Transport Cost</strong></td>
+                  <td><strong>20%</strong> average across <strong>37 lots</strong> (<strong>17–30%</strong> range)</td>
+                  <td>FSD Kenya transport cost study documentation</td>
+                  <td>Verified study benchmark for 37 lots; not a universal market average</td>
+                </tr>
+                <tr>
+                  <td><strong>External Food Banking Reference</strong></td>
+                  <td><strong>1,050,850 kg</strong> distributed across <strong>211</strong> community service agencies in Kenya</td>
+                  <td>Global FoodBanking Network (GFN), 2025 reporting</td>
+                  <td>Verified external report; cited as context, not an AFI partnership</td>
+                </tr>
+                <tr>
+                  <td><strong>Nairobi Post-Harvest Loss &amp; Cold Storage Metrics</strong></td>
+                  <td>City-specific loss rates, cold-chain unit costs, and Nairobi recovery volumes</td>
+                  <td>Pending primary &amp; institutional source verification</td>
+                  <td>Research gap — under active scoping; no unverified figures claimed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <article class="chapter-card" id="sec-10">
-        <div class="chapter-num">Section 10</div>
-        <h2>Preliminary Findings</h2>
-        <span class="epistemic-tag">Preliminary Observations</span>
-        <ul class="bullet-list">
-          <li><strong>National food inflation remains elevated:</strong> KNBS reported <strong>7.6%</strong> national headline inflation and <strong>10.8%</strong> national food inflation in November 2026, underscoring affordability pressures at the macro level in Kenya.</li>
-          <li><strong>Transport is a material cost component:</strong> FSD Kenya's <strong>37-lot</strong> study (average <strong>20%</strong>, range <strong>17–30%</strong>) highlights why logistics efficiency matters alongside farm output and market handling.</li>
-          <li><strong>Redistribution operates alongside commercial trade:</strong> Verified 2025 Global FoodBanking Network figures for Kenya (<strong>1,050,850 kg</strong> distributed across <strong>211</strong> community service agencies) illustrate existing non-commercial food recovery scale without substituting for viable commercial food markets.</li>
-        </ul>
-      </article>
-
-      <article class="chapter-card" id="sec-11">
-        <div class="chapter-num">Section 11</div>
-        <h2>Research Gaps</h2>
-        <span class="epistemic-tag scope-note">Open Evidence Gaps</span>
-        <ul class="bullet-list">
-          <li><strong>Nairobi-specific price and household expenditure series:</strong> National KNBS inflation figures do not substitute for verified Nairobi-specific retail price series or verified household expenditure baselines.</li>
-          <li><strong>Unverified historical and survey items:</strong> 2021 Nairobi household expenditure figures, Esoko snapshot figures, and IFPRI market survey sample counts require direct primary verification before publication.</li>
-          <li><strong>Kiambu sample granularity &amp; cold-storage unit economics:</strong> Detailed sub-sample counts from the Kiambu study and verified cold-chain operating economics in Nairobi require further verification.</li>
-        </ul>
-      </article>
-
-      <article class="chapter-card" id="sec-12">
-        <div class="chapter-num">Section 12</div>
-        <h2>Sources and References</h2>
-        <span class="epistemic-tag">Attribution &amp; Limitations</span>
-        <ul class="bullet-list">
-          <li><strong>Kenya National Bureau of Statistics (KNBS):</strong> November 2026 national inflation release (national headline inflation 7.6%; national food inflation 10.8% — national figures only).</li>
-          <li><strong>FSD Kenya:</strong> Study findings covering 37 tracked lots, 20% average transport cost, and 17–30% range.</li>
-          <li><strong>Global FoodBanking Network (GFN):</strong> 2025 Kenya reporting (1,050,850 kg distributed; 211 community service agencies — cited strictly as an external example).</li>
-          <li><strong>Frontiers in Horticulture (2024):</strong> Kiambu horticultural value-chain and food-loss study (separate farming-household observations and 25 key informants; direct verification of detailed counts ongoing).</li>
-          <li><strong>IFPRI &amp; TechnoServe NutriSave (November 2026):</strong> <em>Reducing food loss in Kenya's markets</em> (fruit and vegetable market loss context; sample counts pending direct verification).</li>
-        </ul>
+        <div class="closing-cta-box">
+          <div>
+            <h3>Research Dialogue &amp; Collaboration</h3>
+            <p>Share relevant research, datasets, or institutional perspectives for ONE PLATE — An AFI Initiative starting in Nairobi, Kenya.</p>
+          </div>
+          <a class="btn btn-gold" href="mailto:africaforwardinsights@gmail.com?subject=ONE%20PLATE%20Research%20%28Nairobi%2C%20Kenya%29">Contact AFI on ONE PLATE</a>
+        </div>
       </article>
     </div>
   </main>
 
-  <section class="connect-strip">
-    <div class="container connect-inner">
-      <div>
-        <h2>ONE PLATE &amp; AFI Research Dialogue</h2>
-        <p>For research inquiries, commissioned African market analysis, or ONE PLATE scoping discussions focused on Nairobi, Kenya and East Africa.</p>
-      </div>
-      <a class="btn" href="../#contact">Contact Africa Forward Insights</a>
-    </div>
-  </section>
-
   <footer>
     <div class="container">
-      <div class="footer-row">
-        <div><strong>Africa Forward Insights</strong> — ONE PLATE Research</div>
-        <div class="footer-links">
-          <a href="../">Home</a>
-          <a href="../trade/">Trade &amp; Logistics</a>
-          <a href="../tourism/">Tourism &amp; Destinations</a>
-          <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
-          <a href="../connectivity/">Aviation &amp; Connectivity</a>
-          <a href="../#about">About</a>
-          <a href="../#services">Research Services</a>
-          <a href="../#newsroom">Newsroom</a>
-          <a href="../#contact">Contact</a>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../">
+            <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+            <div class="brand-name">
+              <strong>Africa Forward Insights</strong>
+              <span>Independent Perspectives</span>
+            </div>
+          </a>
+          <p>Independent African business intelligence and insights — exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE — An AFI Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Explore</div>
+          <div class="footer-links">
+            <a href="../">Home</a>
+            <a href="../investment/">02 / Investment</a>
+            <a href="../trade/">Trade &amp; Logistics</a>
+            <a href="../tourism/">Tourism &amp; Destinations</a>
+            <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+            <a href="../connectivity/">Aviation &amp; Connectivity</a>
+            <a href="../#contact">Connect with AFI</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Contact &amp; Partnerships</div>
+          <div class="footer-links">
+            <a href="mailto:africaforwardinsights@gmail.com">General &amp; ONE PLATE: africaforwardinsights@gmail.com</a>
+            <a href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications: africaforwardinsights.media@gmail.com</a>
+            <a href="https://www.linkedin.com/company/africa-forward-insights/" target="_blank" rel="noopener noreferrer">AFI on LinkedIn ↗</a>
+            <a href="https://www.facebook.com/share/1EY2VehXNt/" target="_blank" rel="noopener noreferrer">AFI on Facebook ↗</a>
+            <a href="https://x.com/AFIInsights" target="_blank" rel="noopener noreferrer">AFI on X ↗</a>
+          </div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> <strong>Africa Forward Insights.</strong> All rights reserved.</span>
-        <span>Africa-only scope · East Africa priority · Nairobi, Kenya initial research location.</span>
+        <span>Independent insight. African perspective.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    (function initOnePlateNavigation() {
+    (function initNavigation() {
       const menuToggle = document.getElementById('menuToggle');
       const siteNav = document.getElementById('siteNav');
       if (!menuToggle || !siteNav) return;
@@ -542,7 +540,7 @@
       });
     })();
 
-    (function setOnePlateYear() {
+    (function setCopyrightYear() {
       const yearEl = document.getElementById('year');
       if (yearEl) {
         const current = new Date().getFullYear();
