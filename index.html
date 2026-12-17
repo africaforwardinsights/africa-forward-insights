@@ -915,12 +915,84 @@
     .region-list div { padding: 17px 0; border-bottom: 1px solid var(--line); color: #d6dee5; font-size: 13px; }
     .region-list div::before { content: "↗"; color: var(--gold); margin-right: 10px; }
 
-    .approach { background: white; }
-    .approach-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; margin-top: 50px; }
-    .approach-item { border-top: 1px solid #d7dee3; padding-top: 22px; }
-    .approach-item .step { color: #8c6932; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
-    .approach-item h3 { font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin: 15px 0 8px; color: #142a3d; }
-    .approach-item p { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.7; }
+    /* How We Think (#approach) — Scoped Styles Only */
+    #approach.approach { background: #ffffff; }
+    #approach .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      margin-top: 50px;
+    }
+    #approach .approach-item {
+      border-top: 1px solid #d7dee3;
+      padding-top: 22px;
+    }
+    #approach .approach-item .step {
+      color: #8c6932;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    #approach .approach-item h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 24px;
+      margin: 15px 0 10px;
+      color: #142a3d;
+    }
+    #approach .approach-item p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0;
+      line-height: 1.72;
+    }
+    #approach .research-principles {
+      margin-top: 46px;
+      padding-top: 30px;
+      border-top: 1px solid #dce3e8;
+    }
+    #approach .principles-kicker {
+      color: #8c6932;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    #approach .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    #approach .principle-item {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #142a3d;
+      padding-left: 14px;
+      border-left: 2px solid var(--gold);
+    }
+    #approach .principle-item span {
+      display: block;
+      color: #8c6932;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      margin-bottom: 4px;
+    }
+    #approach .approach-statement {
+      margin: 34px 0 0;
+      padding: 20px 24px;
+      background: #f6f8f9;
+      border: 1px solid #e1e7eb;
+      border-left: 3px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.55;
+      color: #142a3d;
+      max-width: 820px;
+    }
 
     .connect { padding: 0; background: var(--gold); }
     .connect-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 62px 0; }
@@ -958,6 +1030,10 @@
       #markets .amm-monitor-grid,
       #markets .amm-briefing-cats { grid-template-columns: repeat(2,1fr); }
       #markets .amm-lens-grid { grid-template-columns: repeat(2,1fr); }
+      #approach .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
       .news-grid { grid-template-columns: repeat(2,1fr); }
     }
     @media (max-width: 700px) {
@@ -1007,7 +1083,18 @@
       .focus-card, .service-card, .op-card, .oneplate-overview-shell, .oneplate-top-banner, .op-limitations-box { padding: 22px; }
       .counter-card { padding: 24px; }
       .counter-readout { width: 100%; }
-      .approach-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
+      #approach .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 35px;
+      }
+      #approach .research-principles {
+        margin-top: 34px;
+        padding-top: 24px;
+      }
+      #approach .approach-statement {
+        padding: 16px 18px;
+      }
       .connect-inner { display: block; padding: 48px 0; }
       .contact-actions { margin-top: 24px; flex-direction: column; }
       .contact-actions .btn { width: 100%; }
@@ -1554,28 +1641,48 @@
       </div>
     </section>
 
-    <section class="approach" id="approach">
+    <section class="approach" id="approach" aria-labelledby="approach-heading">
       <div class="container">
         <div class="section-kicker">How We Think</div>
-        <h2 class="section-title">From insight to meaningful connection.</h2>
+        <h2 class="section-title" id="approach-heading">From insight to meaningful connection.</h2>
         <p class="section-lead">We believe that understanding African markets requires more than isolated headlines. It requires context, regional awareness and an appreciation of how opportunities connect.</p>
         <div class="approach-grid">
           <article class="approach-item">
             <div class="step">01 / Understand</div>
             <h3>Context before conclusions.</h3>
-            <p>We look at the economic, sectoral and regional factors behind the developments shaping African markets.</p>
+            <p>AFI examines the economic indicators, sector developments, market conditions and regional factors behind the changes shaping African economies. Our approach prioritises context, credible information and a clear understanding of the forces influencing markets.</p>
           </article>
           <article class="approach-item">
             <div class="step">02 / Connect</div>
             <h3>See the wider picture.</h3>
-            <p>We consider how businesses, institutions, infrastructure and markets relate across African borders and sectors.</p>
+            <p>AFI examines how businesses, markets, institutions, infrastructure and trade networks interact across African countries and regions. We look beyond individual sectors to understand the connections influencing regional commerce, investment and economic integration.</p>
           </article>
           <article class="approach-item">
             <div class="step">03 / Advance</div>
             <h3>Focus on practical opportunity.</h3>
-            <p>We aim to encourage informed dialogue, stronger networks and constructive engagement across Africa.</p>
+            <p>AFI translates research and market understanding into practical perspectives on commercial opportunities, stronger connections and constructive engagement. Our objective is to support more informed decisions and a clearer understanding of Africa's evolving economic potential.</p>
           </article>
         </div>
+
+        <div class="research-principles" aria-label="Our Research Principles">
+          <div class="principles-kicker">Our Research Principles</div>
+          <div class="principles-grid">
+            <div class="principle-item">
+              <span>01</span>
+              Evidence before assumptions.
+            </div>
+            <div class="principle-item">
+              <span>02</span>
+              Regional context before isolated conclusions.
+            </div>
+            <div class="principle-item">
+              <span>03</span>
+              Practical insight before general commentary.
+            </div>
+          </div>
+        </div>
+
+        <p class="approach-statement">AFI does not simply report what is happening across Africa. It examines why it matters, how markets connect, and where informed opportunities may emerge.</p>
       </div>
     </section>
 
