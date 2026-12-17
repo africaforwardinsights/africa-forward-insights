@@ -82,19 +82,12 @@
     .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #d4dce3; }
     .nav-links a { transition: color .2s ease; white-space: nowrap; }
     .nav-links a:hover { color: var(--gold-light); }
-    .nav-links a.nav-markets {
-      color: #f4dca6;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(239,211,154,.55);
-      padding-bottom: 2px;
-    }
-    .nav-links a.nav-investment {
-      color: #f4dca6;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(239,211,154,.55);
-      padding-bottom: 2px;
-    }
-    .nav-links a.nav-trade {
+    .nav-links a.nav-markets,
+    .nav-links a.nav-investment,
+    .nav-links a.nav-trade,
+    .nav-links a.nav-tourism,
+    .nav-links a.nav-connectivity,
+    .nav-links a.nav-training {
       color: #f4dca6;
       font-weight: 600;
       border-bottom: 1px solid rgba(239,211,154,.55);
@@ -104,18 +97,6 @@
       color: var(--gold-light);
       font-weight: 600;
       border-bottom: 1px solid rgba(214,173,98,.45);
-      padding-bottom: 2px;
-    }
-    .nav-links a.nav-tourism {
-      color: #f4dca6;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(239,211,154,.55);
-      padding-bottom: 2px;
-    }
-    .nav-links a.nav-connectivity {
-      color: #f4dca6;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(239,211,154,.55);
       padding-bottom: 2px;
     }
     .nav-links a.is-active,
@@ -260,25 +241,21 @@
     .focus-card.investment-highlight p { color: #d3e0ea; }
     .focus-card.investment-highlight .focus-link { color: var(--gold-light); }
     .focus-card.investment-highlight .focus-link:hover { color: #ffffff; }
-    .focus-card.trade-highlight {
-      background: linear-gradient(160deg, #102a40 0%, #163738 100%);
-      border-color: rgba(214, 173, 98, .58);
-      box-shadow: 0 14px 30px rgba(8,24,39,.14);
-    }
-    .focus-card.trade-highlight .card-number { color: var(--gold-light); }
-    .focus-card.trade-highlight h3 { color: var(--white); }
-    .focus-card.trade-highlight p { color: #d0dde6; }
-    .focus-card.trade-highlight .focus-link { color: var(--gold-light); }
-    .focus-card.trade-highlight .focus-link:hover { color: #ffffff; }
+    .focus-card.trade-highlight,
     .focus-card.connectivity-highlight {
       background: linear-gradient(160deg, #102a40 0%, #163738 100%);
       border-color: rgba(214, 173, 98, .58);
       box-shadow: 0 14px 30px rgba(8,24,39,.14);
     }
+    .focus-card.trade-highlight .card-number,
     .focus-card.connectivity-highlight .card-number { color: var(--gold-light); }
+    .focus-card.trade-highlight h3,
     .focus-card.connectivity-highlight h3 { color: var(--white); }
+    .focus-card.trade-highlight p,
     .focus-card.connectivity-highlight p { color: #d0dde6; }
+    .focus-card.trade-highlight .focus-link,
     .focus-card.connectivity-highlight .focus-link { color: var(--gold-light); }
+    .focus-card.trade-highlight .focus-link:hover,
     .focus-card.connectivity-highlight .focus-link:hover { color: #ffffff; }
     .focus-card.connectivity-highlight .focus-link::after {
       content: ""; position: absolute; inset: 0; border-radius: 13px;
@@ -1087,6 +1064,7 @@
         <a href="tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
         <a href="oneplate/" class="nav-oneplate">ONE PLATE / Food Systems &amp; Food Access</a>
         <a href="connectivity/" class="nav-connectivity">Aviation &amp; Connectivity</a>
+        <a href="training/" class="nav-training">Training</a>
         <a href="#contact" class="mobile-nav-connect">Connect with AFI</a>
       </nav>
       <a class="nav-cta" href="#contact">Connect with AFI</a>
@@ -1663,6 +1641,7 @@
             <a href="tourism/">Tourism &amp; Destinations</a>
             <a href="oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
             <a href="connectivity/">Aviation &amp; Connectivity</a>
+            <a href="training/">Training</a>
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
             <a href="#services">Research Services</a>
