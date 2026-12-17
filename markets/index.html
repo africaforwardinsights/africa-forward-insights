@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 / Markets — Markets &amp; Economic Trends | Africa Forward Insights (AFI)</title>
+  <meta name="description" content="Developments in African economies, market dynamics, policy direction and the wider business environment. Africa-wide analysis, East Africa priority, Kenya initial case study." />
+  <meta name="author" content="Africa Forward Insights (AFI)" />
+  <link rel="canonical" href="https://africaforwardinsights.github.io/africa-forward-insights/markets/" />
+  <style>
+    :root {
+      --navy: #081827;
+      --green: #0f2f28;
+      --gold: #d6ad62;
+      --gold-light: #efd39a;
+      --bg: #f4f6f7;
+      --surface: #ffffff;
+      --text: #172838;
+      --text-muted: #4b5d6c;
+      --border: #d8e0e5;
+      --note-bg: #eef2f3;
+      --warn-bg: #fbf6ec;
+      --warn-border: #d6ad62;
+      --max-w: 1120px;
+      --radius: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* Header & Unified 7-Item Navigation */
+    .site-header {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      color: #ffffff;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .desktop-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .desktop-nav a {
+      color: #e4eaf0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .desktop-nav a:hover,
+    .desktop-nav a[aria-current="page"] {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+      text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      background: var(--green);
+      border-top: 1px solid rgba(214, 173, 98, 0.35);
+      padding: 0.75rem 1.25rem 1rem;
+    }
+    .mobile-nav.is-open { display: block; }
+    .mobile-nav ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-nav li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .mobile-nav a {
+      display: block;
+      padding: 0.7rem 0;
+      color: #f4f6f7;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .mobile-nav a[aria-current="page"] { color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--green) 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: var(--max-w); margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 0 0 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      margin: 0 0 0.9rem;
+      font-weight: 700;
+    }
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: #e4eaf0;
+      max-width: 760px;
+      margin: 0 0 1.4rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      border-top: 1px solid rgba(239, 211, 154, 0.3);
+      padding-top: 1rem;
+    }
+    .hero-meta span strong { color: #ffffff; }
+
+    /* Main Content Layout */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .toc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .toc-box h2 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin: 0 0 0.75rem;
+    }
+    .toc-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.4rem 1.5rem;
+      font-size: 0.92rem;
+    }
+    .toc-grid a { color: var(--text); }
+    .toc-grid a:hover { color: var(--green); }
+
+    .disclaimer-bar {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 2.25rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Research Sections */
+    .research-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.85rem;
+      margin-bottom: 1.6rem;
+    }
+    .section-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: #e6efec;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      margin-bottom: 0.5rem;
+    }
+    .research-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin: 0 0 1rem;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+    }
+    .research-section p { margin: 0 0 0.95rem; }
+    .research-section ul {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.35rem;
+    }
+    .research-section li { margin-bottom: 0.55rem; }
+
+    .method-note {
+      background: var(--note-bg);
+      border-left: 4px solid var(--green);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 1rem;
+    }
+    .method-note.caveat {
+      background: var(--warn-bg);
+      border-left-color: var(--gold);
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.15rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+    thead th {
+      background: var(--navy);
+      color: var(--gold-light);
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.68rem 0.85rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #f8fafb; }
+
+    /* Badge for secondary / caveat */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.12rem 0.42rem;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
+    .badge-primary { background: #e3f0eb; color: var(--green); }
+    .badge-secondary { background: #f6ebd4; color: #6e4f12; }
+    .badge-unresolved { background: #f4e2e2; color: #7a2323; }
+
+    /* Sources block */
+    .sources-list {
+      font-size: 0.9rem;
+      padding-left: 1.25rem;
+    }
+    .sources-list li { margin-bottom: 0.45rem; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #d7e0e8;
+      border-top: 3px solid var(--gold);
+      padding: 2.25rem 1.25rem 1.75rem;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .footer-inner h3 {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.65rem;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links li { margin-bottom: 0.35rem; }
+    .footer-links a { color: #d7e0e8; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 1.75rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.8rem;
+      color: #b4c2ce;
+    }
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: inline-block; }
+      .research-section { padding: 1.35rem 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to research content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-title">Africa Forward Insights</span>
+        <span class="brand-sub">01 / Markets &amp; Economic Trends</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="../markets/" aria-current="page">Markets</a></li>
+          <li><a href="../investment/">Investment</a></li>
+          <li><a href="../trade/">Trade</a></li>
+          <li><a href="../connectivity/">Connectivity</a></li>
+          <li><a href="../tourism/">Tourism</a></li>
+          <li><a href="../oneplate/">Food Systems</a></li>
+          <li><a href="../training/">Training</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle-btn">Menu</button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="../markets/" aria-current="page">Markets</a></li>
+        <li><a href="../investment/">Investment</a></li>
+        <li><a href="../trade/">Trade</a></li>
+        <li><a href="../connectivity/">Connectivity</a></li>
+        <li><a href="../tourism/">Tourism</a></li>
+        <li><a href="../oneplate/">Food Systems</a></li>
+        <li><a href="../training/">Training</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">AFI Research Area &bull; 01 / Markets</p>
+      <h1>Markets &amp; Economic Trends</h1>
+      <p class="hero-subtitle">Developments in African economies, market dynamics, policy direction and the wider business environment.</p>
+      <div class="hero-meta">
+        <span><strong>Geographic Scope:</strong> Africa-wide | East Africa priority | Kenya initial case</span>
+        <span><strong>Evidence Cutoff:</strong> December 17, 2026</span>
+        <span><strong>Status:</strong> Final Evidence Audit Baseline</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="page-shell">
+    <div class="disclaimer-bar" role="note">
+      <strong>Editorial &amp; Independence Notice:</strong> Africa Forward Insights (AFI) is an independent African business intelligence and market research platform. AFI does not provide financial advice, investment services, brokerage, government representation, or commercial guarantees. All figures below distinguish <em>actual</em>, <em>provisional</em>, <em>estimated</em>, and <em>forecast</em> status, as well as primary vs. secondary-only evidence.
+    </div>
+
+    <nav class="toc-box" aria-label="Research sections">
+      <h2>Research Architecture &mdash; 12 Sections</h2>
+      <ol class="toc-grid">
+        <li><a href="#sec-01">01. Africa's Economic Landscape</a></li>
+        <li><a href="#sec-02">02. Economic Growth, Productivity &amp; Structural Transformation</a></li>
+        <li><a href="#sec-03">03. East Africa's Regional Economic Outlook</a></li>
+        <li><a href="#sec-04">04. Kenya's Macroeconomic Environment</a></li>
+        <li><a href="#sec-05">05. Inflation, Prices, Currency &amp; Cost of Living</a></li>
+        <li><a href="#sec-06">06. Trade, Exports, Imports &amp; Regional Market Integration</a></li>
+        <li><a href="#sec-07">07. Agriculture, Commodities &amp; Food Markets</a></li>
+        <li><a href="#sec-08">08. Industry, Manufacturing &amp; Services</a></li>
+        <li><a href="#sec-09">09. Employment, Consumption &amp; Domestic Demand</a></li>
+        <li><a href="#sec-10">10. Business Environment, Competitiveness &amp; Market Risks</a></li>
+        <li><a href="#sec-11">11. Economic Policy, Reforms &amp; Regional Integration</a></li>
+        <li><a href="#sec-12">12. Market Opportunities, Constraints &amp; Research Outlook</a></li>
+      </ol>
+    </nav>
+
+    <!-- Section 1 -->
+    <section id="sec-01" class="research-section">
+      <span class="section-num">Section 01</span>
+      <h2>Africa's Economic Landscape</h2>
+      <p>African economies enter late 2026 navigating steady aggregate output expansion alongside heightened external cost pressures tied to Middle East conflict and Strait of Hormuz transit disruptions, uneven digital and technology spillovers, and climate risks. Across late-2026 institutional releases, headline growth remains resilient while per capita income gains and fiscal space remain constrained by debt-service burdens and tighter external financing.</p>
+      <ul>
+        <li><strong>Continental &amp; Sub-Saharan Growth Benchmarks:</strong> The African Development Bank (AfDB) <em>Africa's Macroeconomic Performance and Outlook &mdash; November 2026</em> (published November 13, 2026) reports <strong>Africa overall</strong> real GDP growth at an estimated <strong>4.5%</strong> in 2025, forecast at <strong>4.6%</strong> in 2026, and forecast at <strong>4.5%</strong> in 2027, with upward 2026 growth revisions of <strong>0.7 percentage points</strong> for East Africa and North Africa and <strong>0.6 percentage points</strong> for Southern Africa relative to the May 2026 <em>African Economic Outlook</em>. For <strong>Sub-Saharan Africa (SSA)</strong>, the IMF <em>Regional Economic Outlook Update: Sub-Saharan Africa, October 2026</em> (October 15, 2026) projects real GDP growth of <strong>4.5%</strong> in 2026 and <strong>4.5%</strong> in 2027 following <strong>4.5%</strong> in 2025 (a <strong>0.2 percentage point</strong> upward revision for 2026 versus April 2026). The World Bank <em>Building AI-Readiness: Africa Economic Update (October 2026)</em> (October 6, 2026) projects SSA real GDP growth rising from <strong>4.1%</strong> in 2025 to <strong>4.3%</strong> in 2026.</li>
+        <li><strong>GDP Per Capita &amp; External Financing:</strong> Headline output growth continues to outpace per capita income expansion. The World Bank projects SSA real GDP per capita growth rising from <strong>1.6%</strong> in 2025 to <strong>1.8%</strong> in 2026. In external capital markets, sovereign Eurobond issuance in Sub-Saharan Africa reached approximately <strong>$12 billion</strong> in 2026 amid higher borrowing costs and softer aid flows.</li>
+        <li><strong>Commercial Implications:</strong> Aggregate growth supports baseline demand across expanding markets, while elevated freight/energy expenses, sovereign debt pressures, and currency sensitivity require disciplined pricing, credit risk management, and liquidity planning.</li>
+      </ul>
+      <div class="method-note">
+        <strong>Geographic Scope Note:</strong> <em>Africa</em> (AfDB, 54 regional member countries) includes North Africa, whereas <em>Sub-Saharan Africa</em> (IMF and World Bank) excludes North Africa. Institutional forecasts also differ by publication date and modeling assumptions.
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec-02" class="research-section">
+      <span class="section-num">Section 02</span>
+      <h2>Economic Growth, Productivity &amp; Structural Transformation</h2>
+      <p>Structural transformation across Africa remains gradual, with output expansion still heavily reliant on factor accumulation and services/primary sectors rather than broad-based productivity gains. Output per worker in Sub-Saharan Africa remains well below peer emerging economies, constrained by informality, power bottlenecks, logistics friction, and uneven digital readiness.</p>
+      <ul>
+        <li><strong>Productivity &amp; AI-Readiness:</strong> The World Bank's October 2026 <em>Africa Economic Update</em> indicates that artificial intelligence is more likely to act as a productivity-enhancing complement than a broad labor substitute in the near term, dependent on foundational enablers including reliable electricity, broadband connectivity, skills, data governance, and compute infrastructure.</li>
+        <li><strong>Debt-Service Burden &amp; Domestic Capital:</strong> According to the IMF's October 2026 SSA update, interest payments account for a median of roughly <strong>12%</strong> of government revenue across Sub-Saharan Africa in 2025&ndash;27 estimates, crowding out public capital and social spending and underscoring the need for domestic revenue mobilization and deeper local-currency capital markets.</li>
+        <li><strong>Commercial Implications:</strong> Enterprises that invest in operational efficiency, reliable power backup, and supply-chain visibility are better positioned to defend margins, while firms exposed to delayed public-sector payments face heightened working-capital risk.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec-03" class="research-section">
+      <span class="section-num">Section 03</span>
+      <h2>East Africa's Regional Economic Outlook</h2>
+      <p>East Africa remains a rapid-growth sub-region in 2025&ndash;2026, supported by domestic demand, public investment, services, and select commodity/industrial drivers. Analysts must strictly separate <strong>AfDB's East Africa regional grouping</strong> (13 countries) from the eight-member <strong>East African Community (EAC)</strong>, and keep GDP growth, consumer inflation, and country-specific indicators clearly labeled by indicator, period, and basis.</p>
+      <ul>
+        <li><strong>AfDB East Africa vs. EAC Bloc Indicators:</strong> AfDB's <em>East Africa Economic Outlook 2026</em> (July 28, 2026) estimated real GDP growth for AfDB's East Africa grouping at <strong>6.6%</strong> in 2025 (up from <strong>4.3%</strong> in 2024), while AfDB's November 2026 update raised the 2026 real GDP growth forecast to <strong>6.7%</strong> and projected <strong>11.4%</strong> inflation for 2026. Within the EAC bloc, the EAC <em>Quarterly Statistics Bulletin</em> for Q2 2026 (April&ndash;June 2026, released September 16, 2026) reported annual headline inflation across the EAC Harmonised Consumer Price Index (EAC-HCPI) declining from <strong>11.1%</strong> in April 2026 to <strong>10.7%</strong> in May 2026 and <strong>7.8%</strong> in June 2026 (compared with <strong>22.7%</strong> in June 2025).</li>
+        <li><strong>Ethiopia:</strong> Real GDP growth is estimated at <strong>9.8%</strong> in Ethiopia's 2024/25 fiscal year and forecast at <strong>9.3%</strong> in 2026 <span class="badge badge-secondary">Secondary source only</span> (citing AfDB's November 2026 update and <em>Ethiopia Country Focus Report 2026</em>; subject to fiscal-year vs. calendar-year conventions and national accounts rebasing).</li>
+        <li><strong>Rwanda:</strong> National Institute of Statistics of Rwanda (NISR) <em>Consumer Price Index (CPI) &mdash; October 2026</em> (published November 10, 2026) reports national year-on-year CPI inflation at <strong>26.5%</strong> in October 2026 (<strong>19.5%</strong> urban; <strong>31.3%</strong> rural; <strong>6.5%</strong> month-on-month national) <span class="badge badge-primary">Primary</span>.</li>
+        <li><strong>Tanzania &amp; Uganda:</strong> The EAC Q2 2026 bulletin reports June 2026 year-on-year EAC-HCPI inflation at <strong>4.0%</strong> for Tanzania and <strong>3.7%</strong> for Uganda <span class="badge badge-primary">Primary</span>.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Economy / Grouping</th>
+              <th>Indicator &amp; Value</th>
+              <th>Reporting Period &amp; Basis</th>
+              <th>Verification &amp; Methodological Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>East Africa (AfDB Grouping)</strong></td>
+              <td>Real GDP growth: <strong>6.6%</strong> (2025 est.); <strong>6.7%</strong> (2026 fcast); CPI inflation fcast: <strong>11.4%</strong> (2026)</td>
+              <td>2025 est.; 2026 forecast (Nov 2026 update)</td>
+              <td>Partially verified (AfDB doc/MEO). AfDB's 13-country East Africa group differs from the 8-member EAC.</td>
+            </tr>
+            <tr>
+              <td><strong>EAC Bloc (EAC-HCPI)</strong></td>
+              <td>Regional headline inflation: <strong>11.1%</strong> (Apr), <strong>10.7%</strong> (May), <strong>7.8%</strong> (Jun 2026) YoY</td>
+              <td>Monthly YoY actuals (Apr&ndash;Jun 2026)</td>
+              <td>Verified &mdash; primary source (EAC Q2 2026 release).</td>
+            </tr>
+            <tr>
+              <td><strong>Kenya</strong></td>
+              <td>Real GDP growth: <strong>4.6%</strong> (CY 2025 actual); <strong>5.3%</strong> (Q1 2026 YoY) &amp; <strong>5.1%</strong> (Q2 2026 YoY); CPI: <strong>7.6%</strong> YoY (Nov 2026)</td>
+              <td>CY 2025 actual; Q1 &amp; Q2 2026 actuals; Nov 2026 actual</td>
+              <td>Partially verified for CY 2025; primary-verified for Q1/Q2 2026 GDP &amp; Nov 2026 CPI (KNBS).</td>
+            </tr>
+            <tr>
+              <td><strong>Ethiopia</strong></td>
+              <td>Real GDP growth: <strong>9.8%</strong> est. (FY 2024/25); <strong>9.3%</strong> fcast (2026)</td>
+              <td>FY 2024/25 est.; 2026 forecast</td>
+              <td>Secondary source only (citing AfDB Nov 2026 / Ethiopia CFR 2026); fiscal year &amp; GDP rebasing apply.</td>
+            </tr>
+            <tr>
+              <td><strong>Rwanda</strong></td>
+              <td>National CPI inflation: <strong>26.5%</strong> YoY (<strong>19.5%</strong> urban; <strong>31.3%</strong> rural; <strong>6.5%</strong> MoM)</td>
+              <td>October 2026 actual (released 10 Nov 2026)</td>
+              <td>Verified &mdash; primary source (NISR Oct 2026 CPI). National CPI differs from EAC-HCPI.</td>
+            </tr>
+            <tr>
+              <td><strong>Tanzania &amp; Uganda</strong></td>
+              <td>EAC-HCPI YoY inflation: <strong>4.0%</strong> (Tanzania); <strong>3.7%</strong> (Uganda)</td>
+              <td>June 2026 monthly YoY actual</td>
+              <td>Verified &mdash; primary source (EAC Q2 2026 release).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="method-note caveat">
+        <strong>Verification Gap &mdash; Rwanda June 2026 EAC-HCPI:</strong> Rwanda's June 2026 EAC-HCPI figure cited in earlier drafts was not directly confirmed in the retrieved primary EAC release text and has been removed from this table. NISR's primary-verified October 2026 national CPI (26.5% YoY) is used instead.
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="sec-04" class="research-section">
+      <span class="section-num">Section 04</span>
+      <h2>Kenya's Macroeconomic Environment</h2>
+      <p>Kenya recorded <strong>4.6%</strong> real GDP growth in calendar year 2025 (compared with a revised <strong>4.7%</strong> in 2024), reaching a <strong>nominal GDP</strong> of <strong>KSh 17.58 trillion</strong> and nominal GDP per capita of <strong>KSh 329,594</strong>, according to KNBS's <em>Economic Survey 2026</em>. Quarterly real GDP growth measured <strong>5.3%</strong> year-on-year in Q1 2026 and <strong>5.1%</strong> year-on-year in Q2 2026.</p>
+      <ul>
+        <li><strong>Broad Economic Structure (CY 2025):</strong> According to KNBS's <em>Economic Survey 2026</em>, services accounted for <strong>55.0%</strong> of GDP, agriculture (Agriculture, Forestry and Fishing) <strong>23.2%</strong>, industry <strong>16.3%</strong>, and other <strong>5.5%</strong>.</li>
+        <li><strong>Public Debt &mdash; June 2026 Bulletin Discrepancy:</strong> <span class="badge badge-unresolved">Unresolved Between Versions</span> Two published versions of the National Treasury's <em>June 2026 Public Debt Bulletin</em> report different end-June 2026 (end-FY 2025/26) debt stocks and GDP denominators:
+          <ul>
+            <li><strong>Financial Statement Version:</strong> Total public debt of <strong>KSh 13,120.87 billion</strong> (<strong>70.38%</strong> of GDP using a <strong>KSh 18,642.47 billion</strong> GDP denominator), consisting of <strong>KSh 7,327.20 billion</strong> domestic debt (<strong>39.30%</strong> of GDP; 55.8% share) and <strong>KSh 5,793.66 billion</strong> external debt (<strong>31.08%</strong> of GDP; 44.2% share), plus cumulative external debt service of <strong>KSh 716.10 billion</strong> against a <strong>KSh 916.53 billion</strong> FY budget.</li>
+            <li><strong>Provisional Bulletin Version:</strong> Labeled <em>"Provisional"</em> and <em>"subject to change"</em>, reporting total public debt of <strong>KSh 13,013.21 billion</strong> (<strong>68.5%</strong> of GDP using a <strong>KSh 18,993.49 billion</strong> GDP denominator), consisting of <strong>KSh 7,328.52 billion</strong> domestic debt (<strong>38.6%</strong> of GDP; 56.3% share) and <strong>KSh 5,684.69 billion</strong> external debt (<strong>29.9%</strong> of GDP; 43.7% share).</li>
+          </ul>
+        </li>
+        <li><strong>Official CBK Reserves vs. Broader KNBS Gross Reserves:</strong> CBK's <em>Weekly Bulletin</em> (week ending November 19, 2026) reports official CBK foreign-exchange reserves of <strong>USD 13,949 million</strong> (<strong>5.6 months</strong> of import cover) on November 19, 2026 (versus <strong>USD 14,605 million</strong> on November 12, 2026) <span class="badge badge-primary">Primary</span>. Secondary reporting of subsequent CBK weekly bulletins notes <strong>USD 13,542 million</strong> (<strong>KSh 1.762 trillion</strong>, <strong>5.3 months</strong> of import cover) on December 10, 2026 <span class="badge badge-secondary">Secondary source only</span>. Separately, KNBS's <em>Leading Economic Indicators &mdash; August 2026</em> reports broader gross reserves (monetary authority and commercial banks) at <strong>KSh 2.83 trillion</strong> in August 2026 (down from <strong>KSh 2.90 trillion</strong> in July 2026) <span class="badge badge-primary">Primary</span>.</li>
+        <li><strong>Exchange Rate (USD/KES):</strong> CBK's <em>Weekly Bulletin</em> reports <strong>KSh 129.99 per US dollar</strong> on November 19, 2026 (versus <strong>KSh 129.96</strong> on November 12, 2026) <span class="badge badge-primary">Primary</span>; secondary reporting cites <strong>KSh 130.13 per USD</strong> on December 10, 2026 <span class="badge badge-secondary">Secondary source only</span>.</li>
+      </ul>
+      <div class="method-note caveat">
+        <strong>Audit Caveat &mdash; Unresolved Public Debt Difference:</strong> The retrieved National Treasury bulletin excerpts do not explicitly document the reconciliation bridge between the two published June 2026 debt versions. The <strong>KSh 107.66 billion</strong> total-debt difference and differing GDP denominators are therefore presented side by side as <strong>unresolved</strong> rather than attributed to an undocumented reconciliation process.
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="sec-05" class="research-section">
+      <span class="section-num">Section 05</span>
+      <h2>Inflation, Prices, Currency &amp; Cost of Living</h2>
+      <p>Kenya's consumer price inflation rose in November 2026 amid food and fuel cost pressures, while the Central Bank of Kenya (CBK) held its policy rate steady in December 2026.</p>
+      <ul>
+        <li><strong>CPI Inflation (November 2026):</strong> According to KNBS's <em>The Kenya Consumer Price Index and Inflation Report &mdash; November 2026</em> (released November 30, 2026), annual headline inflation rose to <strong>7.6%</strong> (up from <strong>7.3%</strong> in October 2026), with a <strong>0.4%</strong> month-on-month increase as the CPI moved from <strong>157.60</strong> in October 2026 to <strong>158.30</strong> in November 2026. Food and non-alcoholic beverages inflation stood at <strong>10.8%</strong> year-on-year, with fresh packeted cow milk up <strong>7.6%</strong> month-on-month and tomatoes up <strong>3.9%</strong> month-on-month.</li>
+        <li><strong>Monetary Policy &amp; Market Interest Rates:</strong> On December 9, 2026, CBK's Monetary Policy Committee retained the <strong>Central Bank Rate (CBR) at 8.75%</strong>. CBK key rates report <strong>KESONIA at 8.7507%</strong> (December 2, 2026), the <strong>91-day Treasury bill at 8.749%</strong> (December 7, 2026), the <strong>commercial bank average lending rate at 14.37%</strong> (October 2026), the <strong>average deposit rate at 6.94%</strong> (October 2026), and the <strong>savings rate at 3.25%</strong> (October 2026). Secondary reporting of the December 9, 2026 MPC statement also cites CBK real GDP growth forecasts of <strong>5.0%</strong> for 2026 and <strong>5.3%</strong> for 2027 <span class="badge badge-secondary">Secondary source only</span>.</li>
+        <li><strong>Retail Fuel Prices (July&ndash;August 2026):</strong> KNBS's <em>Leading Economic Indicators</em> report national average pump prices in July 2026 of <strong>KSh 214.03/litre</strong> (premium petrol), <strong>KSh 222.86/litre</strong> (diesel), and <strong>KSh 191.38/litre</strong> (kerosene), with diesel easing to <strong>KSh 217.86/litre</strong> in August 2026 while petrol and kerosene remained unchanged.</li>
+        <li><strong>Commercial Implications:</strong> Higher food and fuel prices pressure household purchasing power and logistics/utility costs, while stable shilling trading near KSh 130/USD and an unchanged 8.75% CBR limit acute monetary volatility.</li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="sec-06" class="research-section">
+      <span class="section-num">Section 06</span>
+      <h2>Trade, Exports, Imports &amp; Regional Market Integration</h2>
+      <p>Kenya records a persistent monthly merchandise trade deficit while participating in regional trade across East Africa and the EAC.</p>
+      <ul>
+        <li><strong>Kenya Merchandise Trade (July&ndash;August 2026):</strong> KNBS's <em>Leading Economic Indicators &mdash; July 2026</em> reports total exports of <strong>KSh 128.8 billion</strong> and total imports of <strong>KSh 298.7 billion</strong>, leaving a monthly merchandise trade deficit of <strong>KSh 169.9 billion</strong> (narrowed from KSh 182.1 billion in June 2026), with July imports led by China (<strong>KSh 90.1 billion</strong>), India (<strong>KSh 56.1 billion</strong>), and Saudi Arabia (<strong>KSh 19.4 billion</strong>). In August 2026, exports totaled <strong>KSh 118.0 billion</strong> (food &amp; beverages <strong>41.3%</strong>, industrial supplies <strong>24.7%</strong>, consumer goods <strong>22.0%</strong> of domestic exports) against imports of <strong>KSh 284.8 billion</strong> (industrial supplies <strong>37.9%</strong>; fuel &amp; lubricants <strong>22.3%</strong>).</li>
+        <li><strong>EAC Quarterly Trade &amp; Intra-African Trade Finance:</strong> According to the EAC <em>Quarterly Statistics Bulletin</em> for Q2 2026 (April&ndash;June 2026, released September 16, 2026), total EAC trade rose <strong>37.0%</strong> year-on-year to <strong>USD 52.3 billion</strong> (from USD 38.2 billion in Q2 2025), with exports up <strong>41.3%</strong> to <strong>USD 26.3 billion</strong> and imports up <strong>32.9%</strong> to <strong>USD 26.0 billion</strong>, shifting the EAC to a <strong>USD 0.3 billion</strong> trade surplus (from a USD 945.3 million deficit in Q2 2025). Continent-wide, AfDB's <em>2025 Trade Finance Report</em> (AM2026) notes intra-African trade accounted for <strong>34%</strong> of bank-intermediated trade over 2020&ndash;2024 (up 89% from 2011&ndash;2019).</li>
+        <li><strong>Commercial Implications:</strong> EAC trade expansion supports regional export demand, whereas high import bills and trade-finance frictions require careful FX and working-capital management.</li>
+      </ul>
+    </section>
+
+    <!-- Section 7 -->
+    <section id="sec-07" class="research-section">
+      <span class="section-num">Section 07</span>
+      <h2>Agriculture, Commodities &amp; Food Markets</h2>
+      <p>Agricultural supply, commodity prices, and global energy/fertilizer shocks directly shape food inflation and export performance in East Africa and Kenya.</p>
+      <ul>
+        <li><strong>Global Oil, Fertilizer &amp; Food Price Assumptions:</strong> The IMF <em>Regional Economic Outlook Update: Sub-Saharan Africa, October 2026</em> reports that the October 2026 <em>World Economic Outlook</em> baseline (assuming a gradual reopening of the Strait of Hormuz) projects average crude oil prices at <strong>$96 per barrel</strong> in 2026 and <strong>$87 per barrel</strong> in 2027, and projects <strong>fertilizer prices to rise 26% in 2026</strong> over 2025 due to refining and Hormuz transit disruptions. It also notes the FAO Food Price Index in August 2026 was about <strong>6%</strong> above its February 2026 level (though roughly <strong>17%</strong> below its March 2022 peak).</li>
+        <li><strong>Kenya Agricultural Output &amp; Export Volumes:</strong> In Q2 2026, KNBS reports Agriculture, Forestry and Fishing growing <strong>3.5%</strong> year-on-year (following <strong>4.9%</strong> in Q1 2026), with tea production rising <strong>11.1%</strong> year-on-year from 146.3 thousand metric tonnes (MT) in Q2 2025 to <strong>162.6 thousand MT</strong> in Q2 2026. Q2 2026 export volumes rose year-on-year for coffee (from 20,041.8 MT to <strong>22,046.4 MT</strong>, up <strong>10.0%</strong>), vegetables (from 13,326.8 MT to <strong>16,025.9 MT</strong>), and cut flowers (from 32,953.9 MT to <strong>33,105.8 MT</strong>). Monthly KNBS <em>Leading Economic Indicators</em> for July 2026 record coffee auction volume at <strong>2.6 thousand MT</strong>, tea auction volume at <strong>30.3 thousand MT</strong> (down from 46.5 thousand MT in June), sugar cane deliveries at <strong>1,013.1 thousand MT</strong>, and retail prices at <strong>KSh 61.0/kg</strong> for maize and <strong>KSh 143.2/kg</strong> for beans.</li>
+        <li><strong>Commercial Implications:</strong> Higher fertilizer and freight costs weigh on farm economics and export margins, increasing the value of quality grading, post-harvest efficiency, and diversified export channels.</li>
+      </ul>
+    </section>
+
+    <!-- Section 8 -->
+    <section id="sec-08" class="research-section">
+      <span class="section-num">Section 08</span>
+      <h2>Industry, Manufacturing &amp; Services</h2>
+      <p>Services anchor output in Kenya, while manufacturing, construction, energy, and transport show mixed quarterly and monthly trajectories across 2026.</p>
+      <ul>
+        <li><strong>Quarterly Sectoral Growth (Q1 &amp; Q2 2026):</strong> According to KNBS's <em>Quarterly Gross Domestic Product Reports</em>, Q2 2026 year-on-year growth was led by Electricity and Water Supply (<strong>7.7%</strong>), Accommodation and Food Service Activities (<strong>7.4%</strong>), Information and Communication (<strong>7.2%</strong>), Financial and Insurance (<strong>6.1%</strong>), Construction (<strong>6.0%</strong>), and Transportation and Storage (<strong>4.4%</strong>), alongside Agriculture, Forestry and Fishing (<strong>3.5%</strong>). In Q1 2026, Manufacturing expanded <strong>4.4%</strong> year-on-year (versus <strong>2.8%</strong> in Q1 2025), alongside Accommodation and Food Service (<strong>14.7%</strong>), Mining and Quarrying (<strong>9.1%</strong>), Construction (<strong>6.6%</strong>), Financial and Insurance (<strong>6.3%</strong>), and Information and Communication (<strong>5.0%</strong>).</li>
+        <li><strong>Monthly Industrial, Energy, Transport &amp; Tourism Indicators:</strong> KNBS <em>Leading Economic Indicators</em> for July and August 2026 show cement production at <strong>1,028.7 thousand MT</strong> in July and <strong>1,054.6 thousand MT</strong> in August 2026, sugar output at <strong>91.0 thousand MT</strong> in July and <strong>83.6 thousand MT</strong> in August 2026, and vehicle assembly at <strong>1,863</strong> units in July and <strong>1,747</strong> units in August 2026. Geothermal power accounted for <strong>45%</strong> of electricity generation in July 2026 (<strong>45.4%</strong> or <strong>566.4 million kWh</strong> of <strong>1,248.2 million kWh</strong> local generation in August 2026). Port of Mombasa cargo handled <strong>4.23 million MT</strong> in July 2026 and <strong>3.69 million MT</strong> in August 2026, and JKIA embarked <strong>319,416</strong> passengers in July 2026. Secondary reporting of KNBS 2026 tourism statistics cites <strong>2,550,641</strong> provisional international visitor arrivals in 2025 (<strong>+6.2%</strong> vs. 2024), <strong>1,228,344</strong> provisional arrivals in January&ndash;June 2026 (<strong>+7.6%</strong> YoY), and <strong>KSh 501.3 billion</strong> provisional tourism earnings in 2025 <span class="badge badge-secondary">Secondary source only</span>.</li>
+        <li><strong>Commercial Implications:</strong> Hospitality, ICT, financial services, and regional logistics show firm activity, whereas energy- and input-intensive manufacturers face cost pressures.</li>
+      </ul>
+    </section>
+
+    <!-- Section 9 -->
+    <section id="sec-09" class="research-section">
+      <span class="section-num">Section 09</span>
+      <h2>Employment, Consumption &amp; Domestic Demand</h2>
+      <p>Household consumption, mobile money usage, and diaspora remittances support domestic demand in Kenya, while labor markets remain predominantly informal.</p>
+      <ul>
+        <li><strong>Employment &amp; Consumption:</strong> KNBS's <em>Economic Survey 2026</em> reports informal employment at <strong>18.1 million</strong> workers (<strong>83.8%</strong> of total employment), modern-sector formal employment at <strong>3.315 million</strong> (<strong>+3.1%</strong> YoY in 2025), and real private consumption growth of <strong>4.7%</strong> in 2025.</li>
+        <li><strong>Mobile Money &amp; Remittances:</strong> KNBS <em>Leading Economic Indicators</em> for July and August 2026 report mobile money transactions at <strong>221.1 million</strong> worth <strong>KSh 728.7 billion</strong> in July 2026 and <strong>227.4 million</strong> worth <strong>KSh 761.1 billion</strong> in August 2026 (with <strong>95.3 million</strong> registered mobile money accounts in August 2026). On remittances, CBK's <em>Weekly Bulletin</em> (November 13, 2026) reports cumulative 12-month remittance inflows through October 2026 at <strong>USD 5,023 million</strong>, down <strong>1.1%</strong> from <strong>USD 5,082 million</strong> in the prior 12-month period <span class="badge badge-primary">Primary</span>; monthly October 2026 (<strong>USD 430.5 million</strong>, -1.9% YoY) and ten-month January&ndash;October 2026 (<strong>USD 4,199.4 million</strong>) figures appear in secondary reporting <span class="badge badge-secondary">Secondary source only</span>.</li>
+        <li><strong>Commercial Implications:</strong> Digital payment infrastructure underpins retail and B2B transactions, while food and fuel price pressures constrain discretionary spending.</li>
+      </ul>
+    </section>
+
+    <!-- Section 10 -->
+    <section id="sec-10" class="research-section">
+      <span class="section-num">Section 10</span>
+      <h2>Business Environment, Competitiveness &amp; Market Risks</h2>
+      <p>Commercial operations across Africa and East Africa in late 2026 face external supply/energy shocks, debt-service constraints, climate variability, and domestic policy/electoral considerations.</p>
+      <ul>
+        <li><strong>External, Fiscal &amp; Climate Risks:</strong> IMF's October 2026 SSA update highlights Middle East conflict and Strait of Hormuz transit disruptions raising crude oil, diesel, and fertilizer costs, alongside interest costs absorbing roughly <strong>12%</strong> of government revenue (median across SSA in 2025&ndash;27 estimates) and recurring climate risks (droughts, erratic rainfall, flooding).</li>
+        <li><strong>Equity Market &amp; Regulatory Developments (Kenya):</strong> Secondary reporting in late 2026 notes strong equity market performance (including the NSE 20 Share Index reaching <strong>4,182.15</strong> on November 16, 2026) and operationalization of Virtual Asset Service Provider (VASP) regulations <span class="badge badge-secondary">Secondary source only</span>. Direct primary CMA/NSE/VASP regulatory release verification remains open. Fiscal consolidation, public debt dynamics, and political/policy conditions ahead of Kenya's 2027 general elections also warrant close monitoring.</li>
+        <li><strong>Commercial Implications:</strong> Stress-testing supply chains for freight/energy spikes, enforcing counterparty credit discipline, and maintaining liquidity buffers remain essential.</li>
+      </ul>
+    </section>
+
+    <!-- Section 11 -->
+    <section id="sec-11" class="research-section">
+      <span class="section-num">Section 11</span>
+      <h2>Economic Policy, Reforms &amp; Regional Integration</h2>
+      <p>Policy priorities across Africa and East Africa center on price and currency stability, domestic revenue and public financial management, and regional trade integration.</p>
+      <ul>
+        <li><strong>Monetary &amp; Credit Conditions:</strong> CBK's decision to hold the CBR at <strong>8.75%</strong> on December 9, 2026 aims to keep inflation anchored while supporting credit expansion (private-sector credit stood at <strong>KSh 5,344.1 billion</strong> in June 2026, up <strong>10.3%</strong> year-on-year, per KNBS Q2 2026 GDP reporting). Institutions emphasize targeted, budget-backed support over broad energy subsidies, alongside domestic resource mobilization and private/blended investment.</li>
+        <li><strong>Regional Trade Integration:</strong> Total EAC trade rose <strong>37.0%</strong> year-on-year to <strong>USD 52.3 billion</strong> in Q2 2026, reflecting active regional trade flows alongside ongoing EAC and AfCFTA efforts to reduce non-tariff barriers.</li>
+        <li><strong>Commercial Implications:</strong> Businesses trading regionally should align compliance and origin documentation with EAC/AfCFTA rules while tracking tax and regulatory changes.</li>
+      </ul>
+    </section>
+
+    <!-- Section 12 -->
+    <section id="sec-12" class="research-section">
+      <span class="section-num">Section 12</span>
+      <h2>Market Opportunities, Constraints &amp; Research Outlook</h2>
+      <p>East Africa and broader African markets offer medium-term commercial opportunities in agro-processing, services, logistics, energy/digital systems, and regional trade, balanced by financing, cost, climate, and data constraints.</p>
+      <ul>
+        <li><strong>Opportunities &amp; Constraints:</strong> Value-added agribusiness and export commodities, regional logistics and tourism, and digital/financial services present clear commercial demand, while borrowing costs, trade-finance/FX frictions, energy/freight expenses, climate shocks, and cross-country statistical differences remain key constraints.</li>
+        <li><strong>AFI Research Outlook:</strong> Subsequent AFI <em>01 / Markets</em> cycles will incorporate full-year 2026 official releases as Q3&ndash;Q4 2026 and annual data become available, monitor 2027 monetary/fiscal developments, and expand primary verification of regional country series.</li>
+      </ul>
+
+      <div class="method-note">
+        <strong>Primary Institutional Sources Referenced:</strong>
+        <ol class="sources-list">
+          <li>AfDB &mdash; <a href="https://www.afdb.org/en/documents/africas-macroeconomic-performance-outlook-november-98553" target="_blank" rel="noopener noreferrer"><em>Africa's Macroeconomic Performance and Outlook &mdash; November 2026</em></a> (13 Nov 2026)</li>
+          <li>AfDB &mdash; <a href="https://www.afdb.org/en/documents/east-africa-economic-outlook-2026" target="_blank" rel="noopener noreferrer"><em>East Africa Economic Outlook 2026</em></a> (28 Jul 2026)</li>
+          <li>IMF &mdash; <a href="https://www.imf.org/en/publications/reo/ssa/issues/2026/10/15/regional-economic-outlook-for-sub-saharan-africa-october-2026" target="_blank" rel="noopener noreferrer"><em>Regional Economic Outlook Update: Sub-Saharan Africa, October 2026</em></a> (15 Oct 2026)</li>
+          <li>World Bank &mdash; <a href="https://documents1.worldbank.org/curated/en/099805410062611671/pdf/IDU-ac03aaec-e1b5-475b-91a1-75b45ef3c5d9.pdf" target="_blank" rel="noopener noreferrer"><em>Building AI-Readiness: Africa Economic Update (October 2026)</em></a> (6 Oct 2026)</li>
+          <li>EAC Secretariat &mdash; <a href="https://www.eac.int/press-releases/3593-eac-trade-reaches-usd-52-3-billion-as-exports-drive-surplus-in-q2-2026" target="_blank" rel="noopener noreferrer"><em>EAC Trade Reaches USD 52.3 Billion as Exports Drive Surplus in Q2 2026</em></a> (16 Sep 2026)</li>
+          <li>NISR &mdash; <a href="https://statistics.gov.rw/sites/default/files/documents/2026-11/CONSUMER%20PRICE%20INDEX%20%28CPI%29%20-%20%20OCTOBER%202026.pdf" target="_blank" rel="noopener noreferrer"><em>Consumer Price Index (CPI) &mdash; October 2026</em></a> (10 Nov 2026)</li>
+          <li>KNBS &mdash; <a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer"><em>Economic Survey 2026</em></a> (Apr 2026) &bull; <a href="https://www.knbs.or.ke/wp-content/uploads/2026/10/Kenya-Quarterly-Gross-Domestic-Product-Second-Quarter-2026.pdf" target="_blank" rel="noopener noreferrer"><em>Q2 2026 GDP Report</em></a> (Sep 2026) &bull; <a href="https://www.knbs.or.ke/wp-content/uploads/2026/11/Kenya-Consumer-Price-Indices-and-Inflation-Rates-November-2026.pdf" target="_blank" rel="noopener noreferrer"><em>November 2026 CPI Report</em></a> (30 Nov 2026)</li>
+          <li>KNBS &mdash; <a href="https://www.knbs.or.ke/kenya-leading-economic-indicators-july-2026-dashboard/" target="_blank" rel="noopener noreferrer"><em>LEI July 2026</em></a> &amp; <a href="https://www.knbs.or.ke/kenya-leading-economic-indicators-august-2026-dashboard/" target="_blank" rel="noopener noreferrer"><em>LEI August 2026</em></a></li>
+          <li>The National Treasury (Kenya) &mdash; <a href="https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/JUNE%202026%20Monthly%20Bulletin%20Financial%20statement%20version_0.pdf" target="_blank" rel="noopener noreferrer"><em>June 2026 Public Debt Bulletin (Financial Statement)</em></a> &amp; <a href="https://www.treasury.go.ke/sites/default/files/Debt%20Monthly%20Bulletins/June%202026%20Monthly%20Bulletin.pdf" target="_blank" rel="noopener noreferrer"><em>Provisional Version</em></a></li>
+          <li>CBK &mdash; <a href="https://centralbank.go.ke/mpc-retains-the-cbr-at-8-75-percent/" target="_blank" rel="noopener noreferrer"><em>MPC Retains the CBR at 8.75%</em></a> (9 Dec 2026) &amp; <a href="https://centralbank.go.ke/wp-content/uploads/documents/72081958_Weekly-CBK-Bulletin-November-20-2026.pdf" target="_blank" rel="noopener noreferrer"><em>Weekly Bulletin</em></a> (20 Nov 2026)</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Africa Forward Insights</h3>
+        <p>Independent African business intelligence and market research platform covering macroeconomic trends, regional integration, trade, investment, connectivity, tourism, and food systems.</p>
+      </div>
+      <div>
+        <h3>Research Areas</h3>
+        <ul class="footer-links">
+          <li><a href="../markets/">01 / Markets</a></li>
+          <li><a href="../investment/">02 / Investment</a></li>
+          <li><a href="../trade/">03 / Trade</a></li>
+          <li><a href="../connectivity/">04 / Connectivity</a></li>
+          <li><a href="../tourism/">05 / Tourism</a></li>
+          <li><a href="../oneplate/">06 / Food Systems</a></li>
+          <li><a href="../training/">07 / Training</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Africa Forward Insights (AFI). Research for informational purposes only; does not constitute financial advice, investment services, brokerage, government representation, or commercial guarantees.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-toggle-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('is-open', !expanded);
+      });
+    })();
+  </script>
+</body>
+</html>
