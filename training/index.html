@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081827">
+  <meta name="description" content="Training &amp; Professional Development at Africa Forward Insights (AFI) — exploring learning themes connected to African markets, trade, investment, logistics, and regional economic development.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Training &amp; Professional Development | Africa Forward Insights">
+  <meta property="og:description" content="AFI explores practical learning themes connected to African markets, trade, investment, logistics, entrepreneurship and regional economic development.">
+  <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg">
+  <title>Training &amp; Professional Development | Africa Forward Insights</title>
+  <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg">
+  <style>
+    :root {
+      --navy: #081827;
+      --navy-2: #0d2235;
+      --navy-3: #122d43;
+      --green: #0f2f28;
+      --green-2: #163d34;
+      --gold: #d6ad62;
+      --gold-light: #efd39a;
+      --ink: #172838;
+      --muted: #5d6e7e;
+      --paper: #f4f6f7;
+      --white: #ffffff;
+      --line: rgba(255,255,255,.13);
+      --shadow: 0 22px 60px rgba(3,17,29,.16);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--gold);
+      color: #101e2a;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--gold), #f2dfb5 48%, var(--gold)); }
+
+    header {
+      position: absolute;
+      inset: 4px 0 auto;
+      z-index: 20;
+      color: var(--white);
+    }
+    .nav {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 220px; flex-shrink: 0; }
+    .brand-logo {
+      width: 58px; height: 58px; flex: 0 0 58px; display: block;
+      object-fit: cover; object-position: top center; border-radius: 50%;
+      border: 1px solid rgba(214,173,98,.8); background: #fff;
+    }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #d4dce3; }
+    .nav-links a { transition: color .2s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a.is-active,
+    .nav-links a[aria-current="page"] {
+      color: var(--gold-light);
+      font-weight: 700;
+      border-bottom: 1px solid rgba(239,211,154,.85);
+      padding-bottom: 2px;
+    }
+    .nav-links a.mobile-nav-connect { display: none; }
+    .nav-cta {
+      border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
+      padding: 11px 16px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
+      text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-cta:hover { background: var(--gold); color: #101e2a; }
+    .menu-toggle {
+      display: none; background: none; color: white; border: 1px solid var(--line);
+      padding: 9px 12px; border-radius: 4px; font-size: 20px; cursor: pointer; line-height: 1;
+    }
+
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(5,19,32,.97) 0%, rgba(7,25,42,.90) 55%, rgba(12,37,43,.68) 100%),
+        radial-gradient(circle at 80% 35%, rgba(214,173,98,.18), transparent 28%),
+        linear-gradient(135deg, #102c43 0%, #081827 56%, #0f2f28 100%);
+      padding: 152px 0 76px;
+    }
+    .page-hero-inner { max-width: 780px; position: relative; z-index: 1; }
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 11px; color: #b4c2ce; margin-bottom: 20px;
+    }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--gold-light);
+      font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+      font-size: clamp(38px, 5.4vw, 64px); line-height: 1.08; letter-spacing: -.03em;
+      margin: 18px 0 18px; color: var(--white);
+    }
+    .hero-subtitle {
+      font-family: Georgia, serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 400;
+      color: var(--gold-light);
+      margin: 0 0 16px;
+      line-height: 1.35;
+    }
+    .hero-lead {
+      color: #c9d3dc;
+      font-size: 16px;
+      line-height: 1.78;
+      margin: 0 0 24px;
+      max-width: 700px;
+    }
+    .status-banner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(15,47,40,.72);
+      border: 1px solid rgba(214,173,98,.42);
+      color: #e3ece8;
+      font-size: 12px;
+    }
+    .status-banner strong { color: var(--gold-light); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
+
+    section { padding: 88px 0; }
+    .section-kicker { color: #8c6932; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title {
+      font-family: Georgia, serif; font-size: clamp(30px, 3.8vw, 44px);
+      line-height: 1.15; font-weight: 400; letter-spacing: -.025em; margin: 0 0 16px; color: #142a3d;
+    }
+    .section-lead { max-width: 720px; color: var(--muted); font-size: 15px; margin: 0; line-height: 1.72; }
+
+    .themes-sec { background: #ffffff; border-bottom: 1px solid #e6eaed; }
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+    .theme-card {
+      background: #fafbfc;
+      border: 1px solid #dfe6ea;
+      border-radius: 13px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .theme-num {
+      color: #8c6932;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .theme-card h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 1.3;
+      color: #142a3d;
+      margin: 0 0 10px;
+    }
+    .theme-card p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .scope-note-sec { background: #f4f6f7; }
+    .scope-box {
+      background: #ffffff;
+      border: 1px solid #dfe6ea;
+      border-left: 3px solid var(--navy);
+      border-radius: 12px;
+      padding: 28px 30px;
+      max-width: 840px;
+    }
+    .scope-box h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 23px;
+      color: #142a3d;
+      margin: 0 0 10px;
+    }
+    .scope-box p {
+      color: #2b3e4f;
+      font-size: 14px;
+      line-height: 1.72;
+      margin: 0 0 12px;
+    }
+    .scope-box p:last-child { margin-bottom: 0; }
+
+    .connect { padding: 0; background: var(--gold); }
+    .connect-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 56px 0; }
+    .connect .section-kicker { color: #4a3717; margin-bottom: 10px; }
+    .connect h2 { font-family: Georgia, serif; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 400; color: #132638; margin: 0 0 10px; max-width: 640px; }
+    .connect-sub { color: #2b3b49; font-size: 14px; margin: 0; max-width: 600px; line-height: 1.65; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 47px;
+      padding: 0 20px; border-radius: 3px; font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; transition: .2s ease; cursor: pointer;
+    }
+    .connect .btn { background: var(--navy); color: white; border: 1px solid var(--navy); }
+    .connect .btn:hover { background: #17334a; border-color: #17334a; }
+    .connect .btn-outline-dark { background: transparent; color: #132638; border: 1px solid rgba(19,38,56,.6); }
+    .connect .btn-outline-dark:hover { background: rgba(19,38,56,.09); }
+
+    footer { background: #06131f; color: white; padding: 60px 0 26px; }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 50px; padding-bottom: 44px; }
+    .footer-about p { max-width: 340px; color: #9eacb8; font-size: 13px; margin: 18px 0 0; line-height: 1.7; }
+    .footer-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; margin: 4px 0 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; color: #c1cbd3; font-size: 13px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px;
+      display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      color: #96a5b2; font-size: 10px; letter-spacing: .08em;
+    }
+    .footer-bottom strong { color: #d5dee5; font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .themes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 76px; }
+      .brand { min-width: 0; }
+      .brand-logo { width: 48px; height: 48px; flex-basis: 48px; }
+      .brand-name strong { font-size: 11px; }
+      .brand-name span { font-size: 8px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 20px;
+        background: #0a1c2c; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 14px;
+        box-shadow: 0 18px 32px rgba(0,0,0,.35);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; width: 100%; padding: 4px 0; white-space: normal; }
+      .nav-links.open a.mobile-nav-connect {
+        display: block; color: var(--gold-light); font-weight: 700;
+        padding-top: 8px; border-top: 1px solid var(--line);
+      }
+      .page-hero { padding: 124px 0 56px; }
+      section { padding: 64px 0; }
+      .themes-grid { grid-template-columns: 1fr; gap: 14px; }
+      .scope-box { padding: 22px; }
+      .connect-inner { display: block; padding: 44px 0; }
+      .contact-actions { margin-top: 20px; flex-direction: column; }
+      .contact-actions .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { display: block; line-height: 2; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../" aria-label="Africa Forward Insights home">
+        <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+        <div class="brand-name">
+          <strong>Africa Forward Insights</strong>
+          <span>Independent Perspectives</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../markets/">Markets</a>
+        <a href="../investment/">02 / Investment</a>
+        <a href="../trade/">Trade &amp; Logistics</a>
+        <a href="../tourism/">Tourism &amp; Destinations</a>
+        <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+        <a href="../connectivity/">Aviation &amp; Connectivity</a>
+        <a href="./" class="is-active" aria-current="page">Training</a>
+        <a href="#contact" class="mobile-nav-connect">Connect with AFI</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Connect with AFI</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="training-heading">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb">
+          <a href="../">Home</a>
+          <span>/</span>
+          <span>Training</span>
+        </div>
+        <div class="eyebrow">Africa Forward Insights</div>
+        <h1 id="training-heading">Training &amp; Professional Development</h1>
+        <p class="hero-subtitle">Building knowledge. Strengthening capabilities.</p>
+        <p class="hero-lead">AFI explores practical learning themes connected to African markets, trade, investment, logistics, entrepreneurship and regional economic development.</p>
+        <div class="status-banner" role="status">
+          <strong>Initiative Status</strong>
+          <span>Training &amp; professional learning initiative under development — no courses or accredited programmes currently open.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="themes-sec" aria-labelledby="themes-heading">
+      <div class="container">
+        <div class="section-kicker">Potential Learning Directions</div>
+        <h2 class="section-title" id="themes-heading">Thematic areas under exploration.</h2>
+        <p class="section-lead">The following areas reflect potential learning themes aligned with AFI's research focus across African markets; they are presented as exploratory topics rather than active courses or training programmes.</p>
+
+        <div class="themes-grid">
+          <article class="theme-card">
+            <div class="theme-num">01 — Thematic Area</div>
+            <h3>African Markets &amp; Business Intelligence</h3>
+            <p>Understanding market structures, economic indicators, operating conditions and regional dynamics across African economies.</p>
+          </article>
+
+          <article class="theme-card">
+            <div class="theme-num">02 — Thematic Area</div>
+            <h3>International Trade &amp; Export Readiness</h3>
+            <p>Exploring cross-border commerce, export market context, regulatory awareness and practical considerations for engaging in African trade.</p>
+          </article>
+
+          <article class="theme-card">
+            <div class="theme-num">03 — Thematic Area</div>
+            <h3>Trade Logistics &amp; Regional Connectivity</h3>
+            <p>Examining transport corridors, supply chains, ports, aviation links and infrastructure connections that shape regional exchange.</p>
+          </article>
+
+          <article class="theme-card">
+            <div class="theme-num">04 — Thematic Area</div>
+            <h3>Investment &amp; Business Development</h3>
+            <p>Looking at investment environments, enterprise growth, sector opportunities and practical factors behind sustainable commercial activity.</p>
+          </article>
+
+          <article class="theme-card">
+            <div class="theme-num">05 — Thematic Area</div>
+            <h3>Market Research &amp; Commercial Analysis</h3>
+            <p>Approaches to structured desk and market research, source verification, regional context and practical commercial assessment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scope-note-sec" aria-labelledby="scope-heading">
+      <div class="container">
+        <div class="scope-box">
+          <div class="section-kicker">Current Status &amp; Scope</div>
+          <h3 id="scope-heading">Under development with a measured, research-led approach.</h3>
+          <p>AFI's training and professional development direction is currently under development. AFI does not currently operate an accredited training institution, nor are courses, schedules, instructors or certifications published at this stage.</p>
+          <p>For inquiries regarding AFI's research work or future learning discussions, please contact Africa Forward Insights directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="connect" id="contact">
+      <div class="container connect-inner">
+        <div>
+          <div class="section-kicker">Engage &amp; Partner with AFI</div>
+          <h2>Building connections through insight and informed dialogue.</h2>
+          <p class="connect-sub">Reach out for general AFI enquiries, media and publications, commissioned research, or research dialogue for ONE PLATE — An AFI Initiative.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:africaforwardinsights@gmail.com?subject=AFI%20Training%20%26%20Learning%20Enquiry">General &amp; Research Enquiries</a>
+          <a class="btn btn-outline-dark" href="../">Return to Homepage</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="../">
+            <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+            <div class="brand-name">
+              <strong>Africa Forward Insights</strong>
+              <span>Independent Perspectives</span>
+            </div>
+          </a>
+          <p>Independent African business intelligence and insights — exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE — An AFI Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Explore</div>
+          <div class="footer-links">
+            <a href="../">Home</a>
+            <a href="../markets/">Markets</a>
+            <a href="../investment/">02 / Investment</a>
+            <a href="../trade/">Trade &amp; Logistics</a>
+            <a href="../tourism/">Tourism &amp; Destinations</a>
+            <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+            <a href="../connectivity/">Aviation &amp; Connectivity</a>
+            <a href="./">Training</a>
+            <a href="../#about">About AFI</a>
+            <a href="../#focus">Focus Areas</a>
+            <a href="../#services">Research Services</a>
+            <a href="../#insights">Insights &amp; Analysis</a>
+            <a href="../#newsroom">AFI Newsroom</a>
+            <a href="../#markets">African Market Monitor</a>
+            <a href="../#publications">Reports &amp; Publications</a>
+            <a href="../#regions">Geographic Perspective</a>
+            <a href="../#approach">Our Approach</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Contact &amp; Partnerships</div>
+          <div class="footer-links">
+            <a href="mailto:africaforwardinsights@gmail.com">General &amp; ONE PLATE: africaforwardinsights@gmail.com</a>
+            <a href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications: africaforwardinsights.media@gmail.com</a>
+            <a href="https://www.linkedin.com/company/africa-forward-insights/" target="_blank" rel="noopener noreferrer">AFI on LinkedIn ↗</a>
+            <a href="https://www.facebook.com/share/1EY2VehXNt/" target="_blank" rel="noopener noreferrer">AFI on Facebook ↗</a>
+            <a href="https://x.com/AFIInsights" target="_blank" rel="noopener noreferrer">AFI on X ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <strong>Africa Forward Insights.</strong> All rights reserved.</span>
+        <span>Independent insight. African perspective.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-goatcounter="https://africaforwardinsights.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function initNavigation() {
+      const menuToggle = document.getElementById('menuToggle');
+      const siteNav = document.getElementById('siteNav');
+      if (!menuToggle || !siteNav) return;
+
+      const setMenuState = open => {
+        siteNav.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = open ? '×' : '☰';
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = !siteNav.classList.contains('open');
+        setMenuState(isOpen);
+      });
+
+      siteNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+          setMenuState(false);
+          menuToggle.focus();
+        }
+      });
+
+      document.addEventListener('click', event => {
+        if (
+          siteNav.classList.contains('open') &&
+          !siteNav.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          setMenuState(false);
+        }
+      });
+    })();
+
+    (function setCopyrightYear() {
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        const current = new Date().getFullYear();
+        yearEl.textContent = String(current >= 2026 ? current : 2026);
+      }
+    })();
+  </script>
+</body>
+</html>
