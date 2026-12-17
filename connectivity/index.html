@@ -1,297 +1,755 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081827">
-  <meta name="description" content="04 / Connectivity — Aviation & Connectivity research package by Africa Forward Insights (AFI): air links, regional mobility, ports, rail, road corridors, East Africa and Kenya.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Aviation &amp; Connectivity (04 / Connectivity) | Africa Forward Insights">
-  <meta property="og:description" content="Air links, regional mobility and the networks that connect people, markets and commercial centres across Africa.">
-  <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081827" />
+  <meta name="description" content="04 / Connectivity — Aviation & Connectivity research package by Africa Forward Insights (AFI): air links, regional mobility, SAATM, East Africa, Kenya, and connectivity networks." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aviation &amp; Connectivity (04 / Connectivity) | Africa Forward Insights" />
+  <meta property="og:description" content="Air links, regional mobility and the networks that connect people, markets and commercial centres across Africa." />
+  <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg" />
   <title>Aviation &amp; Connectivity (04 / Connectivity) | Africa Forward Insights</title>
-  <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg">
+  <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg" />
   <style>
     :root {
-      --navy: #081827;
-      --navy-2: #0d2235;
-      --navy-3: #122d43;
-      --green: #0f2f28;
-      --green-2: #163d34;
-      --gold: #d6ad62;
-      --gold-light: #efd39a;
-      --ink: #172838;
-      --muted: #5d6e7e;
-      --paper: #f4f6f7;
-      --white: #ffffff;
-      --line: rgba(255,255,255,.13);
-      --border-light: #dce5e9;
-      --shadow: 0 22px 60px rgba(3,17,29,.14);
-      --radius: 20px;
+      --bg-navy: #081827;
+      --bg-navy-elevated: #0e2438;
+      --bg-surface: #f4f6f8;
+      --bg-card: #ffffff;
+      --text-primary: #10202e;
+      --text-secondary: #495b6b;
+      --text-on-dark: #f2f5f7;
+      --text-on-dark-muted: #b3c2cf;
+      --accent-gold: #c89d54;
+      --accent-gold-hover: #b48940;
+      --accent-gold-soft: rgba(200, 157, 84, 0.14);
+      --border-subtle: #dde4ea;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --shadow-card: 0 6px 24px rgba(8, 24, 39, 0.06);
+      --radius-card: 10px;
+      --radius-pill: 999px;
+      --container-max: 1180px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.7;
-      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-      border-radius: 3px;
+
+    img {
+      max-width: 100%;
+      display: block;
     }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
     .skip-link {
       position: fixed;
       left: -9999px;
-      top: 8px;
-      z-index: 100;
-      background: var(--gold);
-      color: #101e2a;
+      top: 10px;
+      z-index: 200;
+      background: var(--accent-gold);
+      color: #081827;
       padding: 10px 16px;
-      font-size: 12px;
+      border-radius: 4px;
       font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      border-radius: 3px;
+      font-size: 0.875rem;
     }
-    .skip-link:focus { left: 16px; }
-    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-    .topline { height: 4px; background: linear-gradient(90deg, var(--gold), #f2dfb5 48%, var(--gold)); }
 
-    header {
-      position: relative;
-      z-index: 20;
-      background: var(--navy);
-      color: var(--white);
+    .skip-link:focus {
+      left: 12px;
     }
-    .nav {
-      min-height: 88px;
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(8, 24, 39, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+    }
+
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
+      min-height: 70px;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 210px; flex-shrink: 0; }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .brand-logo {
-      width: 54px; height: 54px; flex: 0 0 54px; display: block;
-      object-fit: cover; object-position: top center; border-radius: 50%;
-      border: 1px solid rgba(214,173,98,.8); background: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent-gold);
+      flex-shrink: 0;
     }
-    .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
-    .brand-name strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-top: 4px; }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #d4dce3; }
-    .nav-links a { transition: color .2s ease; white-space: nowrap; }
-    .nav-links a:hover { color: var(--gold-light); }
-    .nav-links a.nav-connectivity {
-      color: var(--gold-light);
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
       font-weight: 700;
-      border-bottom: 1px solid rgba(239,211,154,.7);
-      padding-bottom: 2px;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      color: #ffffff;
     }
-    .nav-links a.nav-tourism {
-      color: #f4dca6;
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
       font-weight: 600;
-      border-bottom: 1px solid rgba(239,211,154,.55);
-      padding-bottom: 2px;
     }
-    .nav-links a.nav-oneplate {
-      color: var(--gold-light);
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .desktop-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.is-active,
+    .desktop-nav a[aria-current="page"] {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .desktop-nav a.is-active,
+    .desktop-nav a[aria-current="page"] {
+      color: var(--accent-gold);
       font-weight: 600;
-      border-bottom: 1px solid rgba(214,173,98,.45);
-      padding-bottom: 2px;
     }
-    .nav-cta {
-      border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
-      padding: 10px 15px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
-      text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
-      transition: background .2s ease, color .2s ease;
+
+    .desktop-nav a.nav-cta {
+      background: var(--accent-gold);
+      color: #081827;
+      font-weight: 700;
+      margin-left: 4px;
     }
-    .nav-cta:hover { background: var(--gold); color: #101e2a; }
+
+    .desktop-nav a.nav-cta:hover {
+      background: var(--accent-gold-hover);
+      color: #081827;
+    }
+
     .menu-toggle {
-      display: none; background: none; color: white; border: 1px solid var(--line);
-      padding: 8px 12px; border-radius: 4px; font-size: 20px; cursor: pointer; line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-navy-elevated);
+      color: #ffffff;
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
 
+    .menu-toggle:hover {
+      background: #153450;
+      border-color: var(--accent-gold);
+    }
+
+    /* Slide-out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 13, 22, 0.62);
+      z-index: 140;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 88vw);
+      background: var(--bg-navy);
+      color: var(--text-on-dark);
+      z-index: 150;
+      padding: 24px 20px 32px;
+      overflow-y: auto;
+      border-left: 1px solid var(--border-dark);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .drawer-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-nav a {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--text-on-dark-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a.is-active,
+    .drawer-nav a[aria-current="page"] {
+      background: rgba(200, 157, 84, 0.16);
+      color: #ffffff;
+    }
+
+    .drawer-nav a.is-active,
+    .drawer-nav a[aria-current="page"] {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border-dark);
+      margin: 12px 0;
+    }
+
+    /* Hero */
     .page-hero {
-      background:
-        linear-gradient(125deg, rgba(5,19,32,.97) 0%, rgba(13,34,53,.92) 55%, rgba(15,47,40,.88) 100%);
-      color: var(--white);
-      padding: 64px 0 58px;
-      border-bottom: 1px solid rgba(214,173,98,.28);
+      background: linear-gradient(135deg, #081827 0%, #0e273d 58%, #13324b 100%);
+      color: var(--text-on-dark);
+      padding: 56px 0 52px;
+      border-bottom: 3px solid var(--accent-gold);
     }
-    .eyebrow {
-      display: flex; align-items: center; gap: 12px; color: var(--gold-light);
-      font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
-    }
-    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif; font-weight: 400;
-      font-size: clamp(36px, 5.2vw, 62px); line-height: 1.1; letter-spacing: -.03em;
-      margin: 18px 0 16px; max-width: 860px;
-    }
-    h1 em { color: var(--gold-light); font-style: normal; }
-    .hero-desc {
-      color: #d0dce5; font-size: 16px; max-width: 760px; margin: 0 0 22px; line-height: 1.75;
-    }
-    .hero-meta-strip {
-      display: flex; flex-wrap: wrap; gap: 12px 24px;
-      font-size: 12px; color: #b9c8d4; margin-bottom: 24px;
-    }
-    .hero-meta-strip span strong { color: var(--gold-light); }
-    .toc-bar {
-      background: var(--white);
-      border-bottom: 1px solid var(--border-light);
-      padding: 14px 0;
-    }
-    .toc-list {
-      display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px;
-    }
-    .toc-list a {
-      padding: 5px 10px; border-radius: 6px; background: #eef3f6; color: var(--ink);
-      font-weight: 600; transition: background .2s ease, color .2s ease;
-    }
-    .toc-list a:hover { background: var(--navy); color: var(--gold-light); }
 
-    main { padding: 56px 0 76px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .page-hero h1 em {
+      font-style: normal;
+      color: var(--accent-gold);
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      max-width: 780px;
+      font-size: 1.08rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.88rem;
+      color: #dce6ef;
+    }
+
+    .hero-meta-strip span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .hero-meta-strip strong {
+      color: var(--accent-gold);
+    }
+
+    /* Main Content & Sticky Left TOC Layout */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      padding: 36px 0 72px;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 88px;
+    }
+
+    .toc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toc-heading {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 0.84rem;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      padding: 6px 9px;
+      border-radius: 6px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .sections-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
     .research-sec {
-      background: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 34px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 28px rgba(8,24,39,.04);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 88px;
     }
+
     .sec-kicker {
-      color: #8c6932; font-size: 10px; font-weight: 800;
-      letter-spacing: .2em; text-transform: uppercase; margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #966d28;
+      margin-bottom: 6px;
     }
+
     .research-sec h2 {
-      font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.2; color: #142a3d; margin: 0 0 14px;
+      margin: 0 0 16px;
+      font-size: clamp(1.42rem, 2.4vw, 1.82rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+      font-weight: 750;
     }
+
     .research-sec h3 {
-      font-family: Georgia, serif; font-weight: 400; font-size: 20px;
-      color: #142a3d; margin: 22px 0 8px;
+      margin: 24px 0 10px;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+      font-weight: 700;
     }
-    .research-sec p { margin: 0 0 14px; color: #26394a; font-size: 14px; }
-    .research-sec p:last-child { margin-bottom: 0; }
-    .research-sec ul, .research-sec ol {
-      margin: 0 0 16px; padding-left: 20px; color: #26394a; font-size: 14px;
+
+    .research-sec p {
+      margin: 0 0 14px;
+      color: var(--text-primary);
+      font-size: 0.98rem;
     }
-    .research-sec li + li { margin-top: 6px; }
+
+    .research-sec p:last-child {
+      margin-bottom: 0;
+    }
+
+    .research-sec ul,
+    .research-sec ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    .research-sec li {
+      margin-bottom: 8px;
+      font-size: 0.97rem;
+    }
 
     .callout-note {
-      background: #f4f7f9;
-      border-left: 3px solid var(--gold);
-      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
       padding: 14px 18px;
-      margin: 14px 0;
-      font-size: 13px;
-      color: #26394a;
+      background: #f8f6f0;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+      color: var(--text-primary);
     }
+
+    /* Tables */
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
-      margin-top: 16px;
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin: 12px 0 20px;
+      background: #ffffff;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
-      line-height: 1.5;
-      min-width: 860px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      min-width: 920px;
     }
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid #e4eaee;
-    }
-    th {
-      background: var(--navy);
-      color: var(--gold-light);
+
+    thead th {
+      background: var(--bg-navy);
+      color: #ffffff;
       font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 2px solid var(--accent-gold);
       white-space: nowrap;
     }
-    tr:nth-child(even) td { background: #fafbfc; }
 
-    footer { background: #06131f; color: white; padding: 52px 0 24px; }
-    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 44px; padding-bottom: 36px; }
-    .footer-about p { max-width: 340px; color: #9eacb8; font-size: 13px; margin: 16px 0 0; line-height: 1.7; }
-    .footer-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; margin: 4px 0 14px; }
-    .footer-links { display: flex; flex-direction: column; gap: 9px; color: #c1cbd3; font-size: 13px; }
-    .footer-links a:hover { color: var(--gold-light); }
+    tbody td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfd;
+    }
+
+    tbody tr:hover {
+      background: #f3f6f9;
+    }
+
+    tbody a {
+      color: #144d7a;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    tbody a:hover {
+      color: #0b2d48;
+    }
+
+    .crosswalk-list li {
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-navy);
+      color: var(--text-on-dark);
+      border-top: 3px solid var(--accent-gold);
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.2fr;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+
+    .footer-about p {
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-on-dark-muted);
+      max-width: 380px;
+    }
+
+    .footer-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px;
-      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      color: #96a5b2; font-size: 10px; letter-spacing: .08em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
     }
 
-    @media (max-width: 900px) {
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-    }
-    @media (max-width: 700px) {
-      .container { width: min(100% - 36px, 560px); }
-      .nav { min-height: 76px; position: relative; }
-      .brand-logo { width: 46px; height: 46px; flex-basis: 46px; }
-      .menu-toggle { display: block; }
-      .nav-cta { display: none; }
-      .nav-links {
-        display: none; position: absolute; top: 76px; left: -18px; right: -18px; padding: 18px 20px;
-        background: #0a1c2c; border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: flex-start; gap: 14px;
-        box-shadow: 0 18px 32px rgba(0,0,0,.35);
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 28px;
       }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; width: 100%; padding: 4px 0; white-space: normal; }
-      .research-sec { padding: 22px; }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 6px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .page-hero {
+        padding: 40px 0 38px;
+      }
+
+      .research-sec {
+        padding: 22px 18px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .brand-name {
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="topline"></div>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="../" aria-label="Africa Forward Insights home">
-        <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
-        <div class="brand-name">
-          <strong>Africa Forward Insights</strong>
-          <span>Independent Perspectives</span>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-block" href="../" aria-label="Africa Forward Insights home">
+        <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo" />
+        <div class="brand-text">
+          <span class="brand-name">Africa Forward Insights</span>
+          <span class="brand-sub">Aviation &amp; Connectivity</span>
         </div>
       </a>
-      <nav class="nav-links" id="siteNav" aria-label="Main navigation">
-        <a href="../#about">About</a>
-        <a href="../#focus">Focus Areas</a>
-        <a href="../connectivity/" class="nav-connectivity">Aviation &amp; Connectivity</a>
-        <a href="../tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
-        <a href="../#oneplate" class="nav-oneplate">ONE PLATE</a>
-        <a href="../#services">Research Services</a>
-        <a href="../#insights">Insights</a>
-        <a href="../#newsroom">Newsroom</a>
-        <a href="../#markets">Markets</a>
-        <a href="../#publications">Publications</a>
-        <a href="../#contact">Contact</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="../">Home</a>
+        <a href="../trade/">Trade &amp; Logistics</a>
+        <a href="../tourism/">Tourism &amp; Destinations</a>
+        <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+        <a href="../connectivity/" class="is-active" aria-current="page">Aviation &amp; Connectivity</a>
+        <a href="#section-01">Executive Summary</a>
+        <a href="#section-03">East Africa</a>
+        <a href="#section-12">Sources &amp; Matrix</a>
+        <a href="../#contact" class="nav-cta">Connect with AFI</a>
       </nav>
-      <a class="nav-cta" href="../#contact">Connect with AFI</a>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="drawerOpenBtn"
+        aria-label="Open navigation and section menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
     </div>
   </header>
 
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobileDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site and section navigation"
+    hidden
+  >
+    <div class="drawer-header">
+      <span class="drawer-title">Navigation &amp; Sections</span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Drawer navigation">
+      <a href="../">AFI Home</a>
+      <a href="../trade/">Trade &amp; Logistics</a>
+      <a href="../tourism/">Tourism &amp; Destinations</a>
+      <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+      <a href="../connectivity/" class="is-active" aria-current="page">Aviation &amp; Connectivity</a>
+      <a href="../#about">About AFI</a>
+      <a href="../#focus">Focus Areas</a>
+      <a href="../#services">Paid Research Services</a>
+      <a href="../#insights">AFI Insights</a>
+      <a href="../#markets">African Market Monitor</a>
+      <a href="../#publications">Reports &amp; Publications</a>
+      <a href="../#contact">Connect with AFI</a>
+      <div class="drawer-divider"></div>
+      <a href="#section-01">01. Executive Summary</a>
+      <a href="#section-02">02. Connectivity Overview &amp; Strategic Role</a>
+      <a href="#section-03">03. East Africa Aviation &amp; Connectivity</a>
+      <a href="#section-04">04. Kenya Aviation &amp; Connectivity</a>
+      <a href="#section-05">05. Airlines, Hubs &amp; Route Networks</a>
+      <a href="#section-06">06. Policy, Liberalization &amp; SAATM</a>
+      <a href="#section-07">07. Airport Infrastructure &amp; Modernization</a>
+      <a href="#section-08">08. Air Cargo, Trade &amp; Tourism Links</a>
+      <a href="#section-09">09. Costs, Constraints &amp; Bottlenecks</a>
+      <a href="#section-10">10. Digital, Maritime &amp; Multimodal Connectivity</a>
+      <a href="#section-11">11. Strategic Opportunities &amp; Outlook</a>
+      <a href="#section-12">12. Sources, Matrix, Crosswalk &amp; Gaps</a>
+    </nav>
+  </aside>
+
   <section class="page-hero">
     <div class="container">
-      <div class="eyebrow">04 / Connectivity — Research Package</div>
+      <div class="eyebrow">04 / Connectivity &mdash; Research Package</div>
       <h1>Aviation &amp; <em>Connectivity</em></h1>
-      <p class="hero-desc">Air links, regional mobility and the networks that connect people, markets and commercial centres across Africa.</p>
+      <p class="hero-desc">
+        Air links, regional mobility and the networks that connect people, markets and commercial centres across Africa.
+      </p>
       <div class="hero-meta-strip">
         <span><strong>Scope:</strong> Africa-Wide</span>
         <span><strong>Priority Region:</strong> East Africa</span>
@@ -301,462 +759,384 @@
     </div>
   </section>
 
-  <nav class="toc-bar" aria-label="Research sections">
-    <div class="container toc-list">
-      <a href="#sec-1">1. Executive Summary</a>
-      <a href="#sec-2">2. Aviation &amp; Air Connectivity</a>
-      <a href="#sec-3">3. Ports &amp; Maritime Networks</a>
-      <a href="#sec-4">4. Railways &amp; Freight Transport</a>
-      <a href="#sec-5">5. Roads &amp; Regional Corridors</a>
-      <a href="#sec-6">6. East African Connectivity</a>
-      <a href="#sec-7">7. Cross-Border Mobility &amp; Facilitation</a>
-      <a href="#sec-8">8. Urban Mobility &amp; Regional Cities</a>
-      <a href="#sec-9">9. Digital Connectivity &amp; Infrastructure</a>
-      <a href="#sec-10">10. Investment &amp; Infrastructure Finance</a>
-      <a href="#sec-11">11. Regional Integration &amp; Opportunities</a>
-      <a href="#sec-12">12. Sources, Matrix, Crosswalk &amp; Gaps</a>
-    </div>
-  </nav>
-
-  <main id="main-content" class="container">
-    <article class="research-sec" id="sec-1">
-      <div class="sec-kicker">Section 01</div>
-      <h2>Executive Summary</h2>
-      <p>Africa’s connectivity landscape functions as an interconnected economic system linking air transport, maritime gateways, railways, regional road corridors, urban centres, and digital infrastructure. The central structural challenge across the continent is turning individual physical assets into integrated, reliable multimodal networks rather than treating transport projects in isolation.</p>
-      <p>Air connectivity illustrates both structural under-provision and long-term commercial potential. On a <strong>2024 baseline</strong> (using UN World Population Prospects historical estimates through 2024 in IATA’s November 2026 analysis), Africa accounts for approximately <strong>18% of global population</strong> but only <strong>3% of global seat capacity</strong>, with average annual capacity of <strong>122 seats per 1,000 people</strong> (versus <strong>726</strong> globally) and <strong>0.98 flights per 1,000 people</strong> (versus <strong>4.6</strong> globally). In a three-country illustrative estimate from the Africa Finance Corporation (AFC) <em>State of Africa’s Infrastructure Report 2026</em>, aviation across Kenya, Ethiopia, and Rwanda generates a combined <strong>US$5.5 billion</strong> in GDP contribution and supports around <strong>one million jobs</strong>.</p>
-      <p>In East Africa, maritime and rail gateways are recording substantial volume expansion alongside persistent border and financing constraints. Combined container throughput at Kenya’s Mombasa and Lamu seaports reached <strong>1.97 million TEUs</strong> in January–October 2026 (up from <strong>1.76 million TEUs</strong> in January–October 2025, per a Kenya News Agency report citing KPA), while Kenya’s Standard Gauge Railway (SGR) carried <strong>7.332 million tonnes</strong> of freight in 2025 (KNBS <em>Economic Survey 2026</em>, April 2026). Concurrently, external concessional financing tightened materially: Official Development Assistance (ODA) fell by <strong>23.1% in 2025</strong> according to the AFC, underscoring the importance of domestic capital mobilization and rigorous project preparation.</p>
-    </article>
-
-    <article class="research-sec" id="sec-2">
-      <div class="sec-kicker">Section 02</div>
-      <h2>Aviation &amp; Air Connectivity</h2>
-      <p>Aviation provides Africa’s fastest layer of continental integration and underpins business travel, tourism, and high-value trade under the African Continental Free Trade Area (AfCFTA). Under the <strong>Single African Air Transport Market (SAATM)</strong>, <strong>38 countries</strong> are currently listed as subscribed to the SAATM solemn commitment on the African Civil Aviation Commission (AFCAC) registry.</p>
-      <p>SAATM aims to operationalize the Yamoussoukro Decision framework across participating states—covering liberalized traffic rights (1st through 5th freedoms), unrestricted capacity and frequency among eligible carriers, and air cargo liberalization—subject to national implementation, bilateral air service agreement alignment, and regulatory readiness. Formal subscription to the solemn commitment does not imply that full, uniform operational liberalization is automatically active across every participating state.</p>
-      <p>In its <em>August 2026 performance update</em> (released <strong>15 September 2026</strong>), the <strong>African Airlines Association (AFRAA)</strong>—which states that its membership represents <strong>over 85%</strong> of total international traffic carried by African airlines (an association membership representation claim, not an independently audited market-share statistic)—highlights two distinct policy developments:</p>
-      <ul>
-        <li><strong>West African flight-inspection harmonisation:</strong> AFRAA reports that West African states (referencing the eight WAEMU/UEMOA member states: Benin, Burkina Faso, Côte d’Ivoire, Guinea-Bissau, Mali, Niger, Senegal, and Togo) are advancing harmonized flight-inspection standards aimed at reducing regulatory duplication and compliance costs for multi-jurisdiction carriers. This represents a <strong>regulatory harmonisation initiative</strong> rather than a confirmed, fully operational pan-regional system across every participating jurisdiction.</li>
-        <li><strong>Kenya aviation spare-parts VAT policy discussion:</strong> In the same September 2026 update, AFRAA references a <strong>tax-policy discussion regarding aviation spare parts in Kenya</strong>—noting the industry rationale that tax relief can strengthen airline competitiveness and regional maintenance hub prospects. Any reference to KCAA support for an IATA request regarding a proposed 16.5% VAT on aviation spare parts reflects an <strong>industry request / regulator-supported policy concern</strong>, <em>not</em> an enacted statutory exemption. Final enacted Kenyan tax legislation confirming permanent VAT exemption status has <strong>not</strong> been verified in this research round; the legal status therefore remains marked as requiring confirmation.</li>
-      </ul>
-    </article>
-
-    <article class="research-sec" id="sec-3">
-      <div class="sec-kicker">Section 03</div>
-      <h2>Ports &amp; Maritime Networks</h2>
-      <p>Seaports serve as Africa’s primary maritime interfaces for external merchandise trade and hinterland supply chains. Throughput performance depends on berth capacity, cargo-handling equipment, customs dwell times, and rail/road evacuation links.</p>
-      <p>In Kenya, a <strong>Kenya News Agency</strong> report (<strong>23 November 2026</strong>) citing the <strong>Kenya Ports Authority (KPA)</strong> states that combined container traffic at <strong>Mombasa and Lamu seaports</strong> reached <strong>1.97 million TEUs</strong> during January–October 2026, compared with <strong>1.76 million TEUs</strong> in the corresponding 2025 period (+12.0%). Because this figure aggregates Mombasa and Lamu, it must not be cited as Mombasa’s standalone volume. Direct KPA statistical tables remain a primary-source verification priority.</p>
-      <p>In Tanzania, secondary trade reporting citing the <strong>Tanzania Ports Authority (TPA)</strong> reports that <strong>Dar es Salaam Port</strong> handled a record <strong>33.7 million tonnes</strong> of cargo in the <strong>2025/26 financial year</strong>. Because growth-rate calculations vary across secondary summaries and direct TPA or Bank of Tanzania primary documentation has not been obtained in this round, the growth percentage is <strong>not</strong> presented as conclusively verified. A previously cited <strong>54-million-tonne</strong> capacity/target figure remains <strong>removed</strong> pending direct official verification.</p>
-    </article>
-
-    <article class="research-sec" id="sec-4">
-      <div class="sec-kicker">Section 04</div>
-      <h2>Railways &amp; Freight Transport</h2>
-      <p>Railways offer high-capacity bulk haulage potential along key corridors when linked effectively to ports, inland container depots (ICDs), and road distribution. Across Africa, rail performance remains uneven due to legacy gauge differences, rolling-stock constraints, and transfer bottlenecks.</p>
-      <p>Kenya’s Standard Gauge Railway (SGR) provides a documented statistical benchmark in the <strong>KNBS <em>Economic Survey 2026</em></strong> (published <strong>April 2026</strong>, <strong>Table 13.7(b), PDF page 345</strong>):</p>
-      <ul>
-        <li><strong>Freight volume (2025):</strong> <strong>7.332 million tonnes</strong> (up <strong>12.3%</strong> year-on-year).</li>
-        <li><strong>Freight revenue (2025):</strong> <strong>KSh 16.638 billion</strong>.</li>
-        <li><strong>Passenger traffic (2025):</strong> approximately <strong>2.731 million</strong> passengers (up <strong>11.6%</strong> year-on-year).</li>
-        <li><strong>Passenger revenue (2025):</strong> <strong>KSh 4.794 billion</strong>.</li>
-        <li><strong>Combined SGR freight and passenger revenue (derived sum):</strong> <strong>KSh 21.432 billion</strong> (<code>16.638 + 4.794</code>), calculated from the two component revenue figures rather than cited as a separately reported headline figure.</li>
-      </ul>
-      <p>For aviation cargo context reported in the same publication (<strong>Table 13.12, PDF page 351</strong>), Kenya’s commercial air cargo totalled <strong>419,751.6 tonnes</strong> in 2025, comprising <strong>408,408.9 tonnes</strong> at Jomo Kenyatta International Airport (JKIA; ~97.3% share), <strong>6,207.9 tonnes</strong> at Moi International Airport (Mombasa), and <strong>5,134.8 tonnes</strong> at other airports (<code>408,408.9 + 6,207.9 + 5,134.8 = 419,751.6</code>).</p>
-    </article>
-
-    <article class="research-sec" id="sec-5">
-      <div class="sec-kicker">Section 05</div>
-      <h2>Roads &amp; Regional Corridors</h2>
-      <p>Road transport carries the majority of intra-regional freight and passenger movement across Africa. Physical road construction and rehabilitation must be paired with axle-load control, weighbridge efficiency, and sustainable maintenance funding to prevent premature pavement deterioration.</p>
-      <p>At the continental development-finance level, the <strong>African Development Bank (AfDB) <em>Annual Development Effectiveness Review 2026</em></strong> (press release dated <strong>28 May 2026</strong>) reports <strong>nearly 2,000 km of roads</strong> constructed or rehabilitated through Bank-supported operations, improving transport access for <strong>more than 8 million people</strong>.</p>
-      <p>Within the East African Community (EAC), regional road load control is governed by the <strong>EAC Vehicle Load Control Act, 2016</strong>. Under <strong>Sections 5 and 6</strong> and the <strong>Second and Third Schedules</strong>, maximum gross vehicle weight (GVW) on the Regional Trunk Road Network is capped at <strong>56 metric tonnes</strong> (maximum <strong>7 axles</strong>, subject to axle-spacing/bridge formula compliance). Under the <strong>Second Schedule</strong> (and associated enforcement guidance), permissible axle-load limits include:</p>
-      <ul>
-        <li>Single axle, 2 conventional tyres: <strong>8 tonnes</strong> (steering/single).</li>
-        <li>Single axle, 4 conventional tyres: <strong>10 tonnes</strong>.</li>
-        <li>Single axle, 2 super-single tyres: <strong>8.5 tonnes</strong>.</li>
-        <li>Tandem axle group: <strong>16 tonnes</strong> (super-single, 4 tyres) / <strong>18 tonnes</strong> (conventional, 8 tyres).</li>
-        <li>Tridem axle group: <strong>22.5 tonnes</strong> (super-single, 6 tyres) / <strong>24 tonnes</strong> (conventional, 12 tyres).</li>
-        <li>A <strong>5% tolerance</strong> applies strictly to permissible <strong>axle-load limits</strong> (Second Schedule, Note 1) to account for load-shift/weighing variance—not as authorization for intentional overloading. Vehicle dimensions (length, width, height) are set out in the <strong>Fourth Schedule</strong>.</li>
-      </ul>
-    </article>
-
-    <article class="research-sec" id="sec-6">
-      <div class="sec-kicker">Section 06</div>
-      <h2>East African Connectivity</h2>
-      <p>East Africa’s regional trade architecture centres on coastal-to-hinterland corridors linking Indian Ocean ports—primarily Mombasa (Kenya) and Dar es Salaam (Tanzania)—with landlocked markets including Uganda, Rwanda, Burundi, South Sudan, and parts of the eastern DRC.</p>
-      <p>According to the <strong>International Transport Forum (ITF/OECD)</strong> study <em>East Africa Freight Transport: Enhancing Regional Connectivity</em> (published <strong>28 August 2025</strong>), regional freight performance benefits from three strategic priorities:</p>
-      <ol>
-        <li>Taking a <strong>regional approach to addressing challenges in data and information sharing</strong> across corridor stakeholders.</li>
-        <li><strong>Bundling smaller, high-impact interventions</strong> (such as signalling upgrades and rehabilitation measures) along regional corridors to mobilise financing—recognising that smaller operational improvements often receive less funder attention than mega-projects.</li>
-        <li><strong>Reducing freight emissions through regional technical co-operation</strong>, including facilitating modal shift from road to rail where viable.</li>
-      </ol>
-      <div class="callout-note"><strong>Commercial reference note:</strong> Indicative trucking transit durations published by logistics operator <strong>Axtrago</strong> (such as Mombasa–Kampala and Mombasa–Rwanda corridor guides) provide planning approximations only; they are <strong>not</strong> official regional averages or independently verified performance statistics.</div>
-    </article>
-
-    <article class="research-sec" id="sec-7">
-      <div class="sec-kicker">Section 07</div>
-      <h2>Cross-Border Mobility &amp; Trade Facilitation</h2>
-      <p>Border clearance times, customs procedures, and non-tariff barriers frequently determine whether corridor transit is predictable or costly. One-Stop Border Posts (OSBPs), automated customs systems, and regional transit instruments aim to reduce stoppages between origin and destination.</p>
-      <p>On the Northern Corridor, the <strong>Northern Corridor Transit and Transport Coordination Authority (NCTTCA)</strong> performance dashboard reports a <strong>Malaba transit time in Kenya of 89.89 hours</strong> (2 December 2026 dashboard snapshot). Crucially, NCTTCA defines this specific indicator as the <strong>average time from issuance of the release order to issuance of the certificate of export at the border crossing</strong>—it is a targeted border-clearance milestone metric, <em>not</em> total end-to-end cargo transit time from port to final inland destination.</p>
-      <p>On passenger facilitation at Nairobi’s Jomo Kenyatta International Airport (JKIA), Kenyan authorities commissioned <strong>10 Automated Border Control (ABC) biometric e-gates</strong> (alongside 3D screening upgrades) on <strong>16 December 2026</strong>. Launch reporting indicates that the <strong>initial pilot phase targets eligible Kenyan citizens</strong> with biometric registration rather than providing immediate unrestricted access to all arriving international passengers.</p>
-    </article>
-
-    <article class="research-sec" id="sec-8">
-      <div class="sec-kicker">Section 08</div>
-      <h2>Urban Mobility &amp; Regional Cities</h2>
-      <p><strong>Analytical observation:</strong> Major African urban agglomerations—including Nairobi, Addis Ababa, Kigali, Dar es Salaam, Lagos, and Kinshasa—serve as the nodes where regional transport corridors meet domestic consumer and industrial markets. Where high-capacity public transport and dedicated freight access lanes lag urban growth, congestion at port-city interfaces and inland container depots raises last-mile logistics costs and reduces commuter productivity.</p>
-      <p><strong>Research gap:</strong> Standardized, comparable multi-city datasets on average commuter travel times, public transport modal shares, and urban freight dwell times across African capitals are <strong>not</strong> verified in this package and remain a priority research gap.</p>
-    </article>
-
-    <article class="research-sec" id="sec-9">
-      <div class="sec-kicker">Section 09</div>
-      <h2>Digital Connectivity &amp; Infrastructure</h2>
-      <p><strong>Analytical observation:</strong> Digital connectivity—spanning fibre-optic backbones, electronic customs single windows, digital freight platforms, and automated corridor tracking systems—supports transport coordination by reducing manual paperwork, enabling pre-arrival customs clearance, and improving cargo visibility across checkpoints.</p>
-      <p>Direct empirical metrics tying specific fibre-optic rollout lengths to corridor delay reductions in East Africa, as well as exact page-level citations from the AFC 2026 report linking digital public infrastructure or mobile money specifically to transport asset financing, remain to be verified directly in primary reports.</p>
-    </article>
-
-    <article class="research-sec" id="sec-10">
-      <div class="sec-kicker">Section 10</div>
-      <h2>Connectivity Investment &amp; Infrastructure Finance</h2>
-      <p>Infrastructure financing in Africa faces a structural shift toward domestic capital mobilization alongside multilateral support. According to the <strong>AFC <em>State of Africa’s Infrastructure Report 2026</em></strong>, <strong>ODA fell by 23.1% in 2025</strong> (the largest contraction on record), while <strong>estimated African capital pools exceed US$4 trillion</strong>, including <strong>over US$1 trillion</strong> in pension and life insurance assets. Crucially, estimated available capital pools are <strong>not</strong> synonymous with committed, approved, mobilised, or disbursed infrastructure financing; shallow domestic debt markets and conservative asset-allocation rules constrain long-term deployment.</p>
-      <p>The <strong>AfDB <em>Annual Development Effectiveness Review 2026</em></strong> (28 May 2026) reports <strong>US$10.9 billion in approvals for new operations in 2025</strong>, following a record <strong>US$11.5 billion in 2024</strong>. Financial <strong>approvals</strong> represent operational authorizations and must be distinguished from <strong>disbursements</strong> (actual funds released against project milestones) and <strong>completed operational infrastructure</strong>.</p>
-    </article>
-
-    <article class="research-sec" id="sec-11">
-      <div class="sec-kicker">Section 11</div>
-      <h2>Regional Integration &amp; Commercial Opportunities</h2>
-      <p><strong>Analytical observation:</strong> Under the AfCFTA and regional economic communities, tariff reductions translate into commercial trade only when physical transport networks, SAATM air links, and border facilitation operate reliably. Lowering friction across air cargo, port-to-rail evacuation, and OSBPs widens addressable markets for regional manufacturers, agro-processors, tourism operators, and logistics service providers. Capturing these opportunities depends on asset maintenance, regulatory predictability, and distinguishing bankable projects from unverified announcements.</p>
-    </article>
-
-    <article class="research-sec" id="sec-12">
-      <div class="sec-kicker">Section 12</div>
-      <h2>Sources, Methodology &amp; Research Gaps</h2>
-      <p>This research package relies on primary institutional publications, statutory texts, official corridor dashboards, and clearly labelled secondary or commercial references where primary datasets were not directly accessible during verification. Every material claim is indexed below in the Source Verification Matrix, mapped in the Claim-to-Source Crosswalk, and logged in the Research Gaps register.</p>
-
-      <h3>Source Verification Matrix</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Claim Supported</th>
-              <th>Sec.</th>
-              <th>Coverage</th>
-              <th>Source Title &amp; Institution</th>
-              <th>URL</th>
-              <th>Pub. Date</th>
-              <th>Page / Table / Indicator</th>
-              <th>Period &amp; Unit</th>
-              <th>Type &amp; Status</th>
-              <th>Limitations</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Africa ~18% pop. vs. 3% seat capacity; 122 vs. 726 seats/1,000; 0.98 vs. 4.6 flights/1,000</td>
-              <td>1</td>
-              <td>Africa &amp; Global</td>
-              <td><em>Africa's Air Connectivity Remains Far Below its Potential</em> — IATA</td>
-              <td><a href="https://www.iata.org/en/iata-repository/publications/economic-reports/africas-air-connectivity-remains-far-below-its-potential/" target="_blank" rel="noopener noreferrer">IATA Report ↗</a></td>
-              <td>27 Nov 2026</td>
-              <td>Chart of the Week &amp; report metrics</td>
-              <td>2024 baseline; % &amp; per 1,000 pop.</td>
-              <td>Primary; Verified (2024 baseline)</td>
-              <td>2024 baseline; not 2026 actuals.</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>38 countries subscribed to SAATM solemn commitment</td>
-              <td>2</td>
-              <td>Africa (38 states)</td>
-              <td><em>SAATM States</em> — AFCAC</td>
-              <td><a href="https://www.afcac.org/saatm_states/" target="_blank" rel="noopener noreferrer">AFCAC Registry ↗</a></td>
-              <td>2026 listing</td>
-              <td>Subscribed states count (38)</td>
-              <td>Current; State count</td>
-              <td>Primary; Verified</td>
-              <td>Commitment ≠ full operational liberalization.</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>AFRAA membership represents &gt;85% of international traffic carried by African airlines</td>
-              <td>2</td>
-              <td>Africa-wide</td>
-              <td><em>African airlines' performance updates by AFRAA, August 2026</em> — AFRAA</td>
-              <td><a href="https://www.afraa.org/african-airlines-performance-updates-by-afraa-august-2026/" target="_blank" rel="noopener noreferrer">AFRAA Update ↗</a></td>
-              <td>15 Sep 2026</td>
-              <td><em>About AFRAA</em> section</td>
-              <td>Aug–Sep 2026; % share</td>
-              <td>Primary; Qualified membership claim</td>
-              <td>Membership representation claim, not audited market share.</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>West African states advancing harmonized flight-inspection standards (8 WAEMU states)</td>
-              <td>2</td>
-              <td>West Africa (8 WAEMU states)</td>
-              <td><em>African airlines' performance updates by AFRAA, August 2026</em> — AFRAA</td>
-              <td><a href="https://www.afraa.org/african-airlines-performance-updates-by-afraa-august-2026/" target="_blank" rel="noopener noreferrer">AFRAA Update ↗</a></td>
-              <td>15 Sep 2026</td>
-              <td>West Africa flight-inspection note &amp; fn. [1]</td>
-              <td>Aug–Sep 2026; Policy status</td>
-              <td>Primary; Verified policy initiative</td>
-              <td>Harmonization progress; not confirmed full regional rollout.</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Kenya aviation spare-parts VAT tax-policy discussion</td>
-              <td>2</td>
-              <td>Kenya</td>
-              <td><em>African airlines' performance updates by AFRAA, August 2026</em> — AFRAA</td>
-              <td><a href="https://www.afraa.org/african-airlines-performance-updates-by-afraa-august-2026/" target="_blank" rel="noopener noreferrer">AFRAA Update ↗</a></td>
-              <td>15 Sep 2026</td>
-              <td>Kenya aviation spares/parts note</td>
-              <td>Aug–Sep 2026; Policy status</td>
-              <td>Primary; Qualified (unconfirmed law)</td>
-              <td>Industry policy discussion; final enacted tax law unverified.</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Combined aviation GDP US$5.5B &amp; ~1M jobs across Kenya, Ethiopia &amp; Rwanda</td>
-              <td>1</td>
-              <td>KE, ET, RW</td>
-              <td><em>State of Africa's Infrastructure Report 2026</em> — AFC</td>
-              <td><a href="https://www.africafc.org/our-impact/our-publications/state-of-africas-infrastructure-report-2026" target="_blank" rel="noopener noreferrer">AFC 2026 ↗</a></td>
-              <td>Sep 2026</td>
-              <td>Aviation / transport findings</td>
-              <td>2026 report; US$B &amp; jobs</td>
-              <td>Primary; Verified with scope caveat</td>
-              <td>Combined 3-country estimate; not country-disaggregated.</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>ODA fell 23.1% in 2025; African capital pools &gt;US$4T (&gt;US$1T pension/life)</td>
-              <td>1, 10</td>
-              <td>Africa-wide</td>
-              <td><em>State of Africa's Infrastructure Report 2026</em> — AFC</td>
-              <td><a href="https://www.africafc.org/our-impact/our-publications/state-of-africas-infrastructure-report-2026" target="_blank" rel="noopener noreferrer">AFC 2026 ↗</a></td>
-              <td>Sep 2026</td>
-              <td>Executive summary &amp; capital pools</td>
-              <td>2025 / 2026; % &amp; US$T</td>
-              <td>Primary; Verified with caveat</td>
-              <td>Estimated pools ≠ committed or disbursed finance.</td>
-            </tr>
-            <tr>
-              <td>8</td>
-              <td>Mombasa &amp; Lamu combined container throughput: 1.97M TEUs (Jan–Oct 2026) vs. 1.76M TEUs (Jan–Oct 2025), +12.0%</td>
-              <td>1, 3</td>
-              <td>Kenya (Mombasa &amp; Lamu)</td>
-              <td><em>Mombasa, Lamu Seaports Sustain Strong Growth...</em> — KNA citing KPA</td>
-              <td><a href="https://www.kenyanews.go.ke/mombasa-lamu-seaports-sustain-strong-growth-driven-by-major-infrastructure-investments/" target="_blank" rel="noopener noreferrer">KNA Report ↗</a></td>
-              <td>23 Nov 2026</td>
-              <td>KPA container throughput report</td>
-              <td>Jan–Oct 2026 vs. 2025; M TEUs &amp; %</td>
-              <td>Secondary (KNA citing KPA); Verified</td>
-              <td>Combined Mombasa + Lamu total; direct KPA table pending.</td>
-            </tr>
-            <tr>
-              <td>9</td>
-              <td>Dar es Salaam Port handled 33.7M tonnes in FY 2025/26</td>
-              <td>3</td>
-              <td>Tanzania</td>
-              <td><em>Dar es Salaam Cuts Vessel Times...</em> — Global Trade Magazine (TPA)</td>
-              <td><a href="https://www.globaltrademag.com/dar-es-salaam-cuts-vessel-times-as-tanzania-expands-its-role-in-african-trade/" target="_blank" rel="noopener noreferrer">GTM Report ↗</a></td>
-              <td>3 Oct 2026</td>
-              <td>TPA cargo throughput report</td>
-              <td>FY 2025/26; Million tonnes</td>
-              <td>Secondary; Partially verified</td>
-              <td>Direct TPA/BoT source pending; growth % &amp; 54M target omitted.</td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>SGR 2025: 7.332M t freight (+12.3%), KSh 16.638B freight rev., ~2.731M pax (+11.6%), KSh 4.794B pax rev. (derived KSh 21.432B)</td>
-              <td>1, 4</td>
-              <td>Kenya</td>
-              <td><em>Economic Survey 2026</em> — KNBS</td>
-              <td><a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS PDF ↗</a></td>
-              <td>Apr 2026</td>
-              <td>Table 13.7(b), PDF p. 345</td>
-              <td>2025; M t, KSh B, M pax, %</td>
-              <td>Primary; Verified (combined derived)</td>
-              <td>Published Apr 2026; H1 2026 4.1M t claim excluded.</td>
-            </tr>
-            <tr>
-              <td>11</td>
-              <td>Air cargo 2025: JKIA 408,408.9 t; Moi 6,207.9 t; Other 5,134.8 t; Total 419,751.6 t</td>
-              <td>4</td>
-              <td>Kenya</td>
-              <td><em>Economic Survey 2026</em> — KNBS</td>
-              <td><a href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS PDF ↗</a></td>
-              <td>Apr 2026</td>
-              <td>Table 13.12, PDF p. 351</td>
-              <td>2025; Tonnes</td>
-              <td>Primary; Verified (sum checked)</td>
-              <td>408,408.9 + 6,207.9 + 5,134.8 = 419,751.6 exact.</td>
-            </tr>
-            <tr>
-              <td>12</td>
-              <td>AfDB approvals: US$10.9B (2025) vs. US$11.5B (2024); ~2,000 km roads, &gt;8M people access</td>
-              <td>5, 10</td>
-              <td>Africa-wide</td>
-              <td><em>AfDB launches ADER 2026</em> — AfDB</td>
-              <td><a href="https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-launches-annual-development-effectiveness-review-2026-mobilising-africas-development-financing-scale-93752" target="_blank" rel="noopener noreferrer">AfDB Release ↗</a></td>
-              <td>28 May 2026</td>
-              <td>ADER 2026 key results</td>
-              <td>2024–2025; US$B, km, people</td>
-              <td>Primary; Verified</td>
-              <td>Approvals ≠ disbursements.</td>
-            </tr>
-            <tr>
-              <td>13</td>
-              <td>EAC RTRN limits: 56 t max GVW (max 7 axles, bridge formula), axle limits, 5% tolerance</td>
-              <td>5</td>
-              <td>EAC</td>
-              <td><em>EAC Vehicle Load Control Act, 2016</em> — EAC</td>
-              <td><a href="https://www.eac.int/documents?controller=download&amp;file=41013d05-7ea3-4f71-914e-bef5ac6b3c59&amp;name=EAC+Vehicle+Load+Control+Act+2016.pdf&amp;task=download.file" target="_blank" rel="noopener noreferrer">EAC Act PDF ↗</a></td>
-              <td>2016</td>
-              <td>Ss. 5–6; Schedules 2, 3 &amp; 4</td>
-              <td>Statutory; Tonnes &amp; %</td>
-              <td>Primary statutory text; Verified</td>
-              <td>5% tolerance applies to axle limits (Schedule 2, Note 1).</td>
-            </tr>
-            <tr>
-              <td>14</td>
-              <td>East Africa freight priorities: regional data sharing, bundling smaller interventions, emissions reduction</td>
-              <td>6</td>
-              <td>East Africa</td>
-              <td><em>East Africa Freight Transport: Enhancing Regional Connectivity</em> — ITF/OECD</td>
-              <td><a href="https://www.itf-oecd.org/east-africa-freight-transport" target="_blank" rel="noopener noreferrer">ITF/OECD Study ↗</a></td>
-              <td>28 Aug 2025</td>
-              <td>Executive Summary / findings</td>
-              <td>2025; Policy findings</td>
-              <td>Primary; Verified</td>
-              <td>Policy recommendations rather than project traffic counts.</td>
-            </tr>
-            <tr>
-              <td>15</td>
-              <td>Malaba transit time in Kenya: 89.89 hrs (release order to certificate of export)</td>
-              <td>7</td>
-              <td>Kenya / Northern Corridor</td>
-              <td><em>Northern Corridor Performance Dashboard</em> — NCTTCA</td>
-              <td><a href="https://surveys.toolkit.ttcanc.org/api/v1/dashboard/print_dashboard" target="_blank" rel="noopener noreferrer">NCTTCA Dashboard ↗</a></td>
-              <td>Dec 2026 snapshot</td>
-              <td>Transit time in Kenya (Malaba)</td>
-              <td>Dec 2026 snapshot; Hours</td>
-              <td>Primary; Verified with definition</td>
-              <td>Border milestone only; not full end-to-end journey time.</td>
-            </tr>
-            <tr>
-              <td>16</td>
-              <td>10 biometric ABC e-gates &amp; 3D scanners launched at JKIA; pilot targets eligible Kenyan citizens</td>
-              <td>7</td>
-              <td>Kenya (JKIA)</td>
-              <td><em>Biometric e-gates launched at JKIA...</em> — The Star</td>
-              <td><a href="https://www.the-star.co.ke/news/2026-12-16-biometric-e-gates-launched-at-jkia-as-kenya-upgrades-border-security" target="_blank" rel="noopener noreferrer">The Star ↗</a></td>
-              <td>16 Dec 2026</td>
-              <td>Launch reporting</td>
-              <td>Dec 2026; 10 e-gates</td>
-              <td>Secondary; Verified launch report</td>
-              <td>Initial pilot targets eligible Kenyan citizens.</td>
-            </tr>
-            <tr>
-              <td>17</td>
-              <td>Indicative road trucking transit estimates (Mombasa–Kampala, Mombasa–Rwanda)</td>
-              <td>6</td>
-              <td>East Africa</td>
-              <td><em>East Africa Cross-Border Freight Corridors (2026)</em> — Axtrago</td>
-              <td><a href="https://axtrago.com/corridors/mombasa-to-rwanda/" target="_blank" rel="noopener noreferrer">Axtrago Guide ↗</a></td>
-              <td>2026</td>
-              <td>Commercial corridor guide</td>
-              <td>2026; Indicative days</td>
-              <td>Secondary; Commercial reference</td>
-              <td>Commercial estimates only; not official corridor averages.</td>
-            </tr>
-          </tbody>
-        </table>
+  <div class="container content-layout">
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-box">
+        <div class="toc-heading">Contents (12 Sections)</div>
+        <nav class="toc-list" aria-label="Jump to section">
+          <a href="#section-01">01. Executive Summary</a>
+          <a href="#section-02">02. Connectivity Overview &amp; Strategic Role</a>
+          <a href="#section-03">03. East Africa Aviation &amp; Connectivity</a>
+          <a href="#section-04">04. Kenya Aviation &amp; Connectivity</a>
+          <a href="#section-05">05. Airlines, Hubs &amp; Route Networks</a>
+          <a href="#section-06">06. Policy, Liberalization &amp; SAATM</a>
+          <a href="#section-07">07. Airport Infrastructure &amp; Modernization</a>
+          <a href="#section-08">08. Air Cargo, Trade &amp; Tourism Links</a>
+          <a href="#section-09">09. Costs, Constraints &amp; Bottlenecks</a>
+          <a href="#section-10">10. Digital, Maritime &amp; Multimodal Connectivity</a>
+          <a href="#section-11">11. Strategic Opportunities &amp; Outlook</a>
+          <a href="#section-12">12. Sources, Matrix, Crosswalk &amp; Gaps</a>
+        </nav>
       </div>
+    </aside>
 
-      <h3>Claim-to-Source Crosswalk</h3>
-      <ul>
-        <li><strong>Section 1:</strong> 2024 aviation metrics (Row 1, verified baseline); AFC 3-country GDP/jobs estimate (Row 6, qualified); Mombasa + Lamu TEUs (Row 8, qualified); SGR 2025 freight (Row 10, verified); ODA -23.1% (Row 7, verified).</li>
-        <li><strong>Section 2:</strong> 38 SAATM states (Row 2, verified commitment / qualified rollout); AFRAA &gt;85% claim (Row 3, qualified); West Africa flight inspection (Row 4, policy initiative); Kenya spare-parts VAT (Row 5, unconfirmed enacted law).</li>
-        <li><strong>Section 3:</strong> Mombasa + Lamu 1.97M TEUs (Row 8, qualified secondary); Dar es Salaam 33.7M tonnes FY 2025/26 (Row 9, qualified secondary; 54M target removed).</li>
-        <li><strong>Section 4:</strong> KNBS Table 13.7(b), p. 345 SGR metrics with derived sum KSh 21.432B (Row 10, verified); KNBS Table 13.12, p. 351 air cargo breakdown (Row 11, verified).</li>
-        <li><strong>Section 5:</strong> AfDB roads/beneficiaries (Row 12, verified); EAC Vehicle Load Control Act, 2016 load limits &amp; 5% axle tolerance (Row 13, verified statutory).</li>
-        <li><strong>Section 6:</strong> ITF/OECD Aug 2025 findings (Row 14, verified); Axtrago estimates (Row 17, commercial reference note).</li>
-        <li><strong>Section 7:</strong> NCTTCA Malaba 89.89 hrs (Row 15, verified border milestone); JKIA 10 e-gates pilot (Row 16, verified launch report).</li>
-        <li><strong>Sections 8–11:</strong> Analytical observations (Sections 8, 9, 11) and verified finance/capital pool figures (Rows 7 &amp; 12 in Section 10).</li>
-      </ul>
+    <main id="main-content" class="sections-column">
+      <article class="research-sec" id="section-01">
+        <div class="sec-kicker">Section 01</div>
+        <h2>Executive Summary</h2>
+        <p>
+          Aviation and wider transport connectivity determine how efficiently people, goods, capital, and ideas move across Africa's large geographic distances. While international passenger demand across Africa has rebounded strongly from pandemic lows—with UN Tourism reporting international tourist arrivals in Africa up <strong>12% in 2024</strong> (to roughly <strong>74 million</strong>) and a further <strong>8% in 2025</strong> (around <strong>81 million</strong> when applying 8% growth to ~74 million)—air transport development remains uneven across sub-regions and corridors.
+        </p>
+        <p>
+          Policy frameworks such as the Single African Air Transport Market (SAATM), which counts <strong>38 subscribed states</strong> on the African Civil Aviation Commission (AFCAC) registry, reflect continental ambition to open skies and improve intra-African connections. In practice, route networks, operating economics, airport capacity, and border facilitation govern day-to-day connectivity.
+        </p>
+        <p>
+          In East Africa and Kenya—our priority region and initial country case—Nairobi's Jomo Kenyatta International Airport (JKIA) and Mombasa's Moi International Airport (MIA) remain central gateways, alongside ongoing border and airport upgrades such as the launch of <strong>10 Automated Border Control (ABC) biometric e-gates</strong> and 3D screening at JKIA in December 2026.
+        </p>
+      </article>
 
-      <h3>Research Gaps &amp; Methodology</h3>
-      <p>Remaining items requiring primary verification before final sign-off include: (1) final enacted Kenyan legislation confirming statutory treatment of aviation spare parts; (2) direct KPA statistical tables separating Mombasa and Lamu TEU figures; (3) direct TPA/Bank of Tanzania documentation for Dar es Salaam Port; (4) standardized comparable urban transport modal-split datasets across African cities; and (5) exact page-level verification of AFC DPI/mobile money transport-financing linkages.</p>
-    </article>
-  </main>
+      <article class="research-sec" id="section-02">
+        <div class="sec-kicker">Section 02</div>
+        <h2>Connectivity Overview &amp; Strategic Role</h2>
+        <p>
+          Aviation links commercial centers, enables business travel and tourism, and supports high-value or time-sensitive cargo. Because many African economies are separated by long overland distances or challenging terrain, air transport often provides the fastest bridge between regional capitals and international markets.
+        </p>
+        <p>
+          At the same time, aviation operates alongside maritime ports, rail and road corridors, and digital networks. Strong connectivity lowers transaction costs, integrates regional value chains, and supports mobility across borders—provided commercial viability, safety oversight, and infrastructure readiness keep pace.
+        </p>
+      </article>
 
-  <footer>
+      <article class="research-sec" id="section-03">
+        <div class="sec-kicker">Section 03</div>
+        <h2>East Africa Aviation &amp; Connectivity</h2>
+        <p>
+          <strong>Analytical observation:</strong> East Africa functions as a key aviation and mobility crossroads linking the Horn of Africa, the Great Lakes, the Indian Ocean coast, and long-haul intercontinental routes. Regional hubs and secondary airports serve both intra-regional travelers and connecting traffic.
+        </p>
+        <p>
+          Cross-border connectivity in East Africa depends not only on scheduled flight frequencies, but also on bilateral traffic rights implementation, ground transport to and from airports, and harmonized passenger and cargo clearance procedures.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-04">
+        <div class="sec-kicker">Section 04</div>
+        <h2>Kenya Aviation &amp; Connectivity</h2>
+        <p>
+          Kenya is a pivotal aviation hub in East Africa, anchored by JKIA in Nairobi and MIA in Mombasa. According to the Kenya National Bureau of Statistics (KNBS) <em>Economic Survey 2025</em>, international visitor arrivals through JKIA and MIA rose from <strong>1,497,729 in 2023</strong> to <strong>1,719,595 in 2024</strong> (<strong>+14.8%</strong>), while international conferences held in Kenya increased from <strong>242 in 2023</strong> to <strong>296 in 2024</strong> (<strong>+22.3%</strong>).
+        </p>
+        <p>
+          On <strong>16 December 2026</strong>, Kenya launched <strong>10 Automated Border Control (ABC) biometric e-gates</strong> alongside 3D screening upgrades at JKIA, with initial pilot reporting indicating rollout for eligible Kenyan citizens as part of border modernization.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-05">
+        <div class="sec-kicker">Section 05</div>
+        <h2>Airlines, Hubs &amp; Route Networks</h2>
+        <p>
+          <strong>Analytical observation:</strong> Across Africa, hub-and-spoke networks connect regional cities to major continental hubs and intercontinental gateways. Where direct intra-African point-to-point flights are thin, passengers and cargo often connect via regional hubs or third-region transfer points, which can add travel time and cost.
+        </p>
+        <p>
+          Sustainable route expansion requires adequate fleet availability, yield management, regional demand depth, and bilateral/multilateral market access that allows carriers to build viable frequency and transfer waves.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-06">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Policy, Liberalization &amp; SAATM</h2>
+        <p>
+          The Single African Air Transport Market (SAATM), an African Union flagship initiative advancing the Yamoussoukro Decision on air transport liberalization, lists <strong>38 subscribed states</strong> on the AFCAC registry.
+        </p>
+        <p>
+          While subscription demonstrates broad continental alignment toward freer intra-African air services, translating commitments into everyday route and fare benefits depends on domestic regulatory alignment, fair competition rules, operationalizing traffic rights, and national implementation across individual states.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-07">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Airport Infrastructure &amp; Modernization</h2>
+        <p>
+          Modern airports require sufficient runway, terminal, apron, air-traffic, and cargo-handling capacity alongside efficient border and security screening. At JKIA, the December 2026 introduction of <strong>10 ABC biometric e-gates</strong> and 3D scanners illustrates targeted investment in passenger processing and security upgrades.
+        </p>
+        <p>
+          Comprehensive, verified multi-year capital expenditure figures and passenger/cargo throughput totals across Kenyan and African airports were not extracted in this research round and are noted as research gaps.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-08">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Air Cargo, Trade &amp; Tourism Links</h2>
+        <p>
+          Aviation connects directly to both trade and tourism. On the tourism side, UN Tourism's January 2026 <em>World Tourism Barometer</em> notes Africa's international arrivals up <strong>12% in 2024</strong> (~<strong>74 million</strong>) and <strong>8% in 2025</strong>, while KNBS <em>Economic Survey 2025</em> records <strong>1,719,595</strong> international visitor arrivals at JKIA and MIA in 2024.
+        </p>
+        <p>
+          <strong>Analytical observation:</strong> On the trade side, air cargo supports time-sensitive, high-value, and perishable shipments, complementing sea freight and overland corridors—though belly-hold capacity, cold-chain handling at origin/destination, and air cargo rates shape commercial feasibility. Specific air cargo tonnage or export value figures were not established in this package and remain a research gap.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-09">
+        <div class="sec-kicker">Section 09</div>
+        <h2>Costs, Constraints &amp; Bottlenecks</h2>
+        <p>
+          <strong>Analytical observation:</strong> Air connectivity across Africa faces recurring structural and cost pressures, including relatively high airfares on certain intra-African routes, fuel and operating cost sensitivity, taxes and airport/user charges, fleet and maintenance constraints, and regulatory or customs friction.
+        </p>
+        <p>
+          Without verified, comparable cost and yield series across markets, analysts should avoid attributing all fare differences to a single cause and instead examine commercial route economics, taxes/fees, and competition together.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-10">
+        <div class="sec-kicker">Section 10</div>
+        <h2>Digital, Maritime &amp; Multimodal Connectivity</h2>
+        <p>
+          <strong>Analytical observation:</strong> Aviation works best as part of a broader connectivity system alongside maritime ports, rail and road corridors, and digital telecommunications. Integrated logistics, customs coordination, and reliable digital infrastructure reduce border delays and link inland production areas to air and sea gateways.
+        </p>
+        <p>
+          Detailed empirical indicators on subsea/terrestrial broadband capacity, port throughput, and multimodal corridor transit times are outside the verified dataset retrieved here and are recorded in the research gaps.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-11">
+        <div class="sec-kicker">Section 11</div>
+        <h2>Strategic Opportunities &amp; Outlook</h2>
+        <p>
+          <strong>Analytical observation:</strong> As Africa's travel and commercial activity expands—supported by <strong>38 SAATM subscribed states</strong> on AFCAC's registry, UN Tourism's reported 2024 and 2025 arrival growth, and airport/border upgrades such as JKIA's biometric e-gates—opportunities center on stronger regional hub connections, smoother passenger and cargo facilitation, and better integration between air links, tourism, and trade corridors.
+        </p>
+        <p>
+          Sustained progress over the medium term will depend on practical implementation of liberalization commitments, airport and ground readiness, and disciplined commercial planning.
+        </p>
+      </article>
+
+      <article class="research-sec" id="section-12">
+        <div class="sec-kicker">Section 12</div>
+        <h2>Sources, Matrix, Crosswalk &amp; Gaps</h2>
+        <p>
+          This research package applies AFI's verification discipline across Africa, East Africa, and Kenya. Every factual claim is linked to a source entry below, mapped in the Claim-to-Source Crosswalk, and recorded in the Research Gaps register where primary figures or granular series remain to be verified.
+        </p>
+
+        <h3>Source Verification Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Claim Supported</th>
+                <th>Sec.</th>
+                <th>Coverage</th>
+                <th>Source Title &amp; Institution</th>
+                <th>URL</th>
+                <th>Pub. Date</th>
+                <th>Page / Table / Indicator</th>
+                <th>Period &amp; Unit</th>
+                <th>Type &amp; Status</th>
+                <th>Limitations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>38 states subscribed to SAATM solemn commitment</td>
+                <td>1, 6, 11</td>
+                <td>Africa (38 states)</td>
+                <td><em>Single African Air Transport Market (SAATM) States</em> — AFCAC</td>
+                <td><a href="https://www.afcac.org/en/saatm-states" target="_blank" rel="noopener noreferrer">AFCAC SAATM States</a></td>
+                <td>2026 listing</td>
+                <td>SAATM subscribed states registry (38)</td>
+                <td>Current listing; State count</td>
+                <td>Primary / Verified</td>
+                <td>Subscription reflects commitment; full operational implementation varies across states.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Africa international arrivals ~74M in 2024 (+12% vs. 2023, +7% vs. 2019) and +8% in 2025 (~81M derived)</td>
+                <td>1, 8, 11</td>
+                <td>Africa</td>
+                <td><em>World Tourism Barometer</em> (Jan 2026) — UN Tourism</td>
+                <td><a href="https://www.untourism.int/news/international-tourism-reaches-1-5-billion-arrivals-in-2025-as-growth-moderates-to-more-historical-levels" target="_blank" rel="noopener noreferrer">UN Tourism Barometer</a></td>
+                <td>Jan 2026</td>
+                <td>Regional performance — Africa</td>
+                <td>2024 &amp; 2025; % &amp; approx. arrivals</td>
+                <td>Primary / Verified</td>
+                <td>~74M and ~81M are derived from reported ~74M 2024 &amp; +8% 2025 growth; sub-regional splits vary.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Kenya arrivals at JKIA &amp; MIA: 1,719,595 (2024) vs. 1,497,729 (2023), +14.8%; international conferences 296 vs. 242 (+22.3%)</td>
+                <td>4, 8</td>
+                <td>Kenya (JKIA &amp; MIA)</td>
+                <td><em>Economic Survey 2025</em> — Kenya National Bureau of Statistics (KNBS)</td>
+                <td><a href="https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf" target="_blank" rel="noopener noreferrer">KNBS Economic Survey 2025 (PDF)</a></td>
+                <td>May 2025</td>
+                <td>Tourism — International visitor arrivals &amp; conferences</td>
+                <td>2023–2024; Visitors, count &amp; %</td>
+                <td>Primary / Verified</td>
+                <td>Covers JKIA &amp; MIA arrivals; 2026 Survey and air cargo/passenger totals not extracted here.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>10 biometric ABC e-gates &amp; 3D scanners launched at JKIA (initial pilot for eligible Kenyan citizens)</td>
+                <td>1, 4, 7, 11</td>
+                <td>Kenya (JKIA)</td>
+                <td><em>Biometric e-gates launched at JKIA as Kenya upgrades border security</em> — The Star</td>
+                <td><a href="https://www.the-star.co.ke/news/2026-12-16-biometric-e-gates-launched-at-jkia-as-kenya-upgrades-border-security" target="_blank" rel="noopener noreferrer">The Star Report (16 Dec 2026)</a></td>
+                <td>16 Dec 2026</td>
+                <td>JKIA ABC biometric e-gates launch report</td>
+                <td>Dec 2026; 10 e-gates</td>
+                <td>Secondary / Verified launch report</td>
+                <td>Press report on launch/pilot scope; long-term throughput/expansion data pending.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Claim-to-Source Crosswalk</h3>
+        <ul class="crosswalk-list">
+          <li><strong>Section 01 (Executive Summary):</strong> UN Tourism Jan 2026 Barometer (Row 2); AFCAC SAATM registry (Row 1); JKIA biometric e-gates launch report (Row 4).</li>
+          <li><strong>Section 02 (Connectivity Overview &amp; Strategic Role):</strong> Analytical framework on aviation and multimodal/digital connectivity roles.</li>
+          <li><strong>Section 03 (East Africa Aviation &amp; Connectivity):</strong> Analytical assessment of East African hub dynamics and cross-border facilitation.</li>
+          <li><strong>Section 04 (Kenya Aviation &amp; Connectivity):</strong> KNBS Economic Survey 2025 JKIA/MIA arrivals and conferences (Row 3); JKIA biometric e-gates report (Row 4).</li>
+          <li><strong>Section 05 (Airlines, Hubs &amp; Route Networks):</strong> Analytical commentary on African hub-and-spoke networks and route economics.</li>
+          <li><strong>Section 06 (Policy, Liberalization &amp; SAATM):</strong> AFCAC SAATM subscribed states registry (Row 1); implementation commentary is analytical.</li>
+          <li><strong>Section 07 (Airport Infrastructure &amp; Modernization):</strong> JKIA 10 ABC biometric e-gates report (Row 4); broader capex/throughput is a research gap.</li>
+          <li><strong>Section 08 (Air Cargo, Trade &amp; Tourism Links):</strong> UN Tourism Barometer (Row 2) and KNBS 2025 arrivals (Row 3); air cargo analysis is analytical / research gap.</li>
+          <li><strong>Section 09 (Costs, Constraints &amp; Bottlenecks):</strong> Analytical overview of airfare, operating, fee, and regulatory constraints.</li>
+          <li><strong>Section 10 (Digital, Maritime &amp; Multimodal Connectivity):</strong> Analytical overview of multimodal and digital linkages; empirical metrics are research gaps.</li>
+          <li><strong>Section 11 (Strategic Opportunities &amp; Outlook):</strong> Synthesizes Rows 1–4 within a medium-term analytical outlook.</li>
+        </ul>
+
+        <h3>Research Gaps &amp; Methodology</h3>
+        <p>
+          <strong>Methodology:</strong> This package synthesizes primary institutional records (AFCAC SAATM registry, UN Tourism January 2026 <em>World Tourism Barometer</em>, KNBS <em>Economic Survey 2025</em>) and verified launch reporting (The Star, 16 December 2026), distinguishing verified facts and formal commitments from analytical interpretation.
+        </p>
+        <p>
+          <strong>Documented Research Gaps:</strong> (1) Official total passenger and air-cargo tonnage/value statistics for JKIA, MIA, and African airports; (2) verified intra-African seat capacity, direct vs. connecting route share, and comparable airfare/tax cost series; (3) operational implementation metrics for SAATM subscribed states; and (4) verified digital/broadband and multimodal corridor performance benchmarks.
+        </p>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="brand" href="../">
-            <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
-            <div class="brand-name">
-              <strong>Africa Forward Insights</strong>
-              <span>Independent Perspectives</span>
+          <a class="brand-block" href="../">
+            <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo" />
+            <div class="brand-text">
+              <span class="brand-name">Africa Forward Insights</span>
+              <span class="brand-sub">Independent Perspectives</span>
             </div>
           </a>
-          <p>Independent African business intelligence and insights — exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE — An AFI Initiative.</p>
+          <p>
+            Independent African business intelligence and insights &mdash; exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE &mdash; An AFI Initiative.
+          </p>
         </div>
+
         <div>
           <div class="footer-heading">Explore</div>
           <div class="footer-links">
+            <a href="../">Home</a>
+            <a href="../trade/">Trade &amp; Logistics</a>
+            <a href="../tourism/">Tourism &amp; Destinations</a>
+            <a href="../oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+            <a href="../connectivity/">Aviation &amp; Connectivity</a>
             <a href="../#about">About AFI</a>
             <a href="../#focus">Focus Areas</a>
-            <a href="../connectivity/">Aviation &amp; Connectivity</a>
-            <a href="../tourism/">Tourism &amp; Destinations</a>
-            <a href="../oneplate/">ONE PLATE Research</a>
             <a href="../#services">Research Services</a>
+            <a href="../#insights">Insights &amp; Analysis</a>
+            <a href="../#markets">African Market Monitor</a>
             <a href="../#publications">Reports &amp; Publications</a>
-            <a href="../#contact">Contact &amp; Partnerships</a>
           </div>
         </div>
+
         <div>
           <div class="footer-heading">Contact &amp; Partnerships</div>
           <div class="footer-links">
             <a href="mailto:africaforwardinsights@gmail.com">General &amp; ONE PLATE: africaforwardinsights@gmail.com</a>
             <a href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications: africaforwardinsights.media@gmail.com</a>
+            <a href="https://www.linkedin.com/company/africa-forward-insights/" target="_blank" rel="noopener noreferrer">AFI on LinkedIn &#8599;</a>
+            <a href="https://www.facebook.com/share/1EY2VehXNt/" target="_blank" rel="noopener noreferrer">AFI on Facebook &#8599;</a>
+            <a href="https://x.com/AFIInsights" target="_blank" rel="noopener noreferrer">AFI on X &#8599;</a>
           </div>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© <span>2026</span> <strong>Africa Forward Insights.</strong> All rights reserved.</span>
+        <span>&copy; <span>2026</span> <strong>Africa Forward Insights.</strong> All rights reserved.</span>
         <span>Independent insight. African perspective.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    (function initSubpageNavigation() {
-      const menuToggle = document.getElementById('menuToggle');
-      const siteNav = document.getElementById('siteNav');
-      if (!menuToggle || !siteNav) return;
+    (function () {
+      const openBtn = document.getElementById("drawerOpenBtn");
+      const closeBtn = document.getElementById("drawerCloseBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
 
-      const setMenuState = open => {
-        siteNav.classList.toggle('open', open);
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        menuToggle.textContent = open ? '×' : '☰';
-      };
+      if (!openBtn || !closeBtn || !drawer || !backdrop) return;
 
-      menuToggle.addEventListener('click', () => setMenuState(!siteNav.classList.contains('open')));
-      siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuState(false)));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && siteNav.classList.contains('open')) {
-          setMenuState(false);
-          menuToggle.focus();
+      const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      let lastFocused = null;
+
+      function getFocusable() {
+        return Array.from(drawer.querySelectorAll(focusableSelector)).filter(
+          (el) => el.offsetParent !== null
+        );
+      }
+
+      function openDrawer() {
+        lastFocused = document.activeElement;
+        drawer.hidden = false;
+        backdrop.hidden = false;
+        requestAnimationFrame(() => {
+          drawer.classList.add("is-open");
+          backdrop.classList.add("is-open");
+        });
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        const items = getFocusable();
+        if (items.length) items[0].focus();
+      }
+
+      function closeDrawer(restoreFocus) {
+        drawer.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        window.setTimeout(() => {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }, 240);
+        if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
         }
+      }
+
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", () => closeDrawer(true));
+      backdrop.addEventListener("click", () => closeDrawer(false));
+
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => closeDrawer(false));
       });
-      document.addEventListener('click', event => {
-        if (siteNav.classList.contains('open') && !siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
-          setMenuState(false);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !drawer.hidden) {
+          event.preventDefault();
+          closeDrawer(true);
+          return;
+        }
+        if (event.key === "Tab" && !drawer.hidden) {
+          const items = getFocusable();
+          if (!items.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
     })();
