@@ -82,6 +82,12 @@
     .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #d4dce3; }
     .nav-links a { transition: color .2s ease; white-space: nowrap; }
     .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a.nav-investment {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
     .nav-links a.nav-trade {
       color: #f4dca6;
       font-weight: 600;
@@ -228,6 +234,16 @@
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .focus-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
+    .focus-card.investment-highlight {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
+      border-color: rgba(214, 173, 98, .62);
+      box-shadow: 0 14px 30px rgba(8,24,39,.16);
+    }
+    .focus-card.investment-highlight .card-number { color: var(--gold-light); }
+    .focus-card.investment-highlight h3 { color: var(--white); }
+    .focus-card.investment-highlight p { color: #d3e0ea; }
+    .focus-card.investment-highlight .focus-link { color: var(--gold-light); }
+    .focus-card.investment-highlight .focus-link:hover { color: #ffffff; }
     .focus-card.trade-highlight {
       background: linear-gradient(160deg, #102a40 0%, #163738 100%);
       border-color: rgba(214, 173, 98, .58);
@@ -645,6 +661,7 @@
       </a>
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="./" class="is-active" aria-current="page">Home</a>
+        <a href="investment/" class="nav-investment">02 / Investment</a>
         <a href="trade/" class="nav-trade">Trade &amp; Logistics</a>
         <a href="tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
         <a href="oneplate/" class="nav-oneplate">ONE PLATE / Food Systems &amp; Food Access</a>
@@ -722,10 +739,11 @@
             <h3>Markets &amp; Economic Trends</h3>
             <p>Developments in African economies, market dynamics, policy direction and the wider business environment.</p>
           </article>
-          <article class="focus-card">
+          <article class="focus-card investment-highlight">
             <div class="card-number">02 / Investment</div>
             <h3>Business &amp; Investment</h3>
             <p>Investment climates, enterprise growth, sector opportunities and the conditions that support sustainable business across Africa.</p>
+            <a class="focus-link" href="investment/">Read Investment Research ↗</a>
           </article>
           <article class="focus-card trade-highlight">
             <div class="card-number">03 / Trade</div>
@@ -1087,6 +1105,7 @@
           <div class="footer-heading">Explore</div>
           <div class="footer-links">
             <a href="./">Home</a>
+            <a href="investment/">02 / Investment</a>
             <a href="trade/">Trade &amp; Logistics</a>
             <a href="tourism/">Tourism &amp; Destinations</a>
             <a href="oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
