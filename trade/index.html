@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081827">
+  <meta name="description" content="03 / Trade — Trade & Logistics research package by Africa Forward Insights (AFI): African trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trade &amp; Logistics (03 / Trade) | Africa Forward Insights">
+  <meta property="og:description" content="African trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.">
+  <meta property="og:image" content="https://africaforwardinsights.github.io/africa-forward-insights/grok_1793732848049.jpg">
+  <title>Trade &amp; Logistics (03 / Trade) | Africa Forward Insights</title>
+  <link rel="icon" type="image/jpeg" href="../grok_1793732848049.jpg">
+  <style>
+    :root {
+      --navy: #081827;
+      --navy-2: #0d2235;
+      --navy-3: #122d43;
+      --green: #0f2f28;
+      --green-2: #163d34;
+      --gold: #d6ad62;
+      --gold-light: #efd39a;
+      --ink: #172838;
+      --muted: #5d6e7e;
+      --paper: #f4f6f7;
+      --white: #ffffff;
+      --line: rgba(255,255,255,.13);
+      --border-light: #dce5e9;
+      --shadow: 0 22px 60px rgba(3,17,29,.14);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--gold);
+      color: #101e2a;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--gold), #f2dfb5 48%, var(--gold)); }
+
+    header {
+      position: relative;
+      z-index: 20;
+      background: var(--navy);
+      color: var(--white);
+    }
+    .nav {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 210px; flex-shrink: 0; }
+    .brand-logo {
+      width: 54px; height: 54px; flex: 0 0 54px; display: block;
+      object-fit: cover; object-position: top center; border-radius: 50%;
+      border: 1px solid rgba(214,173,98,.8); background: #fff;
+    }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .brand-name span { color: #b9c5cf; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #d4dce3; }
+    .nav-links a { transition: color .2s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a.nav-trade,
+    .nav-links a.nav-tourism,
+    .nav-links a.nav-connectivity {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.45);
+      padding-bottom: 2px;
+    }
+    .nav-links a.nav-oneplate {
+      color: var(--gold-light);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(214,173,98,.45);
+      padding-bottom: 2px;
+    }
+    .nav-links a.is-active,
+    .nav-links a[aria-current="page"] {
+      color: var(--gold-light);
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+    .nav-cta {
+      border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
+      padding: 10px 15px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
+      text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-cta:hover { background: var(--gold); color: #101e2a; }
+    .menu-toggle {
+      display: none; background: none; color: white; border: 1px solid var(--line);
+      padding: 8px 12px; border-radius: 4px; font-size: 20px; cursor: pointer; line-height: 1;
+    }
+
+    .page-hero {
+      background:
+        linear-gradient(125deg, rgba(5,19,32,.97) 0%, rgba(13,34,53,.92) 55%, rgba(15,47,40,.90) 100%);
+      color: var(--white);
+      padding: 64px 0 58px;
+      border-bottom: 1px solid rgba(214,173,98,.28);
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--gold-light);
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+      font-size: clamp(36px, 5.2vw, 62px); line-height: 1.1; letter-spacing: -.03em;
+      margin: 18px 0 16px; max-width: 860px;
+    }
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-desc {
+      color: #d0dce5; font-size: 16px; max-width: 780px; margin: 0 0 22px; line-height: 1.75;
+    }
+    .hero-meta-strip {
+      display: flex; flex-wrap: wrap; gap: 12px 24px;
+      font-size: 12px; color: #b9c8d4;
+    }
+    .hero-meta-strip span strong { color: var(--gold-light); }
+
+    .toc-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 0;
+    }
+    .toc-list {
+      display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px;
+    }
+    .toc-list a {
+      padding: 5px 10px; border-radius: 6px; background: #eef3f6; color: var(--ink);
+      font-weight: 600; transition: background .2s ease, color .2s ease;
+    }
+    .toc-list a:hover { background: var(--navy); color: var(--gold-light); }
+
+    main { padding: 52px 0 76px; }
+    .research-sec {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 34px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(8,24,39,.04);
+    }
+    .sec-kicker {
+      color: #8c6932; font-size: 10px; font-weight: 800;
+      letter-spacing: .2em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .research-sec h2 {
+      font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2; color: #142a3d; margin: 0 0 14px;
+    }
+    .research-sec h3 {
+      font-family: Georgia, serif; font-weight: 400; font-size: 20px;
+      color: #142a3d; margin: 24px 0 10px;
+    }
+    .research-sec p { margin: 0 0 14px; color: #26394a; font-size: 14px; }
+    .research-sec p:last-child { margin-bottom: 0; }
+    .research-sec ul, .research-sec ol {
+      margin: 0 0 16px; padding-left: 20px; color: #26394a; font-size: 14px;
+    }
+    .research-sec li + li { margin-top: 8px; }
+    .research-sec a.ext-link {
+      color: #0f2f28; text-decoration: underline; text-decoration-color: rgba(214,173,98,.8);
+      text-underline-offset: 2px; word-break: break-word;
+    }
+    .research-sec a.ext-link:hover { color: #8c6932; }
+
+    .callout-note {
+      background: #f4f7f9;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 13px;
+      color: #26394a;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 6px;
+    }
+    .kpi-card {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 18px 20px;
+      border: 1px solid rgba(214,173,98,.32);
+    }
+    .kpi-label {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      color: #d0dde5;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 1.5;
+      min-width: 960px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #e4eaee;
+    }
+    th {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background: #fafbfc; }
+    td.url-cell { min-width: 210px; max-width: 280px; word-break: break-all; }
+
+    footer { background: #06131f; color: white; padding: 52px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 44px; padding-bottom: 36px; }
+    .footer-about p { max-width: 340px; color: #9eacb8; font-size: 13px; margin: 16px 0 0; line-height: 1.7; }
+    .footer-heading { color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; margin: 4px 0 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; color: #c1cbd3; font-size: 13px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      color: #96a5b2; font-size: 10px; letter-spacing: .08em;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 76px; position: relative; }
+      .brand-logo { width: 46px; height: 46px; flex-basis: 46px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 76px; left: -18px; right: -18px; padding: 18px 20px;
+        background: #0a1c2c; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 14px;
+        box-shadow: 0 18px 32px rgba(0,0,0,.35);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; width: 100%; padding: 4px 0; white-space: normal; }
+      .research-sec { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/africa-forward-insights/" aria-label="Africa Forward Insights home">
+        <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+        <div class="brand-name">
+          <strong>Africa Forward Insights</strong>
+          <span>Independent Perspectives</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+        <a href="/africa-forward-insights/">Home</a>
+        <a href="/africa-forward-insights/trade/" class="nav-trade is-active" aria-current="page">Trade &amp; Logistics</a>
+        <a href="/africa-forward-insights/tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
+        <a href="/africa-forward-insights/oneplate/" class="nav-oneplate">ONE PLATE / Food Systems &amp; Food Access</a>
+        <a href="/africa-forward-insights/connectivity/" class="nav-connectivity">Aviation &amp; Connectivity</a>
+      </nav>
+      <a class="nav-cta" href="/africa-forward-insights/#contact">Connect with AFI</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">03 / Trade — Research Package</div>
+      <h1>Trade &amp; <em>Logistics</em></h1>
+      <p class="hero-desc">African trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.</p>
+      <div class="hero-meta-strip">
+        <span><strong>Scope:</strong> Africa-Wide</span>
+        <span><strong>Priority Region:</strong> East Africa</span>
+        <span><strong>Initial Country Case:</strong> Kenya</span>
+        <span><strong>Editorial Basis:</strong> Independent &amp; Evidence-Verified</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc-bar" aria-label="Research sections">
+    <div class="container toc-list">
+      <a href="#sec-1">1. Executive Summary</a>
+      <a href="#sec-2">2. African Trade Landscape</a>
+      <a href="#sec-3">3. AfCFTA &amp; Integration</a>
+      <a href="#sec-4">4. East African Trade &amp; EAC</a>
+      <a href="#sec-5">5. Trade Corridors</a>
+      <a href="#sec-6">6. Ports &amp; Maritime</a>
+      <a href="#sec-7">7. Supply Chains</a>
+      <a href="#sec-8">8. Customs &amp; Borders</a>
+      <a href="#sec-9">9. Agricultural &amp; Food Trade</a>
+      <a href="#sec-10">10. Industrial &amp; Strategic Goods</a>
+      <a href="#sec-11">11. Investment &amp; Opportunities</a>
+      <a href="#sec-12">12. Sources, Matrix &amp; Gaps</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <article class="research-sec" id="sec-1">
+      <div class="sec-kicker">Section 01</div>
+      <h2>Executive Summary</h2>
+      <p>Africa’s trade and logistics landscape in 2025–2026 combines expanding formal trade architecture and higher maritime throughput with persistent deficits in intra-African trade share, border efficiency, and trade finance. According to the <strong>African Export-Import Bank (Afreximbank)</strong> <em>African Trade and Economic Outlook 2026</em> (March 2026), total African trade reached approximately <strong>US$1.4 trillion in 2025</strong>, with <strong>intra-African trade accounting for roughly 18%</strong> of total trade. Separately, the <strong>African Development Bank (AfDB)</strong> report <em>Trade Finance Supply in Africa: Post-COVID Trends and Emerging Opportunities</em> (the <strong>fifth edition</strong> of the AfDB Trade Finance Report, released <strong>28 May 2026</strong>) reports <strong>Africa’s 2024 merchandise trade value at US$1,354 billion</strong>, representing <strong>2.7% of global trade</strong>.</p>
+      <div class="kpi-grid" aria-label="Selected verified indicators">
+        <div class="kpi-card">
+          <div class="kpi-label">Africa Merchandise Trade (2024)</div>
+          <div class="kpi-value">US$1,354B</div>
+          <div class="kpi-sub">2.7% of global trade (AfDB 5th ed., May 2026). Distinct from 2025 total trade (~US$1.4T).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unmet Trade Finance (2024 est.)</div>
+          <div class="kpi-value">US$74–92B</div>
+          <div class="kpi-sub">Commercial banks intermediated 23% avg. of trade (2020–2024), not all-institution financing.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mombasa &amp; Lamu (Jan–Oct 2026)</div>
+          <div class="kpi-value">1.97M TEUs</div>
+          <div class="kpi-sub">Combined throughput (+12.0% YoY); secondary reporting citing KPA.</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>AfCFTA transition from legal ratification to selective tariff implementation:</strong> As of 2026, <strong>54 of 55 African Union member states</strong> have signed the Agreement Establishing the African Continental Free Trade Area (all except Eritrea), and <strong>50 have ratified</strong> it, while active gazetted tariff liberalization remains concentrated among <strong>25 countries</strong> trading on 90% of tariff lines (March 2026 dtic update; a separate December 2026 secondary update referenced 26 countries having gazetted tariff cuts).</li>
+        <li><strong>East African gateway expansion:</strong> Combined container throughput at Kenya’s <strong>Mombasa and Lamu seaports</strong> reached <strong>1.97 million TEUs</strong> in January–October 2026 (+12.0% year-on-year), with total cargo throughput rising <strong>7.5% to 40.08 million metric tonnes</strong> (Kenya News Agency citing KPA, November 2026; secondary reporting). In Tanzania, <strong>Dar es Salaam Port</strong> handled a reported record <strong>33.7 million metric tonnes</strong> in the <strong>2025/26 financial year</strong> following operational reforms and private terminal concessions (secondary reporting citing TPA, October 2026).</li>
+        <li><strong>Tightening commercial-bank trade finance intermediation:</strong> AfDB’s <em>Trade Finance Supply in Africa: Post-COVID Trends and Emerging Opportunities</em> estimates <strong>unmet trade finance demand in Africa at US$74–92 billion in 2024</strong>. Separately from that gap estimate, <strong>commercial banks intermediated an average of 23% of African trade during 2020–2024</strong>, compared with <strong>40% during 2011–2019</strong> (a commercial-bank intermediation measure, not the share financed by all institutions). <strong>Intra-African trade represented 34% of bank-intermediated trade during 2020–2024.</strong></li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-2">
+      <div class="sec-kicker">Section 02</div>
+      <h2>African Trade Landscape</h2>
+      <p>Africa’s merchandise trade remains heavily oriented toward external markets outside the continent, while intra-African trade demonstrates greater resilience in manufactured and semi-processed goods.</p>
+      <ul>
+        <li><strong>Total vs. Merchandise Trade:</strong> Total African trade reached approximately <strong>US$1.4 trillion in 2025</strong>, with intra-African trade representing roughly <strong>18%</strong> (Afreximbank, March 2026). On a merchandise-trade basis for <strong>2024</strong>, AfDB reports <strong>Africa’s 2024 merchandise trade value at US$1,354 billion</strong>, representing <strong>2.7% of global trade</strong> (<em>Trade Finance Supply in Africa: Post-COVID Trends and Emerging Opportunities</em>, 28 May 2026, p. 8). <em>This merchandise-trade figure is distinct from both Afreximbank’s 2025 total-trade estimate and AfDB’s 2024 trade finance gap estimate.</em></li>
+        <li><strong>FDI Context:</strong> Per <strong>UNCTAD’s <em>World Investment Report 2026 — Regional Trends: Africa</em></strong>, foreign direct investment (FDI) inflows to Africa declined from <strong>US$94 billion in 2024</strong> to <strong>US$70 billion in 2025</strong>, while <strong>East Africa</strong> recorded inflows of <strong>US$14.59 billion</strong> in 2025 (+12%), including <strong>US$3.20 billion</strong> in Kenya.</li>
+        <li><strong>Kenya Merchandise Trade:</strong> According to the <strong>KNBS <em>2026 Economic Survey — Popular Version</em></strong> (April 2026), Kenya’s <strong>2025</strong> merchandise trade balance recorded a deficit of <strong>KSh 1,375,688.0 million (KSh 1.38 trillion)</strong> in nominal Kenyan shillings. In <strong>January–September 2026</strong> (9-month cumulative provisional period), secondary reporting citing KNBS monthly data indicates imports reached <strong>KSh 2.56 trillion</strong> (+24.3% YoY) against exports of <strong>KSh 1.01 trillion</strong> (+19.8% YoY), widening the 9-month cumulative merchandise trade deficit by <strong>27.4% to KSh 1.55 trillion</strong>.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-3">
+      <div class="sec-kicker">Section 03</div>
+      <h2>AfCFTA &amp; Regional Trade Integration</h2>
+      <p>Evaluating the African Continental Free Trade Area requires strictly separating <strong>political signatures</strong>, <strong>legal ratifications</strong>, <strong>verified tariff offers</strong>, <strong>gazetted tariff schedules</strong>, <strong>Guided Trade Initiative (GTI) participation</strong>, and <strong>actual preferential trade flows</strong>. Not all AfCFTA signatories are actively trading under preferential tariffs.</p>
+      <ul>
+        <li><strong>Signatures and Ratifications:</strong> As of the March 2026 South African dtic update, <strong>54 of 55 African Union member states</strong> have signed the AfCFTA Agreement (all except Eritrea), and <strong>50 have ratified</strong> it.</li>
+        <li><strong>Tariff Offers and Active Preferential Trading:</strong> According to the South African Department of Trade, Industry and Competition (the dtic) <em>Update on the AfCFTA</em> newsletter (<strong>March 2026</strong>), <strong>48 tariff offers</strong> had been verified by the AfCFTA Secretariat, while <strong>25 countries</strong> had initiated active preferential trading covering 90% of tariff books. A separate <strong>December 2026</strong> secondary update referenced <strong>26 countries</strong> having gazetted tariff cuts; the March 2026 dtic source is not used to substantiate the later December 2026 figure.</li>
+        <li><strong>Guided Trade Initiative (GTI):</strong> Launched in October 2022 with <strong>8 pilot countries</strong> and expanded to <strong>35 participating countries</strong> (Afronomicslaw appraisal, January 2026), the GTI tests practical customs, rules of origin, and documentation procedures; participation in the initiative is distinct from full continent-wide preferential tariff implementation across all members.</li>
+        <li><strong>South Africa Preferential AfCFTA Trade Benchmark:</strong> Between <strong>January 2024 and December 2025</strong>, South Africa’s preferential AfCFTA exports totalled <strong>R2.3 billion</strong> and imports totalled <strong>R1.8 billion</strong> (South African Department of Trade, Industry and Competition, <em>Update on the AfCFTA</em> newsletter, March 2026).</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-4">
+      <div class="sec-kicker">Section 04</div>
+      <h2>East African Trade &amp; EAC</h2>
+      <p>Within the East African Community (EAC), regional trade operates through an established Customs Union framework alongside AfCFTA commitments.</p>
+      <ul>
+        <li><strong>REC Precedence:</strong> Where regional economic communities already maintain deeper customs integration, AfCFTA preferential tariffs do not replace existing REC customs arrangements between those partners.</li>
+        <li><strong>Regional Commercial Links &amp; Services Schedules:</strong> In East Africa, cross-border commerce connects coastal gateways and inland markets across the region. <strong>The five EAC partner states referenced in the cited AfCFTA services-schedule update</strong> (<strong>Burundi, Kenya, Rwanda, Uganda, and Tanzania</strong>) have gazetted their AfCFTA priority services schedules (the dtic, <em>Update on the AfCFTA</em> newsletter, March 2026).</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-5">
+      <div class="sec-kicker">Section 05</div>
+      <h2>Trade Corridors &amp; Logistics Networks</h2>
+      <p>East Africa’s inland economies rely on two principal multimodal corridors linking Indian Ocean seaports to landlocked and regional markets:</p>
+      <ul>
+        <li><strong>Northern Corridor:</strong> Connects the <strong>Port of Mombasa</strong> (and Lamu) through Kenya toward Uganda, Rwanda, Burundi, South Sudan, and the eastern DRC via road and rail (including Kenya’s Standard Gauge Railway). Performance is monitored by the <strong>Northern Corridor Transit and Transport Coordination Authority (NCTTCA)</strong>.</li>
+        <li><strong>Central Corridor:</strong> Connects the <strong>Port of Dar es Salaam</strong> through Tanzania toward Rwanda, Burundi, Uganda, Zambia, Malawi, and the eastern DRC.</li>
+        <li><strong>Corridor Friction:</strong> Realized corridor competitiveness depends on port dwell times, rail evacuation, axle-load compliance, border clearance efficiency, and logistics cost predictability.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-6">
+      <div class="sec-kicker">Section 06</div>
+      <h2>Ports &amp; Maritime Trade</h2>
+      <p>East African port reporting requires strict separation among <strong>realized cargo throughput</strong>, <strong>installed handling capacity</strong>, <strong>expansion plans</strong>, and <strong>long-term policy targets</strong>.</p>
+      <ul>
+        <li><strong>Mombasa &amp; Lamu (Kenya — Realized Throughput, Secondary Reporting):</strong> Combined container throughput reached <strong>1.97 million TEUs</strong> in <strong>January–October 2026</strong> (+12.0% YoY), with total cargo throughput reaching <strong>40.08 million metric tonnes</strong> (+7.5% YoY) (Kenya News Agency citing KPA, November 2026; secondary reporting). Because this figure aggregates Mombasa and Lamu, it is <strong>not</strong> a standalone Mombasa figure.</li>
+        <li><strong>Dar es Salaam (Tanzania — Realized Throughput, Secondary Reporting):</strong> Secondary reporting citing the <strong>Tanzania Ports Authority (TPA)</strong> states that Dar es Salaam Port handled a reported record <strong>33.7 million metric tonnes</strong> in the <strong>2025/26 financial year</strong> (July–June), following <strong>27.7 million tonnes</strong> in <strong>FY 2024/25</strong>.</li>
+        <li><strong>Long-Term Policy Target (54 Million Tonnes — Unverified Primary Link):</strong> Secondary media and industry reports refer to a TPA target of approximately <strong>54 million tonnes</strong> (and associate it with <strong>Tanzania’s Vision 2050</strong> or a <strong>2030/31</strong> horizon). Because direct primary TPA or Vision 2050 policy documentation confirming the exact figure and linkage has not been verified in this round, the <strong>54 million tonne</strong> figure is <strong>never</strong> presented as current realized throughput or current installed capacity, and remains flagged in the Research Gaps Register.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-7">
+      <div class="sec-kicker">Section 07</div>
+      <h2>Supply Chains &amp; Distribution</h2>
+      <p>Export supply chains in East Africa face exposure to external maritime disruptions, inland transport bottlenecks, and cold-chain constraints.</p>
+      <div class="callout-note"><strong>Verified Stranded Tea Evidence (March/April 2026):</strong> <strong>Reuters</strong> reported (31 March / 1 April 2026) that shipping route disruptions linked to the <strong>Iran conflict</strong> left <strong>approximately 8 million kilograms of Kenyan tea</strong> stranded in warehouses in <strong>Mombasa</strong>.</div>
+      <p><strong>Cold-Chain &amp; Warehousing:</strong> Perishable horticultural exports and temperature-sensitive supply chains depend on reliable cold storage, reefer power availability, and seamless port-to-vessel handoffs.</p>
+    </article>
+
+    <article class="research-sec" id="sec-8">
+      <div class="sec-kicker">Section 08</div>
+      <h2>Customs, Border Procedures &amp; Trade Facilitation</h2>
+      <p>Border-crossing processing times remain a key determinant of land-corridor efficiency.</p>
+      <ul>
+        <li><strong>Malaba Border Indicator (NCTTCA):</strong> According to the <strong>Northern Corridor Transit and Transport Coordination Authority (NCTTCA)</strong> performance dashboard (<strong>2 December 2026 snapshot</strong>), the <strong>Malaba transit time in Kenya</strong> stood at <strong>89.89 hours</strong>.</li>
+        <li><strong>Exact Metric Scope:</strong> NCTTCA defines this indicator as <strong>the average time from issuance of the release order to issuance of the certificate of export at the border crossing</strong>. It is a specific border-clearance milestone metric—<strong>not</strong> total end-to-end cargo transit time across the corridor.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-9">
+      <div class="sec-kicker">Section 09</div>
+      <h2>Agricultural &amp; Food Trade</h2>
+      <p>Agriculture remains central to Kenya’s export earnings and regional trade.</p>
+      <ul>
+        <li><strong>2025 Tea Export Statistics:</strong> Kenya’s <strong>2025</strong> tea exports generated <strong>approximately US$1.446 billion</strong> (<strong>KSh 186.91 billion</strong> in the <strong>Tea Board of Kenya <em>Tea Industry Performance Report 2025</em></strong>, April 2026, aligned with <strong>UN Comtrade</strong> / trade reporting). <strong>Value-added tea exports</strong> totalled <strong>25.36 million kg</strong>, representing <strong>approximately 4% of total tea export volume</strong>—explicitly an <strong>export volume share</strong>, <strong>not</strong> a share of export earnings.</li>
+        <li><strong>Monthly Tea Export Data:</strong> Unverified monthly KSh tea ranges previously drafted remain <strong>excluded</strong> pending direct extraction of separated individual monthly vs. cumulative year-to-date KNBS tables.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-10">
+      <div class="sec-kicker">Section 10</div>
+      <h2>Industrial, Manufacturing &amp; Strategic Goods Trade</h2>
+      <p>Kenya’s trade composition reflects both traditional commodity exports and shifting non-traditional categories alongside substantial industrial input imports.</p>
+      <p><strong>Machinery &amp; Capital Equipment (September 2026):</strong> Kenya National Bureau of Statistics (KNBS) data (<em>Leading Economic Indicators — September 2026</em>) reports <strong>Machinery and other capital equipment</strong> accounting for <strong>22.9% of Kenya’s domestic exports</strong> in September 2026. Product-level HS-code attribution (such as solar PV exports) and destination-country breakdowns are <strong>not</strong> inferred from this category and remain logged in the Research Gaps Register.</p>
+    </article>
+
+    <article class="research-sec" id="sec-11">
+      <div class="sec-kicker">Section 11</div>
+      <h2>Trade Investment &amp; Commercial Opportunities</h2>
+      <p><em>Analytical research perspectives (not investment guarantees or transaction offers):</em></p>
+      <ul>
+        <li><strong>Trade Finance Supply &amp; Survey Findings:</strong> In AfDB’s <em>Trade Finance Supply in Africa: Post-COVID Trends and Emerging Opportunities</em> (fifth edition, released <strong>28 May 2026</strong>), <strong>bank survey findings</strong> (distinct from continent-wide transaction totals and not representing all African financial institutions) indicate:
+          <ul>
+            <li><strong>36% of surveyed banks</strong> identified <strong>foreign-exchange liquidity shortages</strong> as their primary constraint.</li>
+            <li><strong>28% of surveyed banks</strong> reported <strong>adopting digital trade finance tools</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Macro Intermediation &amp; Gap Context:</strong> Separately from the survey responses above, AfDB reports that <strong>commercial banks intermediated an average of 23% of African trade during 2020–2024</strong> (down from <strong>40% during 2011–2019</strong>), with <strong>intra-African trade representing 34% of bank-intermediated trade during 2020–2024</strong>, alongside <strong>unmet trade finance demand of US$74–92 billion in 2024</strong>.</li>
+      </ul>
+    </article>
+
+    <article class="research-sec" id="sec-12">
+      <div class="sec-kicker">Section 12</div>
+      <h2>Sources, Methodology &amp; Research Gaps</h2>
+      <p>All direct URLs are displayed in full in the Source Verification Matrix below. Survey findings are explicitly distinguished from continent-wide transaction statistics, commercial-bank intermediation (23%) is separated from total financing, and realized port throughput is separated from installed capacity and long-term targets. Previously excluded unverified monthly tea figures and HS-code solar PV claims remain omitted.</p>
+
+      <h3>Source Verification Matrix (13 Entries)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Claim / Statistic</th>
+              <th>Source Institution</th>
+              <th>Exact Publication Title</th>
+              <th>Direct URL</th>
+              <th>Pub. Date</th>
+              <th>Reporting Period</th>
+              <th>Page / Table / Figure Ref.</th>
+              <th>Verification Status</th>
+              <th>Limitations / Caveats</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>AfDB Trade Finance Report (5th ed.): 2024 merchandise trade US$1,354B (2.7% of global trade); US$74–92B unmet demand (2024); 23% avg. commercial-bank intermediation (2020–2024) vs. 40% (2011–2019); 34% intra-African share of bank-intermediated trade; 36% surveyed banks cite FX liquidity constraint; 28% surveyed banks adopt digital tools</td>
+              <td>African Development Bank (AfDB)</td>
+              <td><em>Trade Finance Supply in Africa: Post-COVID Trends and Emerging Opportunities</em></td>
+              <td class="url-cell">Page: <a class="ext-link" href="https://www.afdb.org/en/documents/trade-finance-supply-africa-post-covid-trends-and-emerging-opportunities" target="_blank" rel="noopener noreferrer">https://www.afdb.org/en/documents/trade-finance-supply-africa-post-covid-trends-and-emerging-opportunities</a><br>PDF: <a class="ext-link" href="https://www.afdb.org/sites/default/files/documents/trade_finance_report_2026_english_highres.pdf" target="_blank" rel="noopener noreferrer">https://www.afdb.org/sites/default/files/documents/trade_finance_report_2026_english_highres.pdf</a></td>
+              <td>28 May 2026</td>
+              <td>2011–2019, 2020–2024; 2024 gap estimate</td>
+              <td>Merchandise trade: p. 8 (specific survey table/page refs. pending direct PDF extraction)</td>
+              <td>Verified (official primary AfDB publication &amp; PDF)</td>
+              <td>36% and 28% are surveyed-bank findings; 23% is commercial-bank intermediation only, not all-institution financing; US$1,354B is separate from the US$74–92B gap estimate.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Total African trade ~US$1.4T; intra-African share ~18%</td>
+              <td>Afreximbank</td>
+              <td><em>African Trade and Economic Outlook 2026</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://research.knowledge.afreximbank.com/digital-content/african-trade-and-economic-outlook-2026-moving-up-ladder-capturing-more-value-africa-s" target="_blank" rel="noopener noreferrer">https://research.knowledge.afreximbank.com/digital-content/african-trade-and-economic-outlook-2026-moving-up-ladder-capturing-more-value-africa-s</a></td>
+              <td>Mar 2026</td>
+              <td>2025</td>
+              <td>Report overview / executive summary</td>
+              <td>Verified (primary institutional page)</td>
+              <td>Total trade figure differs from AfDB’s 2024 merchandise-only US$1,354B.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Africa FDI US$70B (2025) vs. US$94B (2024); East Africa US$14.59B (+12%), Kenya US$3.20B</td>
+              <td>UNCTAD</td>
+              <td><em>World Investment Report 2026 — Regional Trends: Africa</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://unctad.org/system/files/non-official-document/wir2026-regional_trends_africa_en.pdf" target="_blank" rel="noopener noreferrer">https://unctad.org/system/files/non-official-document/wir2026-regional_trends_africa_en.pdf</a></td>
+              <td>2026</td>
+              <td>2024–2025</td>
+              <td>Regional highlights / table</td>
+              <td>Verified (primary UNCTAD PDF)</td>
+              <td>Measures FDI flows, not merchandise trade.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>AfCFTA: 54 of 55 AU states signed, 50 ratified, 48 offers verified, 25 active/gazetted on 90% lines (Mar 2026); 5 EAC partner states referenced in services-schedule update</td>
+              <td>South African Dept. of Trade, Industry and Competition (the dtic)</td>
+              <td><em>Update on the AfCFTA</em> Newsletter (March 2026)</td>
+              <td class="url-cell"><a class="ext-link" href="https://www.thedtic.gov.za/wp-content/uploads/Newsletter-on-the-AfCFTA-March-2026.pdf" target="_blank" rel="noopener noreferrer">https://www.thedtic.gov.za/wp-content/uploads/Newsletter-on-the-AfCFTA-March-2026.pdf</a></td>
+              <td>Mar 2026</td>
+              <td>2026</td>
+              <td>AfCFTA status &amp; services-schedule update</td>
+              <td>Verified (primary dtic PDF)</td>
+              <td>Ratification/offers ≠ universal active trade; 5 EAC states listed do not represent total EAC membership. Separate Dec 2026 secondary update referenced 26 gazetted countries.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Guided Trade Initiative (GTI) expanded from 8 pilot states to 35 participating countries</td>
+              <td>Afronomicslaw</td>
+              <td><em>The Guided Trade Initiative: An Appraisal</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://www.afronomicslaw.org/print/pdf/node/3223" target="_blank" rel="noopener noreferrer">https://www.afronomicslaw.org/print/pdf/node/3223</a></td>
+              <td>Jan 2026</td>
+              <td>2022–2026</td>
+              <td>GTI overview</td>
+              <td>Verified (secondary legal appraisal)</td>
+              <td>Participation does not equate to full tariff implementation.</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>South Africa preferential AfCFTA exports: R2.3 billion; preferential AfCFTA imports: R1.8 billion</td>
+              <td>South African Dept. of Trade, Industry and Competition (the dtic)</td>
+              <td><em>Update on the AfCFTA</em> Newsletter (March 2026)</td>
+              <td class="url-cell"><a class="ext-link" href="https://www.thedtic.gov.za/wp-content/uploads/Newsletter-on-the-AfCFTA-March-2026.pdf" target="_blank" rel="noopener noreferrer">https://www.thedtic.gov.za/wp-content/uploads/Newsletter-on-the-AfCFTA-March-2026.pdf</a></td>
+              <td>Mar 2026</td>
+              <td>Jan 2024–Dec 2025</td>
+              <td>Preferential trade figures</td>
+              <td>Verified (primary dtic PDF)</td>
+              <td>Specific to South Africa’s recorded preferential AfCFTA trade flows in Rand (R).</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Kenya 2025 merchandise trade balance: -KSh 1,375,688.0 million (-KSh 1.38 trillion)</td>
+              <td>Kenya National Bureau of Statistics (KNBS)</td>
+              <td><em>2026 Economic Survey — Popular Version</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf" target="_blank" rel="noopener noreferrer">https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf</a></td>
+              <td>Apr 2026</td>
+              <td>Calendar year 2025</td>
+              <td>Key indicators summary</td>
+              <td>Verified (primary KNBS PDF)</td>
+              <td>Nominal Kenyan shillings (KSh).</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Kenya Sep 2026: Machinery and other capital equipment = 22.9% of domestic exports</td>
+              <td>Kenya National Bureau of Statistics (KNBS)</td>
+              <td><em>Leading Economic Indicators — September 2026</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://africacheck.org/sites/default/files/media/documents/2026-11/Kenya-Leading-Economic-Indicators-September-2026.pdf" target="_blank" rel="noopener noreferrer">https://africacheck.org/sites/default/files/media/documents/2026-11/Kenya-Leading-Economic-Indicators-September-2026.pdf</a></td>
+              <td>Nov 2026</td>
+              <td>Sep 2026</td>
+              <td>International trade / exports section</td>
+              <td>Verified (KNBS report copy)</td>
+              <td>Category-level share only; HS-code solar PV and destination breakdown unverified.</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Mombasa &amp; Lamu combined throughput: 1.97M TEUs (+12.0% YoY) &amp; 40.08M MT total cargo (+7.5% YoY)</td>
+              <td>KNA / NexGen citing KPA</td>
+              <td><em>Mombasa Port Statistics 2026</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://www.nexgenshippingltd.com/blog/mombasa-port-statistics-2026" target="_blank" rel="noopener noreferrer">https://www.nexgenshippingltd.com/blog/mombasa-port-statistics-2026</a></td>
+              <td>Nov 2026</td>
+              <td>Jan–Oct 2026 vs. Jan–Oct 2025</td>
+              <td>Throughput summary</td>
+              <td>Secondary citing KPA</td>
+              <td>Combined Mombasa + Lamu total; direct KPA bulletin pending.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Dar es Salaam Port: 33.7M MT in FY 2025/26 (27.7M MT in FY 2024/25); ~54M MT long-term target</td>
+              <td>Presswire / The Chanzo citing TPA</td>
+              <td><em>Dar es Salaam Port Records Historic Cargo Surge</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://presswire.com/release/dar-es-salaam-port-records-historic-cargo-surge-after-reforms-and-private-investment/" target="_blank" rel="noopener noreferrer">https://presswire.com/release/dar-es-salaam-port-records-historic-cargo-surge-after-reforms-and-private-investment/</a></td>
+              <td>Jan–Oct 2026</td>
+              <td>FY 2024/25–2025/26; long-term target</td>
+              <td>Release notes</td>
+              <td>Secondary citing TPA</td>
+              <td>Fiscal year (July–June); 54M MT is a long-term target, not current capacity/throughput; Vision 2050 link requires primary verification.</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>~8 million kg of Kenyan tea stranded in Mombasa warehouses due to Iran conflict shipping disruptions</td>
+              <td>Reuters (via CNBC Africa)</td>
+              <td><em>Kenya tea exports hit by Iran conflict as stocks pile up</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://www.cnbcafrica.com/2026/kenya-tea-exports-hit-by-iran-conflict-as-stocks-pile-up" target="_blank" rel="noopener noreferrer">https://www.cnbcafrica.com/2026/kenya-tea-exports-hit-by-iran-conflict-as-stocks-pile-up</a></td>
+              <td>31 Mar / 1 Apr 2026</td>
+              <td>Late Mar / Apr 2026</td>
+              <td>Market coverage</td>
+              <td>Secondary reporting of Reuters dispatch</td>
+              <td>Time-bound disruption snapshot in April 2026.</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Malaba transit time in Kenya: 89.89 hours (release order to certificate of export)</td>
+              <td>Northern Corridor Transit &amp; Transport Coordination Authority (NCTTCA)</td>
+              <td><em>Northern Corridor Performance Dashboard</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://top.ttcanc.org/api/v1/dashboard/print_dashboard" target="_blank" rel="noopener noreferrer">https://top.ttcanc.org/api/v1/dashboard/print_dashboard</a></td>
+              <td>2 Dec 2026</td>
+              <td>2 Dec 2026 snapshot</td>
+              <td>Malaba transit time indicator</td>
+              <td>Verified (primary NCTTCA dashboard)</td>
+              <td>Border clearance milestone only; not total end-to-end transit time.</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>2025 tea exports ~US$1.446 billion (KSh 186.91B); value-added exports 25.36 million kg (~4% of export volume)</td>
+              <td>Tea Board of Kenya (TBK)</td>
+              <td><em>Tea Industry Performance Report 2025</em></td>
+              <td class="url-cell"><a class="ext-link" href="https://www.teaboard.or.ke/images/downloads/performance-highlights/TEA-INDUSTRY-PERFORMANCE-REPORT-2025.pdf" target="_blank" rel="noopener noreferrer">https://www.teaboard.or.ke/images/downloads/performance-highlights/TEA-INDUSTRY-PERFORMANCE-REPORT-2025.pdf</a></td>
+              <td>Apr 2026</td>
+              <td>Calendar year 2025</td>
+              <td>Exports &amp; value-addition sections</td>
+              <td>Verified (primary TBK PDF)</td>
+              <td>4% is export <strong>volume</strong> share, not export <strong>earnings</strong> share.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Claim-to-Source Crosswalk</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Significant Claim / Statistic</th>
+              <th>Matrix Row</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Section 1 — Executive Summary</td>
+              <td>AfDB 2025 Trade Finance Report (5th ed., 28 May 2026) US$1,354B (2.7%), US$74–92B gap, 23% commercial-bank intermediation (2020–2024 vs. 40% 2011–2019), 34% intra-African share</td>
+              <td>Row 1</td>
+            </tr>
+            <tr>
+              <td>Section 1 — Executive Summary</td>
+              <td>Afreximbank total African trade ~US$1.4T; ~18% intra-African share (2025)</td>
+              <td>Row 2</td>
+            </tr>
+            <tr>
+              <td>Section 1 — Executive Summary</td>
+              <td>AfCFTA 54 signed / 50 ratified / 25 active on 90% lines (Mar 2026)</td>
+              <td>Row 4</td>
+            </tr>
+            <tr>
+              <td>Section 1 — Executive Summary</td>
+              <td>Mombasa &amp; Lamu combined 1.97M TEUs / 40.08M MT (Jan–Oct 2026)</td>
+              <td>Row 9</td>
+            </tr>
+            <tr>
+              <td>Section 1 — Executive Summary</td>
+              <td>Dar es Salaam 33.7M MT reported FY 2025/26 realized throughput</td>
+              <td>Row 10</td>
+            </tr>
+            <tr>
+              <td>Section 2 — African Trade Landscape</td>
+              <td>Total vs. merchandise trade; FDI flows (US$70B Africa / US$14.59B East Africa / US$3.20B Kenya); Kenya 2025 trade balance (-KSh 1,375,688.0M)</td>
+              <td>Rows 1, 2, 3, 7</td>
+            </tr>
+            <tr>
+              <td>Section 3 — AfCFTA</td>
+              <td>Signatures, ratifications, tariff offers; GTI 8 → 35 countries; South Africa R2.3B exports / R1.8B imports</td>
+              <td>Rows 4, 5, 6</td>
+            </tr>
+            <tr>
+              <td>Section 4 — EAC Trade</td>
+              <td>Five EAC partner states referenced in AfCFTA services-schedule update; regional corridor links</td>
+              <td>Rows 4, 9, 10</td>
+            </tr>
+            <tr>
+              <td>Section 5 — Trade Corridors</td>
+              <td>Northern Corridor &amp; Central Corridor gateways and monitoring</td>
+              <td>Rows 9, 10, 11, 12</td>
+            </tr>
+            <tr>
+              <td>Section 6 — Ports &amp; Maritime</td>
+              <td>Mombasa + Lamu combined; Dar es Salaam FY 2024/25 &amp; FY 2025/26 vs. ~54M target</td>
+              <td>Rows 9, 10</td>
+            </tr>
+            <tr>
+              <td>Section 7 — Supply Chains</td>
+              <td>~8M kg Kenyan tea stranded in Mombasa (Reuters, Mar/Apr 2026, Iran conflict)</td>
+              <td>Row 11</td>
+            </tr>
+            <tr>
+              <td>Section 8 — Customs &amp; Borders</td>
+              <td>Malaba 89.89 hours (NCTTCA, 2 Dec 2026 snapshot)</td>
+              <td>Row 12</td>
+            </tr>
+            <tr>
+              <td>Section 9 — Agricultural &amp; Food Trade</td>
+              <td>Tea ~US$1.446B / KSh 186.91B; value-added 25.36M kg (~4% export volume)</td>
+              <td>Row 13</td>
+            </tr>
+            <tr>
+              <td>Section 10 — Industrial &amp; Strategic Goods</td>
+              <td>Machinery &amp; other capital equipment 22.9% of domestic exports (Sep 2026)</td>
+              <td>Row 8</td>
+            </tr>
+            <tr>
+              <td>Section 11 — Investment &amp; Finance</td>
+              <td>36% surveyed banks FX constraint, 28% surveyed banks digital adoption, US$74–92B gap, 23% commercial-bank intermediation, 34% intra-African share</td>
+              <td>Row 1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Research Gaps Register</h3>
+      <ol>
+        <li><strong>Product-Level HS Code &amp; Destination Breakdown (September 2026 Machinery Exports):</strong> Primary HS-code trade tables are required to identify specific products and destination shares within KNBS’s September 2026 <em>Machinery and other capital equipment</em> (22.9% of domestic exports).</li>
+        <li><strong>Primary Verification of Dar es Salaam’s 54 Million Tonne Target &amp; Vision 2050 Link:</strong> Direct primary Tanzania Ports Authority (TPA) and Tanzania Vision 2050 policy documents are required to verify the exact <strong>54 million tonne</strong> target and its formal Vision 2050 status.</li>
+        <li><strong>Disaggregated KPA Port Bulletins:</strong> Direct KPA primary tables separating Mombasa and Lamu TEUs and metric tonnes for January–October 2026 are still needed.</li>
+        <li><strong>Verified Monthly vs. Cumulative KNBS Tea Series:</strong> Primary KNBS monthly trade tables separating individual monthly tea export values from cumulative year-to-date figures remain pending.</li>
+        <li><strong>Central Corridor Border Transit Metric:</strong> Primary Central Corridor Transit Transport Facilitation Agency (CCTTFA) border-clearance timing data comparable to NCTTCA’s Malaba figure remains a research gap.</li>
+        <li><strong>Exact Page/Table Citations inside AfDB Survey Chapters:</strong> Direct PDF extraction of exact table/page numbers for the 36% FX constraint and 28% digital adoption survey findings within the 2026 PDF remains open for final copy-editing.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/africa-forward-insights/">
+            <img class="brand-logo" src="../grok_1793732848049.jpg" alt="Africa Forward Insights logo">
+            <div class="brand-name">
+              <strong>Africa Forward Insights</strong>
+              <span>Independent Perspectives</span>
+            </div>
+          </a>
+          <p>Independent African business intelligence and insights — exploring markets, trade, investment, connectivity, tourism, sustainable economic development and ONE PLATE — An AFI Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Explore</div>
+          <div class="footer-links">
+            <a href="/africa-forward-insights/">Home</a>
+            <a href="/africa-forward-insights/trade/">Trade &amp; Logistics</a>
+            <a href="/africa-forward-insights/tourism/">Tourism &amp; Destinations</a>
+            <a href="/africa-forward-insights/oneplate/">ONE PLATE / Food Systems &amp; Food Access</a>
+            <a href="/africa-forward-insights/connectivity/">Aviation &amp; Connectivity</a>
+            <a href="/africa-forward-insights/#about">About AFI</a>
+            <a href="/africa-forward-insights/#focus">Focus Areas</a>
+            <a href="/africa-forward-insights/#services">Research Services</a>
+            <a href="/africa-forward-insights/#publications">Reports &amp; Publications</a>
+            <a href="/africa-forward-insights/#contact">Contact &amp; Partnerships</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Contact &amp; Partnerships</div>
+          <div class="footer-links">
+            <a href="mailto:africaforwardinsights@gmail.com">General &amp; ONE PLATE: africaforwardinsights@gmail.com</a>
+            <a href="mailto:africaforwardinsights.media@gmail.com">Media &amp; Publications: africaforwardinsights.media@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span>2026</span> <strong>Africa Forward Insights.</strong> All rights reserved.</span>
+        <span>Independent insight. African perspective.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function initSubpageNavigation() {
+      const menuToggle = document.getElementById('menuToggle');
+      const siteNav = document.getElementById('siteNav');
+      if (!menuToggle || !siteNav) return;
+
+      const setMenuState = open => {
+        siteNav.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = open ? '×' : '☰';
+      };
+
+      menuToggle.addEventListener('click', () => setMenuState(!siteNav.classList.contains('open')));
+      siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuState(false)));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+          setMenuState(false);
+          menuToggle.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (siteNav.classList.contains('open') && !siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+          setMenuState(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
