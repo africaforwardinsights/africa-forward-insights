@@ -96,6 +96,12 @@
       border-bottom: 1px solid rgba(239,211,154,.55);
       padding-bottom: 2px;
     }
+    .nav-links a.nav-connectivity {
+      color: #f4dca6;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(239,211,154,.55);
+      padding-bottom: 2px;
+    }
     .nav-cta {
       border: 1px solid rgba(214,173,98,.8); color: var(--gold-light);
       padding: 11px 16px; border-radius: 3px; font-size: 11px; letter-spacing: .1em;
@@ -207,6 +213,16 @@
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .focus-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(14,38,57,.09); border-color: #d8bd88; }
+    .focus-card.connectivity-highlight {
+      background: linear-gradient(160deg, #102a40 0%, #163738 100%);
+      border-color: rgba(214, 173, 98, .58);
+      box-shadow: 0 14px 30px rgba(8,24,39,.14);
+    }
+    .focus-card.connectivity-highlight .card-number { color: var(--gold-light); }
+    .focus-card.connectivity-highlight h3 { color: var(--white); }
+    .focus-card.connectivity-highlight p { color: #d0dde6; }
+    .focus-card.connectivity-highlight .focus-link { color: var(--gold-light); }
+    .focus-card.connectivity-highlight .focus-link:hover { color: #ffffff; }
     .focus-card.tourism-highlight {
       background: linear-gradient(160deg, var(--navy-2) 0%, var(--navy-3) 100%);
       border-color: rgba(214, 173, 98, .62);
@@ -614,6 +630,7 @@
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#focus">Focus Areas</a>
+        <a href="connectivity/" class="nav-connectivity">Aviation &amp; Connectivity</a>
         <a href="tourism/" class="nav-tourism">Tourism &amp; Destinations</a>
         <a href="#oneplate" class="nav-oneplate">ONE PLATE</a>
         <a href="#services">Research Services</a>
@@ -704,10 +721,11 @@
             <h3>Trade &amp; Logistics</h3>
             <p>African trade corridors, supply chains, ports, transport networks and the infrastructure enabling regional commerce.</p>
           </article>
-          <article class="focus-card">
+          <article class="focus-card connectivity-highlight">
             <div class="card-number">04 / Connectivity</div>
             <h3>Aviation &amp; Connectivity</h3>
             <p>Air links, regional mobility and the networks that connect people, markets and commercial centres across Africa.</p>
+            <a class="focus-link" href="connectivity/">Read Connectivity Research ↗</a>
           </article>
           <article class="focus-card tourism-highlight">
             <div class="card-number">05 / Tourism</div>
@@ -1060,6 +1078,7 @@
           <div class="footer-links">
             <a href="#about">About AFI</a>
             <a href="#focus">Focus Areas</a>
+            <a href="connectivity/">Aviation &amp; Connectivity</a>
             <a href="oneplate/">ONE PLATE Research</a>
             <a href="#services">Research Services</a>
             <a href="#insights">Insights &amp; Analysis</a>
