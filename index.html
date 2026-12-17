@@ -208,6 +208,7 @@
     .section-heading-row .section-lead { max-width: 430px; padding-bottom: 5px; }
     .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .focus-card {
+      position: relative;
       background: white; padding: 30px 28px; min-height: 245px; border: 1px solid #e1e7eb;
       border-radius: 13px; display: flex; flex-direction: column;
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
@@ -223,6 +224,12 @@
     .focus-card.connectivity-highlight p { color: #d0dde6; }
     .focus-card.connectivity-highlight .focus-link { color: var(--gold-light); }
     .focus-card.connectivity-highlight .focus-link:hover { color: #ffffff; }
+    .focus-card.connectivity-highlight .focus-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+    }
     .focus-card.tourism-highlight {
       background: linear-gradient(160deg, var(--navy-2) 0%, var(--navy-3) 100%);
       border-color: rgba(214, 173, 98, .62);
