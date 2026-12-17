@@ -617,18 +617,175 @@
       line-height: 1.7;
     }
 
-    .publications { background: white; }
-    .publication-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 38px; }
-    .publication-card { border: 1px solid #e1e7eb; border-radius: 13px; padding: 25px; min-height: 210px; background: #fafbfc; display: flex; flex-direction: column; }
-    .publication-card.featured-briefing { background: #f4f8f6; border-color: rgba(22,61,52,.28); }
-    .publication-card .pub-type { color: #8c6932; text-transform: uppercase; font-size: 10px; letter-spacing: .17em; font-weight: 800; }
-    .publication-card h3 { font-family: Georgia, serif; color: #142a3d; font-weight: 400; font-size: 21px; line-height: 1.3; margin: 14px 0 10px; }
-    .publication-card p { color: var(--muted); font-size: 13px; margin: 0 0 14px; line-height: 1.7; }
-    .pub-link { margin-top: auto; color: #143a31; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .pub-link:hover { color: #8c6932; }
-    .editorial-standards {
-      margin-top: 35px; padding: 22px 26px; border-left: 3px solid var(--gold);
-      background: #f5f7f8; color: #526473; font-size: 13px; border-radius: 0 8px 8px 0;
+    /* Reports & Publications — AFI Research Library (Scoped) */
+    #publications.publications { background: #ffffff; }
+    #publications .arl-identity {
+      color: #142a3d;
+      font-family: Georgia, serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 400;
+      margin: 0 0 10px;
+    }
+    #publications .arl-featured {
+      margin-top: 34px;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
+      color: var(--white);
+      border: 1px solid rgba(214,173,98,.48);
+      border-radius: 16px;
+      padding: 30px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    #publications .arl-featured-copy { max-width: 720px; }
+    #publications .arl-featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #publications .arl-featured-kicker {
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    #publications .arl-featured h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(24px, 2.8vw, 31px);
+      line-height: 1.22;
+      margin: 0 0 10px;
+      color: var(--white);
+    }
+    #publications .arl-featured p {
+      color: #d7e2e8;
+      font-size: 13.5px;
+      line-height: 1.72;
+      margin: 0;
+    }
+    #publications .arl-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    #publications .arl-status-dev {
+      background: rgba(214,173,98,.18);
+      border: 1px solid rgba(214,173,98,.65);
+      color: var(--gold-light);
+    }
+    #publications .arl-status-dev-light {
+      background: #fdf6e6;
+      border: 1px solid rgba(214,173,98,.75);
+      color: #71511c;
+    }
+    #publications .arl-status-forthcoming {
+      background: #f1f4f6;
+      border: 1px solid #d5dfe5;
+      color: #3a4f61;
+    }
+    #publications .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+    #publications .publication-card {
+      border: 1px solid #dfe6ea;
+      border-radius: 13px;
+      padding: 25px;
+      min-height: 245px;
+      background: #fafbfc;
+      display: flex;
+      flex-direction: column;
+    }
+    #publications .publication-card.featured-briefing {
+      background: #f5f8f6;
+      border-color: rgba(22,61,52,.28);
+    }
+    #publications .arl-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    #publications .pub-code {
+      color: #8c6932;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    #publications .pub-type {
+      color: #8c6932;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .16em;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    #publications .publication-card h3 {
+      font-family: Georgia, serif;
+      color: #142a3d;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.3;
+      margin: 0 0 10px;
+    }
+    #publications .publication-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 14px;
+      line-height: 1.7;
+    }
+    #publications .pub-note {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #e6ecef;
+      color: #5d6e7e;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    #publications .pub-link {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #dce5e0;
+      color: #143a31;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    #publications .pub-link:hover { color: #8c6932; }
+    #publications .editorial-standards {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border: 1px solid #e1e7eb;
+      border-left: 3px solid var(--gold);
+      background: #f5f7f8;
+      color: #2c4052;
+      font-size: 13px;
+      line-height: 1.7;
+      border-radius: 0 10px 10px 0;
+    }
+    @media (max-width: 1060px) {
+      #publications .publication-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      #publications .publication-grid { grid-template-columns: 1fr; }
+      #publications .arl-featured { padding: 24px; }
+      #publications .arl-featured .btn { width: 100%; }
     }
 
     .newsroom { background: #f4f6f7; }
@@ -1290,35 +1447,74 @@
       </div>
     </section>
 
-    <section class="publications" id="publications">
+    <section class="publications" id="publications" aria-labelledby="arl-heading">
       <div class="container">
         <div class="section-kicker">Reports &amp; Publications</div>
-        <h2 class="section-title">Research with context.<br>Insights with a purpose.</h2>
-        <p class="section-lead">A developing publication programme designed to make complex African market and food-system themes accessible to business readers, researchers, institutions and partners.</p>
-        <div class="publication-grid">
+        <h2 class="section-title" id="arl-heading">AFI Research Library</h2>
+        <p class="arl-identity">Research with context. Insights with a purpose.</p>
+        <p class="section-lead">An evolving collection of independent research, regional market briefings and sector perspectives designed to make African economic and business developments more accessible to decision-makers, researchers and institutions.</p>
+
+        <article class="arl-featured" aria-label="Featured research in development: ONE PLATE">
+          <div class="arl-featured-copy">
+            <div class="arl-featured-meta">
+              <span class="arl-featured-kicker">Featured Research · ONE PLATE — An AFI Initiative</span>
+              <span class="arl-status-badge arl-status-dev">Research in Development · Nairobi, Kenya</span>
+            </div>
+            <h3>Nairobi Food Access &amp; Supply Chain Research</h3>
+            <p>An independent research initiative examining food affordability, market signals, supply-chain connections and practical approaches to economically sustainable food access.</p>
+          </div>
+          <a class="btn btn-gold" href="oneplate/">Read Full ONE PLATE Research ↗</a>
+        </article>
+
+        <div class="publication-grid" aria-label="Publication categories">
           <article class="publication-card">
+            <div class="arl-card-top">
+              <span class="pub-code">01</span>
+              <span class="arl-status-badge arl-status-forthcoming">Forthcoming</span>
+            </div>
             <div class="pub-type">Market Briefings</div>
-            <h3>Regional market perspectives</h3>
-            <p>Focused briefings on selected African markets, sectors and business conditions.</p>
+            <h3>Regional market perspectives.</h3>
+            <p>Focused analysis of selected African markets, economic developments, business conditions and regional opportunities.</p>
+            <div class="pub-note">Publication direction — no completed reports yet.</div>
           </article>
+
           <article class="publication-card">
+            <div class="arl-card-top">
+              <span class="pub-code">02</span>
+              <span class="arl-status-badge arl-status-forthcoming">Forthcoming</span>
+            </div>
             <div class="pub-type">Sector Notes</div>
-            <h3>Trade, logistics &amp; connectivity</h3>
-            <p>Examination of the systems, corridors and infrastructure that support regional African commerce.</p>
+            <h3>Trade, logistics &amp; connectivity.</h3>
+            <p>Research examining African trade corridors, transport systems, logistics networks, aviation and the infrastructure supporting regional commerce.</p>
+            <div class="pub-note">Publication direction — no completed reports yet.</div>
           </article>
+
           <article class="publication-card">
+            <div class="arl-card-top">
+              <span class="pub-code">03</span>
+              <span class="arl-status-badge arl-status-forthcoming">Forthcoming</span>
+            </div>
             <div class="pub-type">Special Reports</div>
-            <h3>Investment &amp; development themes</h3>
-            <p>Longer-form analysis of cross-sector opportunities and sustainable economic progress across Africa.</p>
+            <h3>Investment &amp; development themes.</h3>
+            <p>In-depth analysis of cross-sector opportunities, investment environments, enterprise development and sustainable economic progress across Africa.</p>
+            <div class="pub-note">Publication direction — no completed reports yet.</div>
           </article>
+
           <article class="publication-card featured-briefing">
+            <div class="arl-card-top">
+              <span class="pub-code">04</span>
+              <span class="arl-status-badge arl-status-dev-light">Research in Development</span>
+            </div>
             <div class="pub-type">Food Systems Briefings</div>
-            <h3>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research</h3>
-            <p>Dedicated research publication from ONE PLATE — An AFI Initiative on food access, supply chains and market systems starting in Nairobi, Kenya.</p>
+            <h3>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research.</h3>
+            <p>Dedicated research on food access, affordability, supply chains and market systems, beginning in Nairobi, Kenya.</p>
             <a class="pub-link" href="oneplate/">Read Full ONE PLATE Research ↗</a>
           </article>
         </div>
-        <div class="editorial-standards"><strong>Our editorial commitment:</strong> AFI aims to distinguish verified information, preliminary observations, proposed research scope and research gaps. Published research identifies relevant sources and dates; provisional themes and initiatives in development are not presented as completed programmes.</div>
+
+        <div class="editorial-standards">
+          <strong>Editorial and research standards:</strong> AFI distinguishes verified information, preliminary observations, proposed research scope and identified research gaps. Publications reference relevant sources, dates and research limitations. Unverified information is not presented as established evidence.
+        </div>
       </div>
     </section>
 
