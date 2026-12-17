@@ -454,13 +454,168 @@
     .text-link:hover { color: white; }
     .editorial-note { margin-top: 18px; color: #98a9b7; font-size: 11px; }
 
-    .markets { background: #eaf0f3; }
-    .market-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 40px; }
-    .market-card { background: white; border: 1px solid #dfe6ea; border-radius: 13px; padding: 27px; }
-    .market-card span { color: #8c6932; text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
-    .market-card h3 { font-family: Georgia, serif; font-size: 24px; font-weight: 400; margin: 12px 0 9px; color: #142a3d; }
-    .market-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .market-footnote { color: #5d6e7e; font-size: 11px; margin-top: 17px; }
+    /* African Market Monitor (#markets) — Scoped Styles Only */
+    #markets.markets { background: #eaf0f3; }
+    #markets .amm-subtitle {
+      font-family: Georgia, serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 400;
+      color: #142a3d;
+      margin: 0 0 14px;
+    }
+    #markets .amm-intro p {
+      margin: 0 0 12px;
+      max-width: 760px;
+      color: #2b3e4f;
+      font-size: 14px;
+      line-height: 1.72;
+    }
+    #markets .amm-subhead {
+      margin: 38px 0 16px;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #142a3d;
+    }
+    #markets .amm-monitor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    #markets .amm-monitor-card {
+      background: #ffffff;
+      border: 1px solid #dfe6ea;
+      border-radius: 13px;
+      padding: 22px;
+    }
+    #markets .amm-monitor-code {
+      color: #8c6932;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    #markets .amm-monitor-card h4 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 19px;
+      color: #142a3d;
+      margin: 0 0 8px;
+    }
+    #markets .amm-monitor-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    #markets .amm-lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    #markets .amm-lens-card {
+      background: #ffffff;
+      border: 1px solid #dfe6ea;
+      border-radius: 13px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    #markets .amm-lens-card.is-priority {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+    #markets .amm-lens-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    #markets .amm-lens-num {
+      color: #8c6932;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    #markets .amm-lens-card.is-priority .amm-lens-num {
+      color: var(--gold-light);
+    }
+    #markets .amm-priority-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(214, 173, 98, .22);
+      border: 1px solid rgba(214, 173, 98, .75);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    #markets .amm-lens-card h4 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 4px 0 10px;
+      color: #142a3d;
+    }
+    #markets .amm-lens-card.is-priority h4 {
+      color: #ffffff;
+    }
+    #markets .amm-lens-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    #markets .amm-lens-card.is-priority p {
+      color: #d3e0ea;
+    }
+    #markets .amm-briefings-box {
+      background: #ffffff;
+      border: 1px solid #dfe6ea;
+      border-radius: 13px;
+      padding: 24px;
+    }
+    #markets .amm-briefing-cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    #markets .amm-briefing-cat {
+      background: #f4f6f7;
+      border: 1px solid #e1e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #142a3d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    #markets .amm-briefings-empty {
+      margin: 0;
+      padding: 16px 18px;
+      background: #f9fbfc;
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      color: #26394b;
+      font-size: 13px;
+    }
+    #markets .amm-standards-box {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: #ffffff;
+      border: 1px solid #dfe6ea;
+      border-left: 3px solid var(--navy);
+      border-radius: 10px;
+      color: #243748;
+      font-size: 13px;
+      line-height: 1.7;
+    }
 
     .publications { background: white; }
     .publication-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 38px; }
@@ -643,7 +798,9 @@
       .about-grid, .regions-grid, .oneplate-summary-grid { grid-template-columns: 1fr; gap: 24px; }
       .focus-grid, .services-grid { grid-template-columns: repeat(2,1fr); }
       .insights-feature { grid-template-columns: 1fr 1fr; }
-      .market-grid { grid-template-columns: repeat(2,1fr); }
+      #markets .amm-monitor-grid,
+      #markets .amm-briefing-cats { grid-template-columns: repeat(2,1fr); }
+      #markets .amm-lens-grid { grid-template-columns: repeat(2,1fr); }
       .news-grid { grid-template-columns: repeat(2,1fr); }
     }
     @media (max-width: 700px) {
@@ -681,7 +838,10 @@
       .about-grid, .regions-grid, .insights-feature { grid-template-columns: 1fr; }
       .insights-visual { min-height: 210px; }
       .insights-copy { padding: 28px; }
-      .market-grid, .publication-grid, .news-grid { grid-template-columns: 1fr; }
+      #markets .amm-monitor-grid,
+      #markets .amm-lens-grid,
+      #markets .amm-briefing-cats,
+      .publication-grid, .news-grid { grid-template-columns: 1fr; }
       .about-panel { min-height: 260px; padding: 28px; }
       .about-panel blockquote { font-size: 25px; }
       .section-heading-row { display: block; margin-bottom: 30px; }
@@ -1033,29 +1193,100 @@
       </div>
     </section>
 
-    <section class="markets" id="markets">
+    <section class="markets" id="markets" aria-labelledby="amm-heading">
       <div class="container">
         <div class="section-kicker">African Market Monitor</div>
-        <h2 class="section-title">A regional lens on a connected continent.</h2>
-        <p class="section-lead">Our market monitor is organised around regional African context and cross-border connections. It develops through sourced briefings, regional trade and development notes, and ONE PLATE research updates.</p>
-        <div class="market-grid">
-          <article class="market-card">
-            <span>Regional Lens 01</span>
-            <h3>East Africa</h3>
-            <p>Trade corridors, logistics networks, investment conditions, aviation links, regional integration and initial ONE PLATE research in Nairobi, Kenya.</p>
+        <h2 class="section-title" id="amm-heading">African Market Monitor</h2>
+        <h3 class="amm-subtitle">Understanding Africa's Markets. Tracking Regional Connections.</h3>
+
+        <div class="amm-intro">
+          <p>African Market Monitor provides an independent regional perspective on the economic, commercial and structural developments shaping African markets.</p>
+          <p>Through sourced briefings, market observations and original research, AFI examines regional trade, investment conditions, infrastructure, connectivity and emerging economic opportunities across the continent.</p>
+        </div>
+
+        <h3 class="amm-subhead">What We Monitor</h3>
+        <div class="amm-monitor-grid">
+          <article class="amm-monitor-card">
+            <div class="amm-monitor-code">01</div>
+            <h4>Market Signals</h4>
+            <p>Economic indicators, market developments, business conditions and emerging sector trends.</p>
           </article>
-          <article class="market-card">
-            <span>Regional Lens 02</span>
-            <h3>West &amp; Central Africa</h3>
-            <p>Market access, infrastructure, industrial development and the connections linking regional African economies.</p>
+          <article class="amm-monitor-card">
+            <div class="amm-monitor-code">02</div>
+            <h4>Trade &amp; Connectivity</h4>
+            <p>Trade corridors, logistics networks, ports, aviation, transport infrastructure and cross-border commerce.</p>
           </article>
-          <article class="market-card">
-            <span>Regional Lens 03</span>
-            <h3>North &amp; Southern Africa</h3>
-            <p>Trade relationships, energy and transport systems, sector development and wider continental African connections.</p>
+          <article class="amm-monitor-card">
+            <div class="amm-monitor-code">03</div>
+            <h4>Investment &amp; Industry</h4>
+            <p>Investment environments, sector development, enterprise activity and value-chain opportunities.</p>
+          </article>
+          <article class="amm-monitor-card">
+            <div class="amm-monitor-code">04</div>
+            <h4>Regional Integration</h4>
+            <p>Cross-border economic relationships, regional cooperation, infrastructure connections and continental market integration.</p>
           </article>
         </div>
-        <p class="market-footnote">AFI does not publish unverified live market feeds on this page. Data-led updates include their source, reference period and publication date when published.</p>
+
+        <h3 class="amm-subhead">Regional Lenses</h3>
+        <div class="amm-lens-grid">
+          <article class="amm-lens-card is-priority">
+            <div class="amm-lens-top">
+              <span class="amm-lens-num">Regional Lens 01</span>
+              <span class="amm-priority-badge">Priority Region</span>
+            </div>
+            <h4>East Africa</h4>
+            <p>Trade corridors, logistics networks, investment conditions, aviation links, tourism, regional integration and initial ONE PLATE research in Nairobi, Kenya.</p>
+          </article>
+
+          <article class="amm-lens-card">
+            <div class="amm-lens-top">
+              <span class="amm-lens-num">Regional Lens 02</span>
+            </div>
+            <h4>West Africa</h4>
+            <p>Market access, trade networks, infrastructure, industrial development and regional economic connections.</p>
+          </article>
+
+          <article class="amm-lens-card">
+            <div class="amm-lens-top">
+              <span class="amm-lens-num">Regional Lens 03</span>
+            </div>
+            <h4>Central Africa</h4>
+            <p>Natural resources, energy systems, infrastructure, transport networks and regional trade development.</p>
+          </article>
+
+          <article class="amm-lens-card">
+            <div class="amm-lens-top">
+              <span class="amm-lens-num">Regional Lens 04</span>
+            </div>
+            <h4>North Africa</h4>
+            <p>International trade, energy, industrial development, investment and Mediterranean economic connections.</p>
+          </article>
+
+          <article class="amm-lens-card">
+            <div class="amm-lens-top">
+              <span class="amm-lens-num">Regional Lens 05</span>
+            </div>
+            <h4>Southern Africa</h4>
+            <p>Mining, energy, logistics, financial markets, industrial development and regional commerce.</p>
+          </article>
+        </div>
+
+        <h3 class="amm-subhead">Latest Regional Briefings</h3>
+        <div class="amm-briefings-box" data-briefings-slot="african-market-monitor">
+          <div class="amm-briefing-cats" aria-label="Regional briefing categories">
+            <div class="amm-briefing-cat">Regional Briefing</div>
+            <div class="amm-briefing-cat">Market Update</div>
+            <div class="amm-briefing-cat">Trade &amp; Connectivity Note</div>
+            <div class="amm-briefing-cat">Research Highlight</div>
+          </div>
+          <p class="amm-briefings-empty">Regional briefings and research updates will be published as verified analysis becomes available.</p>
+        </div>
+
+        <h3 class="amm-subhead">Research &amp; Data Standards</h3>
+        <div class="amm-standards-box">
+          <p style="margin:0;">AFI prioritises credible sources, clearly identified reference periods and transparent research methods. Published data-led updates include their source, reference period and publication date. AFI does not present unverified information as live market data.</p>
+        </div>
       </div>
     </section>
 
