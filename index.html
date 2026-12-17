@@ -397,10 +397,45 @@
       text-transform: uppercase; transition: color .2s ease;
     }
     .service-link:hover { color: #142a3d; }
-    .services-footnote {
-      margin-top: 28px; padding: 20px 24px; background: #ffffff;
-      border: 1px solid #e1e7eb; border-left: 3px solid var(--gold);
-      border-radius: 10px; color: #526473; font-size: 12px;
+
+    /* Scoped accent for 06 — Bespoke Executive Briefing & Commercial Scope */
+    #services .service-card--bespoke {
+      background: linear-gradient(155deg, #271d0e 0%, #3a2a12 58%, #22190c 100%);
+      border-color: rgba(214, 173, 98, .58);
+      box-shadow: 0 14px 30px rgba(24, 17, 7, .16);
+    }
+    #services .service-card--bespoke:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 18px 35px rgba(24, 17, 7, .24);
+    }
+    #services .service-card--bespoke .service-code,
+    #services .service-card--bespoke .service-badge,
+    #services .service-card--bespoke .service-link {
+      color: var(--gold-light);
+    }
+    #services .service-card--bespoke h3 {
+      color: #f8efe0;
+    }
+    #services .service-card--bespoke p {
+      color: #e2d2b5;
+    }
+    #services .service-card--bespoke .service-meta {
+      border-top-color: rgba(239, 211, 154, .24);
+    }
+    #services .service-card--bespoke .service-scope {
+      color: #f4e5c6;
+    }
+    #services .service-card--bespoke .service-link:hover {
+      color: #ffffff;
+    }
+    #services .services-footnote {
+      margin-top: 28px; padding: 20px 24px; background: #fcfaf5;
+      border: 1px solid rgba(214, 173, 98, .42); border-left: 3px solid #c99c4e;
+      border-radius: 10px; color: #3f4f5d; font-size: 12px;
+    }
+    #services .services-footnote strong,
+    #services .services-footnote a {
+      color: #142a3d;
     }
 
     .insights { background: #fff; }
@@ -1297,7 +1332,7 @@
             </div>
           </article>
 
-          <article class="service-card">
+          <article class="service-card service-card--bespoke">
             <div class="service-top">
               <span class="service-code">06</span>
               <span class="service-badge">Paid Research</span>
