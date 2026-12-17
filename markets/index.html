@@ -369,7 +369,8 @@
     }
     .footer-links li { margin-bottom: 0.35rem; }
     .footer-links a { color: #d7e0e8; }
-    .footer-links a:hover { color: var(--gold-light); }
+    .footer-links a:hover,
+    .footer-links a[aria-current="page"] { color: var(--gold-light); }
     .footer-bottom {
       max-width: var(--max-w);
       margin: 1.75rem auto 0;
@@ -404,7 +405,7 @@
           <li><a href="../connectivity/">Connectivity</a></li>
           <li><a href="../tourism/">Tourism</a></li>
           <li><a href="../oneplate/">Food Systems</a></li>
-          <li><a href="../training/">Training</a></li>
+          <li><a href="../#training">Training</a></li>
         </ul>
       </nav>
 
@@ -419,7 +420,7 @@
         <li><a href="../connectivity/">Connectivity</a></li>
         <li><a href="../tourism/">Tourism</a></li>
         <li><a href="../oneplate/">Food Systems</a></li>
-        <li><a href="../training/">Training</a></li>
+        <li><a href="../#training">Training</a></li>
       </ul>
     </nav>
   </header>
@@ -696,15 +697,15 @@
         <p>Independent African business intelligence and market research platform covering macroeconomic trends, regional integration, trade, investment, connectivity, tourism, and food systems.</p>
       </div>
       <div>
-        <h3>Research Areas</h3>
+        <h3>Navigation</h3>
         <ul class="footer-links">
-          <li><a href="../markets/">01 / Markets</a></li>
-          <li><a href="../investment/">02 / Investment</a></li>
-          <li><a href="../trade/">03 / Trade</a></li>
-          <li><a href="../connectivity/">04 / Connectivity</a></li>
-          <li><a href="../tourism/">05 / Tourism</a></li>
-          <li><a href="../oneplate/">06 / Food Systems</a></li>
-          <li><a href="../training/">07 / Training</a></li>
+          <li><a href="../markets/" aria-current="page">Markets</a></li>
+          <li><a href="../investment/">Investment</a></li>
+          <li><a href="../trade/">Trade</a></li>
+          <li><a href="../connectivity/">Connectivity</a></li>
+          <li><a href="../tourism/">Tourism</a></li>
+          <li><a href="../oneplate/">Food Systems</a></li>
+          <li><a href="../#training">Training</a></li>
         </ul>
       </div>
     </div>
