@@ -863,7 +863,6 @@
       display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
       max-width: 100%;
     }
-    .feed-sync-time { font-size: 13px; color: #e2eaf0; line-height: 1.6; }
     .feed-sync-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .feed-sync-btn {
       padding: 9px 18px; border-radius: 999px; background: transparent;
@@ -878,6 +877,87 @@
     .feed-feedback { font-size: 12px; line-height: 1.5; color: #cbd7e0; }
     .feed-feedback.is-error { color: #f6b8a8; }
     .feed-feedback.is-success { color: #b7e4c7; }
+    #newsroom .feed-status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    #newsroom .feed-status-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(214,173,98,.24);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    #newsroom .feed-status-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    #newsroom .feed-status-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.45;
+    }
+    #newsroom .feed-status-sub {
+      font-size: 11.5px;
+      color: #b7c6d2;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    #newsroom .feed-status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    #newsroom .feed-status-pill--operational {
+      background: rgba(15,47,40,.9);
+      border: 1px solid rgba(183,228,199,.5);
+      color: #b7e4c7;
+    }
+    #newsroom .feed-status-pill--failed {
+      background: rgba(92,26,22,.85);
+      border: 1px solid rgba(246,184,168,.55);
+      color: #f6b8a8;
+    }
+    #newsroom .feed-status-pill--awaiting {
+      background: rgba(214,173,98,.16);
+      border: 1px solid rgba(214,173,98,.45);
+      color: var(--gold-light);
+    }
+    #newsroom .feed-warnings-box {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(214,173,98,.1);
+      border: 1px solid rgba(214,173,98,.38);
+      color: #f4dca6;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    #newsroom .feed-warnings-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    #newsroom .feed-manual-panel {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: #d3e0ea;
+      line-height: 1.55;
+    }
     .feed-standby-card {
       background: var(--navy-2); border: 1px solid rgba(214,173,98,.28);
       border-radius: 12px; padding: 22px 24px;
@@ -1046,6 +1126,7 @@
         gap: 16px;
       }
       .news-grid { grid-template-columns: repeat(2,1fr); }
+      #newsroom .feed-status-grid { grid-template-columns: repeat(2,1fr); }
     }
     @media (max-width: 700px) {
       .container { width: min(100% - 36px, 560px); }
@@ -1085,7 +1166,8 @@
       #markets .amm-monitor-grid,
       #markets .amm-lens-grid,
       #markets .amm-briefing-cats,
-      .publication-grid, .news-grid { grid-template-columns: 1fr; }
+      .publication-grid, .news-grid,
+      #newsroom .feed-status-grid { grid-template-columns: 1fr; }
       .about-panel { min-height: 260px; padding: 28px; }
       .about-panel blockquote { font-size: 25px; }
       .section-heading-row { display: block; margin-bottom: 30px; }
@@ -1419,24 +1501,57 @@
         <h2 class="section-title">Latest insights &amp; updates.</h2>
         <p class="section-lead">News, analysis and editorial perspectives from Africa Forward Insights, including research notes from ONE PLATE — An AFI Initiative.</p>
 
-        <div class="feed-cycle-box" role="region" aria-label="Unified Feed Status and 6-Hour Check Cycle">
+        <div class="feed-cycle-box" role="region" aria-label="AFI Newsroom Automated Repository Status and Manual Check">
           <div class="feed-cycle-top">
-            <span class="feed-badge">Unified Feed Status · 6-Hour Check Cycle</span>
+            <span class="feed-badge">AFI Newsroom — Automated Repository Check (6-Hour Schedule)</span>
             <div class="feed-sync-meta">
-              <div class="feed-sync-time" id="afiFeedSyncTime" aria-live="polite">
-                <div>Last successful check: Not yet recorded</div>
-                <div>Next scheduled check: Calculating local schedule…</div>
-              </div>
               <div class="feed-sync-row">
                 <button type="button" class="feed-sync-btn" id="afiCheckUpdatesBtn" onclick="triggerAFISixHourSync(true)">Check for Updates</button>
-                <span class="feed-feedback" id="afiFeedFeedback" role="status" aria-live="polite">Browser-side scheduled newsroom check on the AFI GitHub repository.</span>
+                <span class="feed-feedback" id="afiFeedFeedback" role="status" aria-live="polite">On-demand client-side check separate from automated repository status.</span>
               </div>
             </div>
           </div>
+
+          <div class="feed-status-grid" id="afiAutomatedStatusGrid" aria-live="polite">
+            <div class="feed-status-card">
+              <div class="feed-status-label">Automated Status</div>
+              <div class="feed-status-value"><span class="feed-status-pill feed-status-pill--awaiting" id="afiStatusPill">Awaiting First Check</span></div>
+              <div class="feed-status-sub" id="afiStatusDetail">Loading <code>data/newsroom-status.json</code>…</div>
+            </div>
+            <div class="feed-status-card">
+              <div class="feed-status-label">Last Successful Automated Repository Check</div>
+              <div class="feed-status-value" id="afiLastSuccessValue">Not yet recorded</div>
+              <div class="feed-status-sub">Repository check only (not a live external news feed); GitHub Actions cron schedules may be delayed.</div>
+            </div>
+            <div class="feed-status-card">
+              <div class="feed-status-label">Last Detected Content Update</div>
+              <div class="feed-status-value" id="afiLastUpdateValue">Not yet recorded</div>
+              <div class="feed-status-sub" id="afiDigestValue">Manifest digest: —</div>
+            </div>
+            <div class="feed-status-card">
+              <div class="feed-status-label">Published Posts</div>
+              <div class="feed-status-value" id="afiPublishedCountValue">0</div>
+              <div class="feed-status-sub">Files passing frontmatter validation with <code>published: true</code>.</div>
+            </div>
+            <div class="feed-status-card">
+              <div class="feed-status-label">Newly Detected Posts</div>
+              <div class="feed-status-value" id="afiNewCountValue">0</div>
+              <div class="feed-status-sub" id="afiNewCountDetail">Compared against previous successful manifest.</div>
+            </div>
+            <div class="feed-status-card">
+              <div class="feed-status-label">Last Failed Check</div>
+              <div class="feed-status-value" id="afiLastFailureValue">None recorded</div>
+              <div class="feed-status-sub" id="afiFailureReasonValue">Critical failures do not overwrite prior verified metrics.</div>
+            </div>
+          </div>
+
+          <div class="feed-warnings-box" id="afiValidationWarnings" hidden></div>
+          <div class="feed-manual-panel" id="afiManualResult" aria-live="polite">Manual check result: Not yet run in this session.</div>
+
           <div class="feed-standby-card">
-            <h3>Scheduled Newsroom Update Check</h3>
+            <h3>AFI Newsroom — Update Status</h3>
             <p id="afiFeedEmptyMessage">No verified updates are currently available. Publications and relevant information will appear here when they have been successfully retrieved and verified.</p>
-            <p>This six-hour browser-side cycle checks published Markdown posts in the AFI GitHub repository (<code>africaforwardinsights/africa-forward-insights</code>, branch <code>main</code>, folder <code>content/posts</code>) while the page is open or becomes visible; it is not server-side automation or a live connection to external institutions unless dedicated external feeds are connected and verified.</p>
+            <p>Automated status telemetry is recorded by GitHub Actions on the <code>main</code> branch (<code>content/posts</code>, strict <code>published: true</code> validation, deterministic SHA-256 manifest comparison) and published to <code>data/newsroom-status.json</code>. The manual <strong>Check for Updates</strong> button performs a separate client-side fetch against the GitHub repository without altering automated status timestamps.</p>
           </div>
         </div>
 
@@ -1803,14 +1918,11 @@
       repo: 'africa-forward-insights',
       branch: 'main',
       directory: 'content/posts',
+      statusPath: 'data/newsroom-status.json',
       siteBase: '/africa-forward-insights/'
     };
 
-    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
-    const AFI_LAST_SUCCESS_KEY = 'afiNewsroomLastSuccessCheck_v1';
-
     let activeCheckPromise = null;
-    let autoCycleTimerId = null;
 
     const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -2092,57 +2204,144 @@
       return Number.isFinite(parsed) ? parsed : 0;
     };
 
-    function formatLocalDateTime(ms) {
-      if (typeof ms !== 'number' || !Number.isFinite(ms)) return 'Not yet recorded';
+    function formatUtcDisplay(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return 'Not yet recorded';
+      const parsedMs = Date.parse(isoStr);
+      if (!Number.isFinite(parsedMs)) return isoStr;
       try {
-        return new Intl.DateTimeFormat(undefined, {
+        const formatted = new Intl.DateTimeFormat(undefined, {
           dateStyle: 'medium',
-          timeStyle: 'short'
-        }).format(new Date(ms));
+          timeStyle: 'short',
+          timeZone: 'UTC'
+        }).format(new Date(parsedMs));
+        return `${formatted} UTC`;
       } catch (_) {
-        return new Date(ms).toLocaleString();
+        return new Date(parsedMs).toISOString();
       }
     }
 
-    function readLastSuccessfulCheck() {
+    function renderAutomatedStatus(data, unavailableNotice) {
+      const pill = document.getElementById('afiStatusPill');
+      const detail = document.getElementById('afiStatusDetail');
+      const lastSuccessEl = document.getElementById('afiLastSuccessValue');
+      const lastUpdateEl = document.getElementById('afiLastUpdateValue');
+      const digestEl = document.getElementById('afiDigestValue');
+      const pubCountEl = document.getElementById('afiPublishedCountValue');
+      const newCountEl = document.getElementById('afiNewCountValue');
+      const newCountDetailEl = document.getElementById('afiNewCountDetail');
+      const lastFailEl = document.getElementById('afiLastFailureValue');
+      const failReasonEl = document.getElementById('afiFailureReasonValue');
+      const warningsBox = document.getElementById('afiValidationWarnings');
+
+      if (!data || typeof data !== 'object') {
+        if (pill) {
+          pill.className = 'feed-status-pill feed-status-pill--awaiting';
+          pill.textContent = 'Status Unavailable';
+        }
+        if (detail) {
+          detail.textContent = unavailableNotice || 'Unable to load data/newsroom-status.json.';
+        }
+        return;
+      }
+
+      const rawStatus = String(data.status || 'awaiting_first_check');
+      if (pill) {
+        if (rawStatus === 'operational') {
+          pill.className = 'feed-status-pill feed-status-pill--operational';
+          pill.textContent = 'Operational';
+        } else if (rawStatus === 'check_failed') {
+          pill.className = 'feed-status-pill feed-status-pill--failed';
+          pill.textContent = 'Check Failed';
+        } else {
+          pill.className = 'feed-status-pill feed-status-pill--awaiting';
+          pill.textContent = 'Awaiting First Check';
+        }
+      }
+
+      if (detail) {
+        if (rawStatus === 'check_failed') {
+          detail.textContent = 'Latest workflow run encountered a critical failure; prior verified metrics are preserved.';
+        } else if (rawStatus === 'operational') {
+          detail.textContent = 'Repository manifest verified by GitHub Actions.';
+        } else {
+          detail.textContent = 'No completed automated repository check recorded yet.';
+        }
+      }
+
+      if (lastSuccessEl) {
+        lastSuccessEl.textContent = formatUtcDisplay(data.last_successful_automated_check_utc);
+      }
+      if (lastUpdateEl) {
+        lastUpdateEl.textContent = formatUtcDisplay(data.last_detected_content_update_utc);
+      }
+      if (digestEl) {
+        digestEl.textContent = data.content_digest
+          ? `Manifest digest: ${String(data.content_digest).slice(0, 16)}…`
+          : 'Manifest digest: —';
+      }
+
+      const publishedCount = Number.isFinite(Number(data.published_posts_count))
+        ? Number(data.published_posts_count)
+        : 0;
+      const newCount = Number.isFinite(Number(data.newly_detected_posts_count))
+        ? Number(data.newly_detected_posts_count)
+        : 0;
+
+      if (pubCountEl) pubCountEl.textContent = String(publishedCount);
+      if (newCountEl) newCountEl.textContent = String(newCount);
+
+      if (newCountDetailEl) {
+        if (data.manifest_mode === 'baseline_initialized') {
+          newCountDetailEl.textContent = 'Baseline manifest initialized (not newly discovered content).';
+        } else {
+          newCountDetailEl.textContent = 'Compared against previous successful manifest.';
+        }
+      }
+
+      if (lastFailEl) {
+        lastFailEl.textContent = data.last_failed_check_utc
+          ? formatUtcDisplay(data.last_failed_check_utc)
+          : 'None recorded';
+      }
+      if (failReasonEl) {
+        failReasonEl.textContent = data.last_failure_reason
+          ? String(data.last_failure_reason)
+          : 'Critical failures do not overwrite prior verified metrics.';
+      }
+
+      if (warningsBox) {
+        const warnings = Array.isArray(data.validation_warnings) ? data.validation_warnings : [];
+        if (warnings.length) {
+          warningsBox.hidden = false;
+          warningsBox.innerHTML =
+            `<strong>Excluded Markdown Validation Warnings (${warnings.length}):</strong>` +
+            `<ul>${warnings.map(w => `<li>${escapeHTML(String(w))}</li>`).join('')}</ul>`;
+        } else {
+          warningsBox.hidden = true;
+          warningsBox.innerHTML = '';
+        }
+      }
+    }
+
+    async function loadAutomatedNewsroomStatus() {
       try {
-        const raw = localStorage.getItem(AFI_LAST_SUCCESS_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        const ts = typeof parsed === 'number' ? parsed : parsed && parsed.timestamp;
-        return typeof ts === 'number' && Number.isFinite(ts) && ts > 0 ? ts : null;
+        const res = await fetch(`${AFI_REPO_CONFIG.siteBase}${AFI_REPO_CONFIG.statusPath}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        renderAutomatedStatus(data);
       } catch (_) {
-        return null;
+        renderAutomatedStatus(null, 'Automated status file (data/newsroom-status.json) is not yet available.');
       }
-    }
-
-    function writeLastSuccessfulCheck(timestampMs) {
-      try {
-        localStorage.setItem(AFI_LAST_SUCCESS_KEY, JSON.stringify({ timestamp: timestampMs }));
-      } catch (_) {}
-    }
-
-    function renderScheduleDisplay(lastSuccessMs, baseReferenceMs) {
-      const timeEl = document.getElementById('afiFeedSyncTime');
-      if (!timeEl) return;
-
-      const lastText = lastSuccessMs ? formatLocalDateTime(lastSuccessMs) : 'No successful check recorded yet';
-      const anchorMs = lastSuccessMs ?? baseReferenceMs ?? Date.now();
-      const now = Date.now();
-      let nextMs = anchorMs + SIX_HOURS_MS;
-      while (nextMs <= now) {
-        nextMs += SIX_HOURS_MS;
-      }
-      const nextText = formatLocalDateTime(nextMs);
-
-      timeEl.innerHTML =
-        `<div>Last successful check: <strong>${escapeHTML(lastText)}</strong></div>` +
-        `<div>Next scheduled check: <strong>${escapeHTML(nextText)}</strong></div>`;
     }
 
     function setButtonState(state, messageText) {
       const btn = document.getElementById('afiCheckUpdatesBtn');
       const feedback = document.getElementById('afiFeedFeedback');
+      const manualResult = document.getElementById('afiManualResult');
 
       if (btn) {
         if (state === 'loading') {
@@ -2161,6 +2360,11 @@
         feedback.classList.remove('is-error', 'is-success');
         if (state === 'error') feedback.classList.add('is-error');
         if (state === 'success') feedback.classList.add('is-success');
+      }
+
+      if (manualResult && typeof messageText === 'string') {
+        const checkedAt = new Date().toISOString();
+        manualResult.textContent = `Manual check result (${checkedAt}): ${messageText}`;
       }
     }
 
@@ -2217,9 +2421,7 @@
       }
 
       const grid = document.getElementById('afiNewsGrid');
-      const previousLastSuccess = readLastSuccessfulCheck();
-
-      setButtonState('loading', isManualCheck ? 'Checking AFI Newsroom on GitHub…' : 'Running scheduled newsroom check…');
+      setButtonState('loading', isManualCheck ? 'Checking AFI Newsroom on GitHub…' : 'Loading published repository posts…');
       if (grid && !grid.children.length) {
         grid.innerHTML = '<div class="news-empty">Checking the AFI Newsroom repository for published articles…</div>';
       }
@@ -2253,26 +2455,22 @@
           }));
 
           const published = posts
-            .filter(x => x && x.title && x.published !== false && x.published !== 'false')
+            .filter(x => x && x.title && x.published === true)
             .sort((a, b) => {
               const delta = parsePostDateMs(b.date) - parsePostDateMs(a.date);
               if (delta !== 0) return delta;
               return String(b.date || '').localeCompare(String(a.date || ''));
             });
 
-          const completedAt = Date.now();
-          writeLastSuccessfulCheck(completedAt);
-          renderScheduleDisplay(completedAt, completedAt);
           renderPublishedPosts(published);
 
           const statusMsg = published.length
-            ? `Check succeeded: ${published.length} published ${published.length === 1 ? 'update' : 'updates'} verified.`
-            : 'Check succeeded: No verified updates are currently available.';
+            ? `Client check complete: ${published.length} published ${published.length === 1 ? 'record' : 'records'} loaded.`
+            : 'Client check complete: No posts with published: true found.';
           setButtonState('success', statusMsg);
         } catch (error) {
           console.error('AFI Newsroom check error:', error);
-          renderScheduleDisplay(previousLastSuccess, Date.now());
-          setButtonState('error', 'Update check temporarily unavailable. Previous verified status preserved; please try again.');
+          setButtonState('error', 'Client check temporarily unavailable. Automated repository status above was not altered.');
 
           if (grid && (!grid.querySelector('.news-card'))) {
             grid.innerHTML = '<div class="news-empty">AFI Newsroom updates could not be retrieved right now. The repository may be temporarily unreachable or empty; no unverified items are displayed.</div>';
@@ -2287,52 +2485,12 @@
 
     function triggerAFISixHourSync(force) {
       if (activeCheckPromise) return activeCheckPromise;
-      const lastSuccess = readLastSuccessfulCheck();
-      const now = Date.now();
-      const due = force || !lastSuccess || (now - lastSuccess >= SIX_HOURS_MS);
-      if (due) {
-        return performNewsroomRetrieval(Boolean(force));
-      }
-      renderScheduleDisplay(lastSuccess, now);
-      setButtonState('success', 'Up to date within the current six-hour check window.');
-      return Promise.resolve();
+      return performNewsroomRetrieval(Boolean(force));
     }
-
-    function scheduleSixHourAutoCycle() {
-      if (autoCycleTimerId !== null) {
-        clearTimeout(autoCycleTimerId);
-        autoCycleTimerId = null;
-      }
-
-      const lastSuccess = readLastSuccessfulCheck();
-      const now = Date.now();
-      const nextDueMs = lastSuccess ? (lastSuccess + SIX_HOURS_MS) : (now + SIX_HOURS_MS);
-      const delayMs = Math.max(1000, Math.min(nextDueMs - now, SIX_HOURS_MS));
-
-      autoCycleTimerId = setTimeout(async () => {
-        if (document.visibilityState === 'visible') {
-          await performNewsroomRetrieval(false);
-        }
-        scheduleSixHourAutoCycle();
-      }, delayMs);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        const lastSuccess = readLastSuccessfulCheck();
-        renderScheduleDisplay(lastSuccess, Date.now());
-        if (!lastSuccess || (Date.now() - lastSuccess >= SIX_HOURS_MS)) {
-          performNewsroomRetrieval(false);
-        }
-        scheduleSixHourAutoCycle();
-      }
-    });
 
     (function bootstrapNewsroom() {
-      const storedLastSuccess = readLastSuccessfulCheck();
-      renderScheduleDisplay(storedLastSuccess, Date.now());
+      loadAutomatedNewsroomStatus();
       performNewsroomRetrieval(false);
-      scheduleSixHourAutoCycle();
     })();
   </script>
 </body>
