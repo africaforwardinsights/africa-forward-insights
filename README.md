@@ -17,12 +17,12 @@ The root homepage (`index.html`) is organized into 10 consolidated sections:
 1. **Hero** (`#home`) — Platform positioning, primary actions (`oneplate/`, `#services`, `#focus`), and regional focus highlights.
 2. **About AFI** (`#about`) — Guiding principle, platform overview, and consolidated Research & Data Standards.
 3. **Research Areas** (`#focus`) — Six core research sectors linking to dedicated subpages.
-4. **ONE PLATE — An AFI Initiative** (`#oneplate`) — Research overview, core inquiry areas, scoped evidence highlights, and status/limitations notice.
+4. **ONE PLATE — An AFI Initiative** (`#oneplate`) — Primary research overview, inquiry areas, scoped evidence highlights, and status/limitations notice.
 5. **AFI Paid Research Services** (`#services`) — Six commissioned research deliverables available on request.
-6. **AFI Insights & Analysis** (`#insights`) — Editorial themes and briefing series highlight.
-7. **AFI Newsroom** (`#newsroom`) — Automated repository status telemetry (`data/newsroom-status.json`), on-demand client-side update check, and published Markdown articles from `content/posts`.
-8. **African Market Monitor** (`#markets`) — Four monitoring pillars, five Regional Lenses (East Africa as priority region, West, Central, North, and Southern Africa), briefing categories, and data standards.
-9. **AFI Research Library** (`#publications`) — Featured ONE PLATE research in development, four publication categories (separating research in development from forthcoming directions), and editorial standards.
+6. **AFI Insights & Analysis** (`#insights`) — Editorial themes and regional corridor coverage (`trade/`).
+7. **AFI Newsroom** (`#newsroom`) — Automated repository status telemetry (`data/newsroom-status.json`), manual `Check for Updates` action, and published Markdown articles from `content/posts`.
+8. **African Market Monitor** (`#markets`) — Four monitoring pillars, five Regional Lenses (East Africa as Priority Region, West, Central, North, and Southern Africa), and data standards.
+9. **AFI Research Library** (`#publications`) — Publication categories separating forthcoming tracks from `ONE PLATE` research in development.
 10. **Contact & Partnerships** (`#contact`) — Direct email enquiries for general, ONE PLATE, and media/publications outreach.
 
 ---
@@ -73,7 +73,6 @@ Integrated regional monitoring on the homepage (`#markets`):
 
 - **What We Monitor:** Market Signals, Trade & Connectivity, Investment & Industry, and Regional Integration.
 - **Regional Lenses:** East Africa (*Priority Region*), West Africa, Central Africa, North Africa, and Southern Africa.
-- **Briefing Categories:** Regional Briefing, Market Update, Trade & Connectivity Note, and Research Highlight (published as verified analysis becomes available).
 
 ---
 
