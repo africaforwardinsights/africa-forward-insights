@@ -362,10 +362,10 @@
     .insights-feature {
       display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden;
       border-radius: var(--radius); background: var(--navy); color: white;
-      margin-top: 36px; box-shadow: var(--shadow);
+      margin-top: 32px; box-shadow: var(--shadow);
     }
     .insights-visual {
-      min-height: 310px; position: relative; overflow: hidden;
+      min-height: 290px; position: relative; overflow: hidden;
       background:
         linear-gradient(135deg, rgba(8,24,39,.18), rgba(8,24,39,.72)),
         radial-gradient(circle at 70% 35%, rgba(214,173,98,.4), transparent 24%),
@@ -378,32 +378,32 @@
     }
     .insights-visual::after { width: 210px; height: 210px; right: -5px; top: 60px; pointer-events: none; }
     .visual-label { position: relative; z-index: 1; color: var(--gold-light); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
-    .insights-copy { padding: 38px; display: flex; flex-direction: column; justify-content: center; }
+    .insights-copy { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
     .insights-copy .section-kicker { color: var(--gold-light); }
-    .insights-copy h3 { font-family: Georgia, serif; font-size: clamp(27px,3vw,36px); line-height: 1.2; font-weight: 400; margin: 0 0 14px; }
+    .insights-copy h3 { font-family: Georgia, serif; font-size: clamp(26px,3vw,34px); line-height: 1.2; font-weight: 400; margin: 0 0 12px; }
     .insights-copy p { color: #b9c6d0; font-size: 14px; margin: 0 0 18px; }
     .text-link { color: var(--gold-light); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
-    .editorial-note { margin-top: 16px; color: #98a9b7; font-size: 11px; }
+    .editorial-note { margin-top: 14px; color: #98a9b7; font-size: 11px; }
 
     .newsroom { background: #f4f6f7; }
     .feed-cycle-box {
       background: var(--navy); color: var(--white);
       border: 1px solid rgba(214,173,98,.32); border-radius: 14px;
-      padding: 24px 26px; margin-top: 26px; box-shadow: var(--shadow);
+      padding: 20px 24px; margin-top: 24px; box-shadow: var(--shadow);
       overflow-wrap: anywhere;
     }
     .feed-cycle-top {
       display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: flex-start; gap: 18px; padding-bottom: 18px;
-      margin-bottom: 18px; border-bottom: 1px solid var(--line);
+      align-items: center; gap: 16px; padding-bottom: 16px;
+      margin-bottom: 16px; border-bottom: 1px solid var(--line);
     }
     .feed-badge {
       display: inline-flex; align-items: center; max-width: 100%;
-      padding: 8px 16px; border-radius: 999px;
+      padding: 7px 14px; border-radius: 999px;
       background: rgba(214,173,98,.14); border: 1px solid rgba(214,173,98,.45);
-      color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      color: var(--gold-light); font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
     }
-    .feed-sync-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 100%; }
+    .feed-sync-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; }
     .feed-sync-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .feed-sync-btn {
       padding: 9px 18px; border-radius: 999px; background: transparent;
@@ -415,21 +415,19 @@
     .feed-feedback { font-size: 12px; line-height: 1.5; color: #cbd7e0; }
     .feed-feedback.is-error { color: #f6b8a8; }
     .feed-feedback.is-success { color: #b7e4c7; }
-    #newsroom .feed-status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-    #newsroom .feed-status-card { background: var(--navy-2); border: 1px solid rgba(214,173,98,.24); border-radius: 10px; padding: 14px 16px; }
-    #newsroom .feed-status-label { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
-    #newsroom .feed-status-value { font-size: 14px; font-weight: 700; color: var(--white); line-height: 1.45; }
-    #newsroom .feed-status-sub { font-size: 11.5px; color: #b7c6d2; margin-top: 4px; line-height: 1.5; }
+    #newsroom .feed-status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    #newsroom .feed-status-card { background: var(--navy-2); border: 1px solid rgba(214,173,98,.24); border-radius: 10px; padding: 12px 15px; }
+    #newsroom .feed-status-label { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 5px; }
+    #newsroom .feed-status-value { font-size: 14px; font-weight: 700; color: var(--white); line-height: 1.4; }
+    #newsroom .feed-status-sub { font-size: 11px; color: #b7c6d2; margin-top: 3px; line-height: 1.45; }
     #newsroom .feed-status-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
     #newsroom .feed-status-pill--operational { background: rgba(15,47,40,.9); border: 1px solid rgba(183,228,199,.5); color: #b7e4c7; }
     #newsroom .feed-status-pill--failed { background: rgba(92,26,22,.85); border: 1px solid rgba(246,184,168,.55); color: #f6b8a8; }
     #newsroom .feed-status-pill--awaiting { background: rgba(214,173,98,.16); border: 1px solid rgba(214,173,98,.45); color: var(--gold-light); }
-    #newsroom .feed-warnings-box { margin-bottom: 18px; padding: 12px 16px; border-radius: 10px; background: rgba(214,173,98,.1); border: 1px solid rgba(214,173,98,.38); color: #f4dca6; font-size: 12px; line-height: 1.6; }
+    #newsroom .feed-warnings-box { margin-bottom: 14px; padding: 12px 16px; border-radius: 10px; background: rgba(214,173,98,.1); border: 1px solid rgba(214,173,98,.38); color: #f4dca6; font-size: 12px; line-height: 1.6; }
     #newsroom .feed-warnings-box ul { margin: 6px 0 0; padding-left: 18px; }
-    #newsroom .feed-manual-panel { margin-bottom: 18px; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 12px; color: #d3e0ea; line-height: 1.55; }
-    .feed-standby-card { background: var(--navy-2); border: 1px solid rgba(214,173,98,.28); border-radius: 12px; padding: 20px 22px; }
-    .feed-standby-card h3 { margin: 0 0 8px; font-family: Georgia, serif; font-weight: 400; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.3; color: var(--white); }
-    .feed-standby-card p { margin: 0; font-size: 13.5px; color: #c7d3dd; line-height: 1.7; }
+    #newsroom .feed-manual-panel { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 11.5px; color: #d3e0ea; line-height: 1.5; }
+    .feed-standby-line { margin: 12px 0 0; font-size: 12px; color: #b7c6d2; line-height: 1.55; }
     .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 24px; }
     .news-card { background: #fff; border: 1px solid #e1e7eb; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
     .news-card img.news-cover { width: 100%; height: 175px; object-fit: cover; background: #dfe6ea; }
@@ -466,30 +464,12 @@
     #markets .amm-priority-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(214, 173, 98, .22); border: 1px solid rgba(214, 173, 98, .75); color: var(--gold-light); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     #markets .amm-lens-card h4 { font-family: Georgia, serif; font-size: 20px; font-weight: 400; margin: 4px 0 8px; color: #ffffff; }
     #markets .amm-lens-card p { margin: 0; color: #d3e0ea; font-size: 12.5px; line-height: 1.65; }
-    #markets .amm-briefings-box { background: var(--navy-2); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
-    #markets .amm-briefing-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-    #markets .amm-briefing-cat { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--gold-light); font-size: 12.5px; font-weight: 700; }
-    #markets .amm-briefings-empty { margin: 0; padding: 14px 16px; background: rgba(255,255,255,.03); border-left: 3px solid var(--gold); border-radius: 6px; color: #cedae3; font-size: 13px; }
-    #markets .amm-standards-box { margin-top: 18px; padding: 16px 20px; background: var(--navy-2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; color: #d4e0ea; font-size: 13px; line-height: 1.7; }
+    #markets .amm-standards-box { margin-top: 22px; padding: 16px 20px; background: var(--navy-2); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; color: #d4e0ea; font-size: 13px; line-height: 1.7; }
 
     #publications.publications { background: #ffffff; }
     #publications .arl-identity { color: #142a3d; font-family: Georgia, serif; font-size: clamp(20px, 2.2vw, 26px); font-weight: 400; margin: 0 0 10px; }
-    #publications .arl-featured {
-      margin-top: 28px; background: linear-gradient(155deg, var(--navy) 0%, var(--green) 100%);
-      color: var(--white); border: 1px solid rgba(214,173,98,.48); border-radius: 16px;
-      padding: 28px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-    }
-    #publications .arl-featured-copy { max-width: 720px; }
-    #publications .arl-featured-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-    #publications .arl-featured-kicker { color: var(--gold-light); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-    #publications .arl-featured h3 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.8vw, 31px); line-height: 1.22; margin: 0 0 8px; color: var(--white); }
-    #publications .arl-featured p { color: #d7e2e8; font-size: 13.5px; line-height: 1.72; margin: 0; }
-    #publications .arl-status-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-    #publications .arl-status-dev { background: rgba(214,173,98,.18); border: 1px solid rgba(214,173,98,.65); color: var(--gold-light); }
-    #publications .arl-status-dev-light { background: #fdf6e6; border: 1px solid rgba(214,173,98,.75); color: #71511c; }
-    #publications .arl-status-forthcoming { background: #f1f4f6; border: 1px solid #d5dfe5; color: #3a4f61; }
-    #publications .publication-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
-    #publications .publication-card { border: 1px solid #dfe6ea; border-radius: 13px; padding: 24px; min-height: 230px; background: #fafbfc; display: flex; flex-direction: column; }
+    #publications .publication-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+    #publications .publication-card { border: 1px solid #dfe6ea; border-radius: 13px; padding: 24px; min-height: 220px; background: #fafbfc; display: flex; flex-direction: column; }
     #publications .publication-card.featured-briefing { background: #f5f8f6; border-color: rgba(22,61,52,.28); }
     #publications .arl-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     #publications .pub-code { color: #8c6932; font-family: Georgia, serif; font-size: 15px; font-weight: 700; }
@@ -498,6 +478,9 @@
     #publications .publication-card p { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.7; }
     #publications .pub-note { margin-top: auto; padding-top: 12px; border-top: 1px solid #e6ecef; color: #5d6e7e; font-size: 11px; font-weight: 600; }
     #publications .pub-link { margin-top: auto; padding-top: 12px; border-top: 1px solid #dce5e0; color: #143a31; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    #publications .arl-status-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    #publications .arl-status-dev-light { background: #fdf6e6; border: 1px solid rgba(214,173,98,.75); color: #71511c; }
+    #publications .arl-status-forthcoming { background: #f1f4f6; border: 1px solid #d5dfe5; color: #3a4f61; }
     #publications .editorial-standards { margin-top: 24px; padding: 18px 22px; border: 1px solid #e1e7eb; border-left: 3px solid var(--gold); background: #f5f7f8; color: #2c4052; font-size: 13px; line-height: 1.7; border-radius: 0 10px 10px 0; }
 
     .connect { padding: 0; background: var(--gold); }
@@ -526,7 +509,7 @@
       .about-grid, .oneplate-summary-grid { grid-template-columns: 1fr; gap: 24px; }
       .focus-grid, .services-grid { grid-template-columns: repeat(2,1fr); }
       .insights-feature { grid-template-columns: 1fr 1fr; }
-      #markets .amm-monitor-grid, #markets .amm-briefing-cats, #markets .amm-lens-grid { grid-template-columns: repeat(2,1fr); }
+      #markets .amm-monitor-grid, #markets .amm-lens-grid { grid-template-columns: repeat(2,1fr); }
       .news-grid { grid-template-columns: repeat(2,1fr); }
       #newsroom .feed-status-grid { grid-template-columns: repeat(2,1fr); }
     }
@@ -553,7 +536,7 @@
       .about-grid, .insights-feature { grid-template-columns: 1fr; }
       .insights-visual { min-height: 200px; }
       .insights-copy { padding: 26px; }
-      #markets .amm-monitor-grid, #markets .amm-lens-grid, #markets .amm-briefing-cats,
+      #markets .amm-monitor-grid, #markets .amm-lens-grid,
       .publication-grid, .news-grid, #newsroom .feed-status-grid { grid-template-columns: 1fr; }
       .section-heading-row { display: block; margin-bottom: 28px; }
       .focus-grid, .services-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -689,7 +672,7 @@
       </div>
     </section>
 
-    <!-- 4. ONE PLATE — An AFI Initiative -->
+    <!-- 4. ONE PLATE — An AFI Initiative (Primary Introduction) -->
     <section class="oneplate-sec" id="oneplate" aria-labelledby="oneplate-heading">
       <div class="container">
         <div class="section-kicker">Dedicated Research Initiative Within AFI</div>
@@ -840,17 +823,17 @@
       <div class="container">
         <div class="section-kicker">AFI Insights &amp; Analysis</div>
         <h2 class="section-title">Beyond the headline.<br>Into the forces shaping markets.</h2>
-        <p class="section-lead">Editorial coverage and published briefings across trade, investment, connectivity, tourism, sustainable development and ONE PLATE.</p>
+        <p class="section-lead">Editorial coverage across trade, investment, connectivity, tourism and sustainable economic development.</p>
         <div class="insights-feature">
           <div class="insights-visual">
-            <div class="visual-label">AFI Briefing Series · East Africa &amp; Food Systems</div>
+            <div class="visual-label">AFI Briefing Series · Regional Corridors</div>
           </div>
           <div class="insights-copy">
-            <div class="section-kicker">Editorial Themes &amp; ONE PLATE</div>
-            <h3>East Africa’s Trade Corridors &amp; Food Access Perspectives</h3>
-            <p>Exploring how ports, inland transport, border processes and African markets fit together — alongside ONE PLATE — An AFI Initiative on practical, economically sustainable food access starting in Nairobi, Kenya.</p>
-            <a class="text-link" href="oneplate/">Read Full ONE PLATE Research ↗</a>
-            <div class="editorial-note">Editorial themes announced. Research and publications released as verified work is completed.</div>
+            <div class="section-kicker">Editorial Themes</div>
+            <h3>East Africa’s Trade Corridors &amp; Market Perspectives</h3>
+            <p>Examining how ports, inland transport, border processes and regional markets fit together across African trade hubs.</p>
+            <a class="text-link" href="trade/">Read Trade Research ↗</a>
+            <div class="editorial-note">Briefings are released as verified work is completed.</div>
           </div>
         </div>
       </div>
@@ -861,15 +844,14 @@
       <div class="container">
         <div class="section-kicker">AFI Newsroom</div>
         <h2 class="section-title">Latest insights &amp; updates.</h2>
-        <p class="section-lead">Published repository records, automated status telemetry and manual update checks from AFI Newsroom.</p>
 
         <div class="feed-cycle-box" role="region" aria-label="AFI Newsroom Automated Repository Status and Manual Check">
           <div class="feed-cycle-top">
-            <span class="feed-badge">AFI Newsroom — Automated Repository Check (6-Hour Schedule)</span>
+            <span class="feed-badge">6-Hour Automated Check</span>
             <div class="feed-sync-meta">
               <div class="feed-sync-row">
                 <button type="button" class="feed-sync-btn" id="afiCheckUpdatesBtn" onclick="triggerAFISixHourSync(true)">Check for Updates</button>
-                <span class="feed-feedback" id="afiFeedFeedback" role="status" aria-live="polite">On-demand client-side check separate from automated repository status.</span>
+                <span class="feed-feedback" id="afiFeedFeedback" role="status" aria-live="polite">Ready.</span>
               </div>
             </div>
           </div>
@@ -881,39 +863,35 @@
               <div class="feed-status-sub" id="afiStatusDetail">Loading <code>data/newsroom-status.json</code>…</div>
             </div>
             <div class="feed-status-card">
-              <div class="feed-status-label">Last Successful Automated Repository Check</div>
+              <div class="feed-status-label">Last Successful Check</div>
               <div class="feed-status-value" id="afiLastSuccessValue">Not yet recorded</div>
-              <div class="feed-status-sub">Repository check only; GitHub Actions cron schedules may be delayed.</div>
+              <div class="feed-status-sub">GitHub Actions manifest check.</div>
             </div>
             <div class="feed-status-card">
-              <div class="feed-status-label">Last Detected Content Update</div>
+              <div class="feed-status-label">Last Content Update</div>
               <div class="feed-status-value" id="afiLastUpdateValue">Not yet recorded</div>
               <div class="feed-status-sub" id="afiDigestValue">Manifest digest: —</div>
             </div>
             <div class="feed-status-card">
               <div class="feed-status-label">Published Posts</div>
               <div class="feed-status-value" id="afiPublishedCountValue">0</div>
-              <div class="feed-status-sub">Files passing frontmatter validation with <code>published: true</code>.</div>
+              <div class="feed-status-sub">Validated <code>published: true</code> entries.</div>
             </div>
             <div class="feed-status-card">
-              <div class="feed-status-label">Newly Detected Posts</div>
+              <div class="feed-status-label">Newly Detected</div>
               <div class="feed-status-value" id="afiNewCountValue">0</div>
-              <div class="feed-status-sub" id="afiNewCountDetail">Compared against previous successful manifest.</div>
+              <div class="feed-status-sub" id="afiNewCountDetail">Compared against prior manifest.</div>
             </div>
             <div class="feed-status-card">
               <div class="feed-status-label">Last Failed Check</div>
               <div class="feed-status-value" id="afiLastFailureValue">None recorded</div>
-              <div class="feed-status-sub" id="afiFailureReasonValue">Critical failures do not overwrite prior verified metrics.</div>
+              <div class="feed-status-sub" id="afiFailureReasonValue">Prior metrics preserved on error.</div>
             </div>
           </div>
 
           <div class="feed-warnings-box" id="afiValidationWarnings" hidden></div>
-          <div class="feed-manual-panel" id="afiManualResult" aria-live="polite">Manual check result: Not yet run in this session.</div>
-
-          <div class="feed-standby-card">
-            <h3>AFI Newsroom — Update Status</h3>
-            <p id="afiFeedEmptyMessage">No verified updates are currently available. Telemetry is recorded by GitHub Actions on <code>main</code> (<code>content/posts</code>, SHA-256 manifest in <code>data/newsroom-status.json</code>); manual checks fetch client-side without altering automated timestamps.</p>
-          </div>
+          <div class="feed-manual-panel" id="afiManualResult" aria-live="polite">Manual check: Not yet run in this session.</div>
+          <p class="feed-standby-line" id="afiFeedEmptyMessage">No verified updates are currently available.</p>
         </div>
 
         <div class="news-grid" id="afiNewsGrid" aria-live="polite">
@@ -923,7 +901,7 @@
       </div>
     </section>
 
-    <!-- 8. African Market Monitor (consolidates Regional Lenses & Geographic Perspective) -->
+    <!-- 8. African Market Monitor -->
     <section class="markets" id="markets" aria-labelledby="amm-heading">
       <div class="container">
         <div class="section-kicker">African Market Monitor</div>
@@ -1002,42 +980,19 @@
           </article>
         </div>
 
-        <h3 class="amm-subhead">Latest Regional Briefings</h3>
-        <div class="amm-briefings-box" data-briefings-slot="african-market-monitor">
-          <div class="amm-briefing-cats" aria-label="Regional briefing categories">
-            <div class="amm-briefing-cat">Regional Briefing</div>
-            <div class="amm-briefing-cat">Market Update</div>
-            <div class="amm-briefing-cat">Trade &amp; Connectivity Note</div>
-            <div class="amm-briefing-cat">Research Highlight</div>
-          </div>
-          <p class="amm-briefings-empty">Regional briefings and research updates will be published as verified analysis becomes available.</p>
-        </div>
-
         <div class="amm-standards-box">
           <strong>Research &amp; Data Standards:</strong> Published data-led updates include their source, reference period and publication date. AFI does not present unverified information as live market data.
         </div>
       </div>
     </section>
 
-    <!-- 9. AFI Research Library (consolidates Reports & Publications and Research Library) -->
+    <!-- 9. AFI Research Library -->
     <section class="publications" id="publications" aria-labelledby="arl-heading">
       <div class="container">
         <div class="section-kicker">Reports &amp; Publications</div>
         <h2 class="section-title" id="arl-heading">AFI Research Library</h2>
         <p class="arl-identity">Research with context. Insights with a purpose.</p>
-        <p class="section-lead">An evolving collection of independent research, regional market briefings and sector perspectives — clearly separating research in development from forthcoming categories.</p>
-
-        <article class="arl-featured" aria-label="Featured research in development: ONE PLATE">
-          <div class="arl-featured-copy">
-            <div class="arl-featured-meta">
-              <span class="arl-featured-kicker">Featured Research · ONE PLATE — An AFI Initiative</span>
-              <span class="arl-status-badge arl-status-dev">Research in Development · Nairobi, Kenya</span>
-            </div>
-            <h3>Nairobi Food Access &amp; Supply Chain Research</h3>
-            <p>An independent research initiative examining food affordability, market signals, supply-chain connections and practical approaches to economically sustainable food access.</p>
-          </div>
-          <a class="btn btn-gold" href="oneplate/">Read Full ONE PLATE Research ↗</a>
-        </article>
+        <p class="section-lead">Catalog of forthcoming publication categories alongside ONE PLATE research in development.</p>
 
         <div class="publication-grid" aria-label="Publication categories">
           <article class="publication-card">
@@ -1048,7 +1003,7 @@
             <div class="pub-type">Market Briefings</div>
             <h3>Regional market perspectives.</h3>
             <p>Focused analysis of selected African markets, economic developments, business conditions and regional opportunities.</p>
-            <div class="pub-note">Publication direction — no completed reports yet.</div>
+            <div class="pub-note">No completed reports yet.</div>
           </article>
 
           <article class="publication-card">
@@ -1058,8 +1013,8 @@
             </div>
             <div class="pub-type">Sector Notes</div>
             <h3>Trade, logistics &amp; connectivity.</h3>
-            <p>Research examining African trade corridors, transport systems, logistics networks, aviation and the infrastructure supporting regional commerce.</p>
-            <div class="pub-note">Publication direction — no completed reports yet.</div>
+            <p>Research examining African trade corridors, transport systems, logistics networks, aviation and regional commerce infrastructure.</p>
+            <div class="pub-note">No completed reports yet.</div>
           </article>
 
           <article class="publication-card">
@@ -1069,8 +1024,8 @@
             </div>
             <div class="pub-type">Special Reports</div>
             <h3>Investment &amp; development themes.</h3>
-            <p>In-depth analysis of cross-sector opportunities, investment environments, enterprise development and sustainable economic progress across Africa.</p>
-            <div class="pub-note">Publication direction — no completed reports yet.</div>
+            <p>Cross-sector analysis of investment environments, enterprise development and sustainable economic progress across Africa.</p>
+            <div class="pub-note">No completed reports yet.</div>
           </article>
 
           <article class="publication-card featured-briefing">
@@ -1080,13 +1035,13 @@
             </div>
             <div class="pub-type">Food Systems Briefings</div>
             <h3>ONE PLATE — Nairobi Food Access &amp; Supply Chain Research.</h3>
-            <p>Dedicated research on food access, affordability, supply chains and market systems, beginning in Nairobi, Kenya.</p>
+            <p>Research in development (Nairobi, Kenya); status, findings and limitations are detailed in the ONE PLATE section above.</p>
             <a class="pub-link" href="oneplate/">Read Full ONE PLATE Research ↗</a>
           </article>
         </div>
 
         <div class="editorial-standards">
-          <strong>Editorial and research standards:</strong> AFI distinguishes verified information, preliminary observations, proposed research scope and identified research gaps. Publications reference relevant sources, dates and research limitations. Unverified information is not presented as established evidence.
+          <strong>Editorial and research standards:</strong> AFI distinguishes verified information, preliminary observations, proposed research scope and identified research gaps. Unverified information is not presented as established evidence.
         </div>
       </div>
     </section>
@@ -1557,11 +1512,11 @@
 
       if (detail) {
         if (rawStatus === 'check_failed') {
-          detail.textContent = 'Latest workflow run encountered a critical failure; prior verified metrics are preserved.';
+          detail.textContent = 'Latest run failed; prior metrics preserved.';
         } else if (rawStatus === 'operational') {
-          detail.textContent = 'Repository manifest verified by GitHub Actions.';
+          detail.textContent = 'Manifest verified.';
         } else {
-          detail.textContent = 'No completed automated repository check recorded yet.';
+          detail.textContent = 'No completed check recorded yet.';
         }
       }
 
@@ -1589,9 +1544,9 @@
 
       if (newCountDetailEl) {
         if (data.manifest_mode === 'baseline_initialized') {
-          newCountDetailEl.textContent = 'Baseline manifest initialized (not newly discovered content).';
+          newCountDetailEl.textContent = 'Baseline initialized.';
         } else {
-          newCountDetailEl.textContent = 'Compared against previous successful manifest.';
+          newCountDetailEl.textContent = 'Compared against prior manifest.';
         }
       }
 
@@ -1603,7 +1558,7 @@
       if (failReasonEl) {
         failReasonEl.textContent = data.last_failure_reason
           ? String(data.last_failure_reason)
-          : 'Critical failures do not overwrite prior verified metrics.';
+          : 'Prior metrics preserved on error.';
       }
 
       if (warningsBox) {
@@ -1661,7 +1616,7 @@
 
       if (manualResult && typeof messageText === 'string') {
         const checkedAt = new Date().toISOString();
-        manualResult.textContent = `Manual check result (${checkedAt}): ${messageText}`;
+        manualResult.textContent = `Manual check (${checkedAt}): ${messageText}`;
       }
     }
 
@@ -1672,14 +1627,14 @@
 
       if (!published.length) {
         if (emptyCardMessage) {
-          emptyCardMessage.textContent = 'No verified updates are currently available. Telemetry is recorded by GitHub Actions on main (content/posts, SHA-256 manifest in data/newsroom-status.json); manual checks fetch client-side without altering automated timestamps.';
+          emptyCardMessage.textContent = 'No verified updates are currently available.';
         }
-        grid.innerHTML = '<div class="news-empty">No verified updates are currently available. Publications and relevant information will appear here when they have been successfully retrieved and verified.</div>';
+        grid.innerHTML = '<div class="news-empty">No verified updates are currently available.</div>';
         return;
       }
 
       if (emptyCardMessage) {
-        emptyCardMessage.textContent = `${published.length} published ${published.length === 1 ? 'record' : 'records'} retrieved from the AFI Newsroom repository.`;
+        emptyCardMessage.textContent = `${published.length} published ${published.length === 1 ? 'record' : 'records'} loaded.`;
       }
 
       grid.innerHTML = published.map(post => {
